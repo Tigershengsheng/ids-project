@@ -36,6 +36,10 @@ On held-out predictions at the fixed validation-selected threshold, compare by r
 
 Use 5,000 ordinary nonparametric bootstrap replicates, resampling held-out student records independently within each recorded gender group. Compute pointwise percentile intervals for group metrics and male-minus-female gaps. These intervals condition on the fitted model, partition and chosen threshold; they do not include refitting uncertainty, historical cohort clustering, external validity or multiple-comparison correction. They are descriptive evidence, not tests that certify equality or discrimination. A separate binned probability-calibration figure uses common score bands and is not labelled proof of binary sufficiency.
 
+## Check-in follow-up
+
+After the model-quality feedback, compare single-variable extensions on the original validation partition. Fit each on the original training rows. Consider prior qualification (secondary education code 1 versus all others), prior qualification grade and Displaced. An extension must increase validation AUC and reduce validation Brier score to advance. Rank eligible candidates by validation AUC, then Brier. Compare the selected extension, the original and the constant training-rate score on the same historical test set. Report McFadden’s pseudo-R² on training and use shared bootstrap draws to describe uncertainty in the test AUC difference. The historical test partition has already supported the original results. A later cohort would provide a fresh check. Continue to use the original fit and cutoff for the warning and group analyses.
+
 ## Limitations and boundaries
 
 One Portuguese institution and historical enrolment cohorts; no prospective validation at Edinburgh. No cohort/year column in the released predictors, so this random hold-out cannot establish performance on later cohorts. Binary recorded gender is an administrative variable and cannot represent every gender identity. Do not infer causes of departure, scholarship effects, intervention effectiveness or actual fairness of a deployed decision system. No group-specific thresholds are introduced to force equal metrics.

@@ -20,14 +20,14 @@ talk <- talk_notes()
 
 ## Four voices, one question
 
-Our talk is planned for **6 minutes 48 seconds**, including handovers, pointing and pauses. Slides 1–10 carry the talk. Slide 11 stays on screen for questions. Allow roughly two minutes for questions within the group's ten-minute slot. These are rehearsal targets. Time a full run together.
+Our talk is planned for **7 minutes**, including handovers, pointing and pauses. Slides 1–11 carry the talk. Slide 12 stays on screen for questions. Allow roughly two minutes for questions within the group's ten-minute slot. These are rehearsal targets. Time a full run together.
 
 | Speaker | Slides | Clock when handing over | What the audience should understand |
 | --- | --- | --- | --- |
-| 1 | 1–2 | 1:25 | Who is in the data and what was recorded. |
-| 2 | 3–4 | 2:57 | What the model knows on the day a student enrols. |
-| 3 | 5–7 | 4:48 | How many the rule catches and what the warnings cost in staff time. |
-| 4 | 8–10 | 6:48 | Why a smaller gap can still leave both groups worse off on missed warnings. |
+| 1 | 1–2 | 1:20 | Who is in the data and what was recorded. |
+| 2 | 3–5 | 3:20 | How the logistic model works and how well it predicts. |
+| 3 | 6–8 | 5:05 | How many the rule catches and what the warnings cost in staff time. |
+| 4 | 9–11 | 7:00 | Why a smaller gap can still leave both groups worse off on missed warnings. |
 
 ## Slide 1: Student dropout warnings
 
@@ -46,7 +46,7 @@ Our talk is planned for **6 minutes 48 seconds**, including handovers, pointing 
 :::
 
 ::: {.cue}
-47 seconds, including the handover. Point to Dropout, then Enrolled. Other students who still need support may also sit in the other bars. Let Speaker 2 pick up the question.
+42 seconds, including the handover. Point to Dropout, then Enrolled. Other students who still need support may also sit in the other bars. Let Speaker 2 pick up the question.
 :::
 
 ## Slide 3: The groups overlap at enrolment
@@ -56,80 +56,90 @@ Our talk is planned for **6 minutes 48 seconds**, including handovers, pointing 
 :::
 
 ::: {.cue}
-40 seconds. Indicate the median line on the age plot, then the overlap on the admissions plot. Both panels use training records only.
+35 seconds. Indicate the median line on the age plot, then the overlap on the admissions plot. Both panels use training records only.
 :::
 
-## Slide 4: From enrolment records to a warning score
+## Slide 4: Our logistic regression model
 
 ::: {.spoken data-slide="4" data-speaker="Speaker 2"}
 `r talk[4]`
 :::
 
 ::: {.cue}
-52 seconds, including the handover. Follow the three stages in order. The two training AUCs compare models across the same five folds. The frozen model's separate test AUC is 0.718.
+42 seconds. Point to the response, then the predictors. The coefficient compares odds for students with the same grade and course.
 :::
 
-## Slide 5: Why draw the line at 0.31?
+## Slide 5: How well does the model predict?
 
-::: {.spoken data-slide="5" data-speaker="Speaker 3"}
+::: {.spoken data-slide="5" data-speaker="Speaker 2"}
 `r talk[5]`
 :::
 
 ::: {.cue}
-35 seconds. Point once to the chosen cutoff. The 70% target was our project choice. It is a goal on the validation records.
+43 seconds, including the handover. Read across the AUC column. If asked about pseudo-R², it measures training fit relative to an intercept-only model. The test AUC change could be zero.
 :::
 
-## Slide 6: Who received a warning on the test set?
+## Slide 6: Why draw the line at 0.31?
 
 ::: {.spoken data-slide="6" data-speaker="Speaker 3"}
 `r talk[6]`
 :::
 
 ::: {.cue}
-46 seconds. Point to 409 warnings and 98 missed students. Then point to the no-warning example and explain why its accuracy looks high.
+35 seconds. Point once to the chosen cutoff. The 70% target was our project choice. It is a goal on the validation records.
 :::
 
-## Slide 7: More students reached, more follow-up
+## Slide 7: How many recorded dropouts did we catch?
 
 ::: {.spoken data-slide="7" data-speaker="Speaker 3"}
 `r talk[7]`
 :::
 
 ::: {.cue}
-30 seconds, including the handover. Let the question land. Speaker 4 takes over as the two recorded-gender groups appear.
+33 seconds. Say that the test students are a separate group. Point to 187 of 285 and remind listeners that slide 6 used the same calculation on validation.
 :::
 
-## Slide 8: Who did the rule miss?
+## Slide 8: More students reached, more follow-up
 
-::: {.spoken data-slide="8" data-speaker="Speaker 4"}
+::: {.spoken data-slide="8" data-speaker="Speaker 3"}
 `r talk[8]`
 :::
 
 ::: {.cue}
-50 seconds. First point to 144 and 141, then to the female circle and male triangle. Pause after “percentage points”. The interval belongs to the difference between rates. The source records gender in two administrative categories.
+37 seconds, including the handover. Point across the first row from 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4 takes over on the next slide.
 :::
 
-## Slide 9: A smaller gap can mean more missed students
+## Slide 9: Who did the rule miss?
 
 ::: {.spoken data-slide="9" data-speaker="Speaker 4"}
 `r talk[9]`
 :::
 
 ::: {.cue}
-38 seconds. Pause for one beat after the smaller gap. Trace both markers to the right on the same 0–100% axis. Both cutoffs were already in the analysis. The validation-selected cutoff stays 0.31.
+47 seconds. First point to 144 and 141, then to the female circle and male triangle. Pause after “percentage points”. The interval belongs to the difference between rates. The source records gender in two administrative categories.
 :::
 
-## Slide 10: What a university could do next
+## Slide 10: A smaller gap can mean more missed students
 
 ::: {.spoken data-slide="10" data-speaker="Speaker 4"}
 `r talk[10]`
 :::
 
 ::: {.cue}
-32 seconds. Look up for the last sentence. Turn to slide 11 for questions. Your main talk ends here.
+36 seconds. Pause for one beat after the smaller gap. Trace both markers to the right on the same 0–100% axis. Both cutoffs were already in the analysis. The validation-selected cutoff stays 0.31.
 :::
 
-## Slide 11: Sources and acknowledgements
+## Slide 11: What a university could do next
+
+::: {.spoken data-slide="11" data-speaker="Speaker 4"}
+`r talk[11]`
+:::
+
+::: {.cue}
+32 seconds. Look up for the last sentence. Turn to slide 12 for questions. Your main talk ends here.
+:::
+
+## Slide 12: Sources and acknowledgements
 
 Keep this slide available during questions. The group can show the original data description, the two Data to Viz entries on boxplots and interval labels, and the report's tool disclosure. Speaker 4 can take the first question about group errors. When another speaker has the relevant evidence, invite them in.
 

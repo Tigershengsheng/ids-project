@@ -24,11 +24,9 @@ knitr::opts_chunk$set(echo=FALSE, message=FALSE, warning=FALSE)
 r <- load_results()
 source("R/talk-figures.R")
 talk_figures(r)
-source("R/training-course-cv.R")
-cv <- training_course_cv()$average
 source("R/talk-notes.R")
 spoken <- talk_notes()
-stopifnot(length(spoken) == 11L)
+stopifnot(length(spoken) == 12L)
 
 m <- subset(r$metrics, Rule == "Enrolment model: validation rule")
 comparison <- subset(r$metrics, Rule == "Enrolment model: threshold 0.50")
@@ -38,6 +36,10 @@ found_validation <- round(r$threshold_row$Sensitivity * n_validation_dropout)
 actual <- m$TP + m$FN
 warnings <- m$TP + m$FP
 age_median <- setNames(r$training_summary$median_age, r$training_summary$target)
+age_odds <- exp(coef(readRDS("results/fitted-models.rds")$primary)["age10"])
+ext <- r$model_extension
+model_test <- ext$test
+model_fit <- ext$validation$train_pseudo_r2[c(1, which(ext$validation$selected))]
 
 # The saved gap table is male minus female. Reverse both limits in reverse
 # order to give the spoken female-minus-male comparison.
@@ -94,7 +96,7 @@ class: cover
 <h1>The groups overlap at enrolment</h1>
 <div class="figure-wrap">`r chart("profiles", "Training boxplots by recorded outcome. The median ages for Graduate, Enrolled and Dropout are 19, 20 and 22 years. Grades overlap across groups.", 370)`</div>
 <div class="takeaway">Median age was `r num(age_median["Dropout"])` for the dropout group and `r num(age_median["Graduate"])` for graduates. Admission grades overlapped too.</div>
-<div class="foot">The line inside each box is the median. Quiz 7 led us to <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a>; group sizes are printed beneath each box.</div>
+<div class="foot">The line is the median. The box spans the middle 50% (the interquartile range). Group sizes are below each box. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
 
 ???
 
@@ -103,15 +105,12 @@ class: cover
 ---
 
 <div class="eyebrow">Enrolment-time prediction</div>
-<h1>From enrolment records to a warning score</h1>
-<div class="flow-intro">A logistic model combines age, admission grade and course to estimate the probability of recorded dropout.</div>
-<div class="flow">
-<div class="stage"><div class="name">Training</div><strong>`r num(r$configuration$training_n)`</strong><div class="job">Fit the model.</div></div>
-<div class="stage"><div class="name">Validation</div><strong>`r num(r$configuration$validation_n)`</strong><div class="job">Choose the cutoff.</div></div>
-<div class="stage"><div class="name">Test</div><strong>`r num(r$configuration$test_n)`</strong><div class="job">Evaluate the fixed rule.</div></div>
-</div>
-<div class="cv-result">Later, on training folds: mean AUC rose from <strong>`r num(cv["without_course", "AUC"], 3)`</strong> to <strong>`r num(cv["with_course", "AUC"], 3)`</strong> with course included.</div>
-<div class="foot">Course is categorical. Semester grades were unavailable at enrolment; recorded gender was reserved for the audit.</div>
+<h1>Our logistic regression model</h1>
+<div class="model-formula">dropout ~ age + admission grade + course</div>
+<div class="model-detail"><strong>Response variable.</strong> Recorded dropout (1) or no recorded dropout at the endpoint (0).</div>
+<div class="model-detail"><strong>Explanatory variables.</strong> Age and admission grade are numerical. Course is a categorical factor. Logistic regression turns these inputs into a probability from 0 to 1.</div>
+<div class="model-detail"><strong>Reading a coefficient.</strong> At the same grade and course, 10 more years of age were associated with `r num(age_odds, 2)` times the odds of recorded dropout.</div>
+<div class="foot"><strong>Training (`r num(r$configuration$training_n)`)</strong> fits the model. <strong>Validation (`r num(r$configuration$validation_n)`)</strong> selects the cutoff and compares candidate variables. <strong>Test (`r num(r$configuration$test_n)`)</strong> measures performance on separate records.</div>
 
 ???
 
@@ -119,13 +118,15 @@ class: cover
 
 ---
 
-<div class="eyebrow">Choosing a rule · validation only</div>
-<h1>Why draw the line at `r chosen`?</h1>
-<div class="two-col choice-grid">
-<div><div class="stat">`r chosen`</div><div class="stat-label">Warn at or above this score.</div><div class="body-copy">Catch at least 70% of validation dropouts, then minimise false warnings.</div><div class="threshold-result"><strong>`r found_validation` / `r n_validation_dropout`</strong> students with recorded dropout flagged in validation (`r pct(r$threshold_row$Sensitivity)`).</div></div>
-<div class="figure-wrap">`r chart("validation", "Validation sensitivity falls as the threshold rises. Specificity rises. The marked threshold meets our illustrative 70 per cent sensitivity target.", 340)`</div>
-</div>
-<div class="foot">Our illustrative support target. We compared thresholds from 0.05 to 0.80 in steps of 0.01.</div>
+<div class="eyebrow">Model comparison · same `r num(r$configuration$test_n)` test records</div>
+<h1>How well does the model predict?</h1>
+<table class="compare-table performance-table"><thead><tr><th>Model</th><th>Test AUC ↑</th><th>Test Brier ↓</th><th>Training pseudo-R²</th></tr></thead>
+<tbody><tr><td>Same risk for everyone</td><td>`r num(model_test$test_auc[1], 3)`</td><td>`r num(model_test$test_brier[1], 3)`</td><td>—</td></tr>
+<tr><td>Original enrolment model</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
+<tr class="chosen"><td>+ Prior qualification category</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
+<div class="table-interpretation"><strong>AUC</strong> measures how well the scores rank students. <strong>Brier</strong> is the mean squared probability error. <strong>McFadden’s pseudo-R²</strong> compares training fit with an intercept-only model.</div>
+<div class="table-interpretation">The original model separates outcomes better than a constant score. Adding prior qualification (secondary vs other) gave a small gain. The 95% interval for the AUC change includes zero.</div>
+<div class="foot">We keep the original model for the warning and group comparisons that follow.</div>
 
 ???
 
@@ -133,18 +134,13 @@ class: cover
 
 ---
 
-<div class="eyebrow">Held-out test set · `r num(m$n)` students · cutoff `r chosen`</div>
-<h1>Who received a warning on the test set?</h1>
-<div class="test-summary">
-<div class="test-result"><strong>`r num(warnings)`</strong><span>students received a warning</span></div>
-<div class="test-result"><strong>`r num(m$TP)`</strong><span>of those warnings matched a recorded dropout</span></div>
-<div class="test-result"><strong>`r num(m$FN)`</strong><span>students with recorded dropout received no warning</span></div>
+<div class="eyebrow">Validation set · `r num(r$configuration$validation_n)` students</div>
+<h1>Why draw the line at `r chosen`?</h1>
+<div class="two-col choice-grid">
+<div><div class="stat">`r chosen`</div><div class="stat-label">Warn at or above this score.</div><div class="body-copy">Catch at least 70% of validation dropouts, then minimise false warnings.</div><div class="dropout-result"><strong>`r found_validation` / `r n_validation_dropout`</strong> <span>(`r pct(r$threshold_row$Sensitivity)`)</span><div>Students with recorded dropout who received a warning</div></div></div>
+<div class="figure-wrap">`r chart("validation", "Validation sensitivity falls as the threshold rises. Specificity rises. The marked threshold meets our illustrative 70 per cent sensitivity target.", 340)`</div>
 </div>
-<div class="baseline-explanation">
-<strong>What if we warned nobody?</strong>
-<div>Of the `r num(baseline$n)` test students, `r num(baseline$TN)` had no recorded dropout. Predicting that outcome for everyone would be right `r pct(baseline$Accuracy)` of the time and miss all `r num(actual)` students with recorded dropout.</div>
-</div>
-<div class="foot">The test set contained `r num(actual)` students with recorded dropout. The cutoff was chosen earlier on the separate validation set.</div>
+<div class="foot">We chose the cutoff on the validation set, then kept it fixed for the separate test set. We compared thresholds from 0.05 to 0.80 in steps of 0.01.</div>
 
 ???
 
@@ -152,18 +148,35 @@ class: cover
 
 ---
 
-<div class="eyebrow">Two cutoffs · same test students and scores</div>
+<div class="eyebrow">Held-out test set · `r num(m$n)` students · cutoff `r chosen`</div>
+<h1>How many recorded dropouts did we catch?</h1>
+<div class="test-outcome">
+<p>Of the `r num(m$n)` students in the test set, <strong>`r num(actual)`</strong> had a recorded dropout.</p>
+<div class="dropout-result"><strong>`r num(m$TP)` / `r num(actual)`</strong> <span>(`r pct(m$Sensitivity)`)</span><div>Students with recorded dropout who received a warning</div></div>
+<p class="missed-result"><strong>`r num(m$FN)`</strong> students with recorded dropout received no warning.</p>
+</div>
+<div class="foot">We applied the same cutoff of `r chosen` to a separate set of students.</div>
+
+???
+
+`r spoken[7]`
+
+---
+
+<div class="eyebrow">Same test set · `r num(m$n)` students</div>
 <h1>More students reached, more follow-up</h1>
-<table class="compare-table"><thead><tr><th>Cutoff</th><th>Recorded dropouts found</th><th>False warnings</th></tr></thead>
-<tbody><tr><td>0.50</td><td>`r comparison$TP`</td><td>`r comparison$FP`</td></tr>
-<tr class="chosen"><td>`r chosen`</td><td>`r m$TP`</td><td>`r m$FP`</td></tr></tbody></table>
-<div class="table-interpretation">At `r chosen` we found <strong>`r m$TP - comparison$TP` more</strong> dropout records and issued <strong>`r m$FP - comparison$FP` more</strong> false warnings.</div>
+<table class="compare-table"><thead><tr><th>Warning rule</th><th>Recorded dropouts found</th><th>False warnings</th><th>Accuracy</th></tr></thead>
+<tbody><tr><td>Never warn</td><td>`r baseline$TP`</td><td>`r baseline$FP`</td><td>`r pct(baseline$Accuracy)`</td></tr>
+<tr><td>Cutoff 0.50</td><td>`r comparison$TP`</td><td>`r comparison$FP`</td><td>`r pct(comparison$Accuracy)`</td></tr>
+<tr class="chosen"><td>Cutoff `r chosen`</td><td>`r m$TP`</td><td>`r m$FP`</td><td>`r pct(m$Accuracy)`</td></tr></tbody></table>
+<div class="table-interpretation"><strong>Why accuracy can mislead.</strong> Never warning gets `r num(baseline$TN)` of `r num(baseline$n)` decisions right by leaving students without recorded dropout unflagged. It misses all `r num(baseline$FN)` recorded dropouts.</div>
+<div class="table-interpretation">Compared with 0.50, cutoff `r chosen` finds <strong>`r m$TP - comparison$TP` more</strong> dropout records and issues <strong>`r m$FP - comparison$FP` more</strong> false warnings.</div>
 <div class="capacity-note"><strong>Could advisers follow up?</strong> If staff can handle `r num(warnings - (comparison$TP + comparison$FP))` extra check-ins in a group this size, the lower cutoff may be worthwhile.</div>
 <div class="foot">A false warning flags a student with no recorded dropout by the endpoint. Both cutoffs use the same test scores.</div>
 
 ???
 
-`r spoken[7]`
+`r spoken[8]`
 
 ---
 
@@ -177,7 +190,7 @@ class: fair-page
 
 ???
 
-`r spoken[8]`
+`r spoken[9]`
 
 ---
 
@@ -191,7 +204,7 @@ class: fair-page
 
 ???
 
-`r spoken[9]`
+`r spoken[10]`
 
 ---
 
@@ -206,7 +219,7 @@ class: fair-page
 
 ???
 
-`r spoken[10]`
+`r spoken[11]`
 
 ---
 

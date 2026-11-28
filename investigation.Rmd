@@ -119,11 +119,26 @@ knitr::kable(course_cv$average, digits = 3)
 
 Every fold used both models on the same held-out training records. This comparison does not select a new cutoff or involve the original validation or test records.
 
+## Follow-up: one additional enrolment variable
+
+The check-in feedback prompted a small extension to the logistic model. We considered three entry variables separately: prior qualification (secondary education code 1 versus all other source categories), prior qualification grade per ten points, and Displaced. Each model was fitted on training data. An extension had to improve validation AUC and Brier score over the original. In case of multiple candidates we ranked by AUC, then Brier score.
+
+```{r show-extension-selection, ref.label="extension-selection", eval=FALSE}
+```
+
+```{r extension-results}
+extension <- load_results()$model_extension
+knitr::kable(extension$validation, digits=3)
+knitr::kable(extension$test, digits=3)
+```
+
+For a 0/1 response, McFadden’s pseudo-R² is `1 - fitted deviance / null deviance` on training data. It compares fit against an intercept-only logistic model. Test AUC evaluates how well the scores rank outcomes. Test Brier score measures squared probability error. The original and selected extension were compared on the same historical test records. The paired 95% interval for the test AUC difference was `r num(extension$auc_delta_ci[1], 3)` to `r num(extension$auc_delta_ci[2], 3)`. Each bootstrap draw used the same students for both scores and kept both fits fixed. The modest improvement needs a fresh cohort check.
+
 ## Test performance and error costs
 
 Accuracy, sensitivity and precision have different denominators. The always-no-warning baseline illustrates why accuracy alone is insufficient for this question. Lowering the threshold can identify more recorded dropouts while also creating more false warnings.
 
-The historical test partition evaluates the frozen rule. Its results have already been seen. Any change prompted by them would need separate validation. The baseline issues no warnings, so its precision is undefined.
+The historical test partition evaluates the frozen rule. Its results have already been seen, so the follow-up below is a retrospective comparison. The baseline issues no warnings, so its precision is undefined.
 
 ```{r show-test-scoring, ref.label="test-scoring", eval=FALSE}
 ```

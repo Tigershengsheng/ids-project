@@ -1,4 +1,4 @@
-41 independent checks passed
+46 independent checks passed
 Raw file matches independently retrieved SHA-256
 Raw dimensions and explicit missingness
 Every original student row retained exactly once in split membership
@@ -20,6 +20,10 @@ Primary confusion counts sum to the held-out sample
 AUC agrees with independent positive-negative pair comparisons
 Brier score agrees with direct probability error
 Sensitivity and PPV have distinct correct denominators
+Selected extension adds only the prior qualification factor
+Prior qualification is the only candidate to improve both validation metrics
+Test AUC and Brier for both fitted models and the constant score match direct calculations
+Training pseudo-R-squared agrees with the null and fitted log-likelihood ratio
 Both cutoffs use the same dropout denominators and reproduce the four plotted counts
 Displayed differences are calculated before rounding, and totals match the two group counts
 The plotted interval is for the female-minus-male gap under the fixed warning rule
@@ -39,4 +43,5 @@ FOR gap direction and percentile interval agree with exports
 Cached analysis fingerprints match current data, R source and plan
 The validation figure caption shows the pooled numerator and denominator recomputed from scores
 Rendered slide content includes the verified primary results
+Rendered slides and report show the model and verified test AUCs
 Presentation source hides analysis code and routine plotting warnings

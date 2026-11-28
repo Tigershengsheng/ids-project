@@ -13,6 +13,7 @@ stopifnot(nrow(raw)==4424L,ncol(raw)==37L,!anyNA(raw))
 stopifnot(setequal(unique(raw$Target),c("Dropout","Graduate","Enrolled")))
 stopifnot(all(raw$Gender %in% c(0,1)),all(raw$`Admission grade`>=0 & raw$`Admission grade`<=200))
 stopifnot(all(raw$`Daytime/evening attendance` %in% c(0,1)))
+stopifnot(all(raw$Displaced %in% c(0,1)))
 profile <- apply(as.data.frame(raw),1,paste,collapse="\034")
 profile_id <- match(profile,unique(profile))
 students <- raw %>% transmute(
@@ -22,6 +23,9 @@ students <- raw %>% transmute(
   gender=factor(if_else(Gender==0,"Female","Male"),levels=c("Female","Male")),
   age=`Age at enrollment`, admission_grade=`Admission grade`,
   previous_grade=`Previous qualification (grade)`,
+  previous_secondary=factor(if_else(`Previous qualification`==1L,"Secondary","Other"),
+                            levels=c("Secondary","Other")),
+  displaced=factor(Displaced,levels=c(0,1)),
   age10=age/10, admission10=admission_grade/10,
   course=factor(as.character(Course)),
   attendance=factor(if_else(`Daytime/evening attendance`==1,"Daytime","Evening"),
@@ -43,6 +47,8 @@ field_audit <- tibble(field=names(raw)) %>% mutate(
     field %in% c("Age at enrollment","Admission grade","Course") ~ "Primary predictor",
     field=="Daytime/evening attendance" ~ "Excluded: deterministic within course in training data",
     field=="Gender" ~ "Group audit; secondary model only",
+    field %in% c("Previous qualification","Previous qualification (grade)","Displaced") ~
+      "Follow-up candidate; not a primary predictor",
     field=="Target" ~ "Outcome; never a predictor",
     grepl("Curricular units",field) ~ "Excluded: unavailable at enrolment",
     field %in% c("Debtor","Tuition fees up to date","Scholarship holder") ~ "Excluded: timing uncertainty",
@@ -154,6 +160,37 @@ model_metrics <- function(y,p,flag,label) {
     AUC=auc_rank(y,p),Brier=mean((p-y)^2),LogLoss=-mean(y*log(pmax(p,1e-12))+(1-y)*log(pmax(1-p,1e-12))),
     !!!as.list(rr))
 }
+
+## ---- extension-selection ----
+# Fit one additional entry variable at a time; compare them on validation only.
+# UCI code 1 is secondary education. Other pools the remaining qualification codes.
+extension_formulas <- list(
+  Original=primary_formula,
+  `Previous qualification`=update(primary_formula, . ~ . + previous_secondary),
+  `Previous qualification grade`=update(primary_formula, . ~ . + I(previous_grade / 10)),
+  Displaced=update(primary_formula, . ~ . + displaced)
+)
+extension_fits <- lapply(extension_formulas, glm, data=training, family=binomial())
+stopifnot(all(vapply(extension_fits, function(fit) {
+  fit$converged && all(is.finite(coef(fit))) && nobs(fit)==nrow(training)
+}, logical(1))))
+validation_comparison <- bind_rows(lapply(names(extension_fits), function(label) {
+  fit <- extension_fits[[label]]
+  p <- predict(fit,newdata=validation,type="response")
+  tibble(model=label, train_pseudo_r2=1-fit$deviance/fit$null.deviance,
+         validation_auc=auc_rank(validation$dropout,p),
+         validation_brier=mean((validation$dropout-p)^2))
+}))
+base_validation <- validation_comparison[1, ]
+eligible_extensions <- validation_comparison %>%
+  filter(model!="Original", validation_auc>base_validation$validation_auc,
+         validation_brier<base_validation$validation_brier) %>%
+  arrange(desc(validation_auc),validation_brier)
+extension_name <- c(eligible_extensions$model,"Original")[1]
+extended <- extension_fits[[extension_name]]
+validation_comparison$selected <- validation_comparison$model==extension_name
+write_csv(validation_comparison,"results/extension-validation.csv")
+
 ## ---- threshold-selection ----
 threshold_grid <- bind_rows(lapply(seq(.05,.80,.01),function(t) {
   rr <- rates(confusion(validation$dropout,validation$probability>=t))
@@ -174,7 +211,7 @@ configuration <- list(seed=seed,training_n=nrow(training),validation_n=nrow(vali
 # The frozen settings are written before any test predictions are calculated.
 jsonlite::write_json(configuration,"results/frozen-configuration.json",pretty=TRUE,auto_unbox=TRUE)
 write_csv(tibble(term=names(coef(primary)),coefficient=unname(coef(primary))),"results/primary-coefficients.csv")
-saveRDS(list(primary=primary,with_gender=with_gender),"results/fitted-models.rds")
+saveRDS(list(primary=primary,with_gender=with_gender,extended=extended),"results/fitted-models.rds")
 
 ## ---- test-scoring ----
 # 5. Hold-out evaluation; the model and threshold are now fixed.
@@ -192,6 +229,16 @@ metrics <- bind_rows(
 write_csv(metrics,"results/test-metrics.csv")
 write_csv(test %>% select(row_id,target,dropout,gender,course,probability,probability_gender,flag,flag_05,flag_gender),
           "results/test-predictions.csv")
+
+## ---- extension-test ----
+# Compare scores on the same historical test records, without tuning a cutoff.
+extended_probability <- predict(extended,newdata=test,type="response")
+test_comparison <- tibble(
+  model=c("Constant dropout rate","Original",extension_name),
+  test_auc=c(metrics$AUC[c(1,3)],auc_rank(test$dropout,extended_probability)),
+  test_brier=c(metrics$Brier[c(1,3)],mean((test$dropout-extended_probability)^2))
+)
+write_csv(test_comparison,"results/extension-test.csv")
 
 ## ---- group-audit ----
 group_summary <- function(d,flag_col="flag") bind_rows(lapply(levels(d$gender),function(g) {
@@ -212,6 +259,7 @@ set.seed(seed+1L)
 metric_names <- names(rates(c(TP=1,FP=1,FN=1,TN=1)))
 boot <- array(NA_real_,dim=c(B,length(metric_names),2),dimnames=list(NULL,metric_names,levels(test$gender)))
 overall_boot <- matrix(NA_real_,nrow=B,ncol=4,dimnames=list(NULL,c("AUC","Brier","Sensitivity","Accuracy")))
+extension_auc_delta <- numeric(B)
 group_rows <- lapply(levels(test$gender),function(g) which(test$gender==g))
 # Each draw resamples rows within gender using the original group sizes.
 # The predictions and flags travel with their outcomes, so no model is refitted.
@@ -225,8 +273,10 @@ for(b in seq_len(B)) {
   rr <- rates(confusion(test$dropout[ids],test$flag[ids]))
   overall_boot[b,] <- c(auc_rank(test$dropout[ids],test$probability[ids]),
     mean((test$probability[ids]-test$dropout[ids])^2),rr["Sensitivity"],rr["Accuracy"])
+  extension_auc_delta[b] <- auc_rank(test$dropout[ids],extended_probability[ids])-overall_boot[b,"AUC"]
 }
 q95 <- function(x) quantile(x,c(.025,.975),na.rm=TRUE,names=FALSE)
+extension_auc_ci <- setNames(q95(extension_auc_delta),c("lower","upper"))
 group_intervals <- bind_rows(lapply(seq_len(2),function(g) bind_rows(lapply(metric_names,function(m) {
   ci <- q95(boot[,m,g])
   tibble(gender=levels(test$gender)[g],metric=m,estimate=group_metrics[[m]][g],lower=ci[1],upper=ci[2])
@@ -368,6 +418,8 @@ r <- list(seed=seed,bootstrap_reps=B,audit=audit,outcomes=outcomes,split_counts=
   threshold=threshold,threshold_row=threshold_grid[abs(threshold_grid$threshold-threshold)<1e-8,],
   metrics=metrics,group_metrics=group_metrics,group_intervals=group_intervals,gaps=gaps,
   overall_intervals=overall_intervals,sensitivity=sensitivity,calibration=calibration,
+  model_extension=list(validation=validation_comparison,test=test_comparison,
+    selected=extension_name,auc_delta_ci=extension_auc_ci),
   gender_comparison=group_metrics_gender,field_audit=field_audit,
   data_sha256=file_sha256("data/data.csv"),
   analysis_sha256=file_sha256("R/analysis.R"),

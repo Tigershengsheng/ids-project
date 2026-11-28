@@ -721,6 +721,57 @@
       "observed": 0.9
     }
   ],
+  "model_extension": {
+    "validation": [
+      {
+        "model": "Original",
+        "train_pseudo_r2": 0.097669228808,
+        "validation_auc": 0.72308013356,
+        "validation_brier": 0.1920268385,
+        "selected": false
+      },
+      {
+        "model": "Previous qualification",
+        "train_pseudo_r2": 0.099904905917,
+        "validation_auc": 0.73332902255,
+        "validation_brier": 0.18906161976,
+        "selected": true
+      },
+      {
+        "model": "Previous qualification grade",
+        "train_pseudo_r2": 0.097824361344,
+        "validation_auc": 0.72230125326,
+        "validation_brier": 0.1923599726,
+        "selected": false
+      },
+      {
+        "model": "Displaced",
+        "train_pseudo_r2": 0.098376235343,
+        "validation_auc": 0.72247466435,
+        "validation_brier": 0.19213685532,
+        "selected": false
+      }
+    ],
+    "test": [
+      {
+        "model": "Constant dropout rate",
+        "test_auc": 0.5,
+        "test_brier": 0.21781069672
+      },
+      {
+        "model": "Original",
+        "test_auc": 0.71842105263,
+        "test_brier": 0.18815760209
+      },
+      {
+        "model": "Previous qualification",
+        "test_auc": 0.72278378064,
+        "test_brier": 0.18665797444
+      }
+    ],
+    "selected": "Previous qualification",
+    "auc_delta_ci": [-0.0021662815335, 0.011097048182]
+  },
   "gender_comparison": [
     {
       "gender": "Female",
@@ -795,13 +846,13 @@
     {
       "field": "Previous qualification",
       "timing": "Enrolment/background information according to the source; no individual timestamps",
-      "role": "Not selected: small, interpretable primary model",
+      "role": "Follow-up candidate; not a primary predictor",
       "statistical_type": "Categorical, including numeric codes"
     },
     {
       "field": "Previous qualification (grade)",
       "timing": "Enrolment/background information according to the source; no individual timestamps",
-      "role": "Not selected: small, interpretable primary model",
+      "role": "Follow-up candidate; not a primary predictor",
       "statistical_type": "Numerical"
     },
     {
@@ -843,7 +894,7 @@
     {
       "field": "Displaced",
       "timing": "Enrolment/background information according to the source; no individual timestamps",
-      "role": "Not selected: small, interpretable primary model",
+      "role": "Follow-up candidate; not a primary predictor",
       "statistical_type": "Categorical, including numeric codes"
     },
     {
@@ -986,6 +1037,6 @@
     }
   ],
   "data_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
-  "analysis_sha256": "dc842c043a92359c86f06f54821c3a93c89cd4f0e387d1d2fe6eb11ef8d69f35",
-  "plan_sha256": "afc28a333cfe97b9023281a9cce775732bb5f53f8970c1bb81d139eab57bd7e1"
+  "analysis_sha256": "4b8ee276c194b58e8ab173db94a66b6fb50aef35b811c8cea6b67ebd26c28afa",
+  "plan_sha256": "ea80f641666e028d2863907c161ecdee8570e0e118712a99ce0e62a0dd0b50e9"
 }

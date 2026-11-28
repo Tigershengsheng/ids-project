@@ -4,15 +4,15 @@ Application mode,Enrolment/background information according to the source; no in
 Application order,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model",Ordinal category
 Course,Enrolment/background information according to the source; no individual timestamps,Primary predictor,"Categorical, including numeric codes"
 Daytime/evening attendance,Enrolment/background information according to the source; no individual timestamps,Excluded: deterministic within course in training data,"Categorical, including numeric codes"
-Previous qualification,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
-Previous qualification (grade),Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model",Numerical
+Previous qualification,Enrolment/background information according to the source; no individual timestamps,Follow-up candidate; not a primary predictor,"Categorical, including numeric codes"
+Previous qualification (grade),Enrolment/background information according to the source; no individual timestamps,Follow-up candidate; not a primary predictor,Numerical
 Nacionality,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Mother's qualification,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Father's qualification,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Mother's occupation,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Father's occupation,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Admission grade,Enrolment/background information according to the source; no individual timestamps,Primary predictor,Numerical
-Displaced,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
+Displaced,Enrolment/background information according to the source; no individual timestamps,Follow-up candidate; not a primary predictor,"Categorical, including numeric codes"
 Educational special needs,Enrolment/background information according to the source; no individual timestamps,"Not selected: small, interpretable primary model","Categorical, including numeric codes"
 Debtor,Exact baseline measurement time not established,Excluded: timing uncertainty,"Categorical, including numeric codes"
 Tuition fees up to date,Exact baseline measurement time not established,Excluded: timing uncertainty,"Categorical, including numeric codes"

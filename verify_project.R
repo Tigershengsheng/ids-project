@@ -60,6 +60,42 @@ check(near(pairwise_auc,metrics$AUC[3]),"AUC agrees with independent positive-ne
 check(near(mean((p$probability-y)^2),metrics$Brier[3]),"Brier score agrees with direct probability error")
 check(near(z["TP"]/(z["TP"]+z["FN"]),metrics$Sensitivity[3]) && near(z["TP"]/(z["TP"]+z["FP"]),metrics$PPV[3]),"Sensitivity and PPV have distinct correct denominators")
 
+# Reconstruct the follow-up extension from original UCI codes and saved coefficients.
+v_comparison <- read.csv("results/extension-validation.csv")
+t_comparison <- read.csv("results/extension-test.csv")
+check(identical(v_comparison$model[v_comparison$selected], "Previous qualification") &&
+      identical(attr(terms(models$extended), "term.labels"), c(term_names, "previous_secondary")),
+      "Selected extension adds only the prior qualification factor")
+extension_probability <- function(ids) {
+  d <- new_data(ids)
+  d$previous_secondary <- factor(ifelse(raw$`Previous qualification`[ids] == 1L, "Secondary", "Other"),
+                                 levels = models$extended$xlevels$previous_secondary)
+  design <- model.matrix(delete.response(terms(models$extended)), d, contrasts.arg=models$extended$contrasts)
+  plogis(drop(design %*% coef(models$extended)))
+}
+pair_auc <- function(probability, observed) {
+  mean(outer(probability[observed == 1], probability[observed == 0], ">") +
+         .5 * outer(probability[observed == 1], probability[observed == 0], "=="))
+}
+ve <- extension_probability(ids)
+eligible_extension <- with(v_comparison, which(validation_auc > validation_auc[1] &
+                                                validation_brier < validation_brier[1]))
+check(identical(eligible_extension, which(v_comparison$selected)) &&
+      near(pair_auc(ve, vy), v_comparison$validation_auc[eligible_extension]) &&
+      near(mean((ve - vy)^2), v_comparison$validation_brier[eligible_extension]),
+      "Prior qualification is the only candidate to improve both validation metrics")
+te <- extension_probability(p$row_id)
+training_response <- as.integer(raw$Target[membership$row_id[membership$split == "Training"]] == "Dropout")
+baseline_probability <- mean(training_response)
+check(near(t_comparison$test_auc, c(.5, pairwise_auc, pair_auc(te, y))) &&
+      near(t_comparison$test_brier, c(mean((baseline_probability-y)^2),
+                                    mean((p$probability-y)^2), mean((te-y)^2))),
+      "Test AUC and Brier for both fitted models and the constant score match direct calculations")
+null_loglik <- sum(dbinom(training_response, size=1, prob=baseline_probability, log=TRUE))
+check(near(v_comparison$train_pseudo_r2[c(1,eligible_extension)],
+           1 - c(as.numeric(logLik(models$primary)), as.numeric(logLik(models$extended))) / null_loglik),
+      "Training pseudo-R-squared agrees with the null and fitted log-likelihood ratio")
+
 # Replay the two cutoffs on exactly the same students. The talk reports
 # female minus male, while the stored bootstrap differences use the opposite order.
 missed_by_group <- function(cutoff) {
@@ -112,6 +148,12 @@ validation_fraction <- sprintf("%d / %d", chosen_found, sum(vy == 1))
 check(grepl(validation_fraction, html, fixed = TRUE),
       "The validation figure caption shows the pooled numerator and denominator recomputed from scores")
 check(grepl("187",html,fixed=TRUE) && grepl("44.4%",html,fixed=TRUE) && grepl("0.31",html,fixed=TRUE),"Rendered slide content includes the verified primary results")
+report_html <- paste(readLines("report.html", encoding="UTF-8", warn=FALSE), collapse="\n")
+check(grepl("Our logistic regression model", html, fixed=TRUE) &&
+      grepl("Response variable", html, fixed=TRUE) && grepl("Explanatory variables", html, fixed=TRUE) &&
+      all(vapply(sprintf("%.3f", t_comparison$test_auc[2:3]), function(value) {
+        grepl(value, html, fixed=TRUE) && grepl(value, report_html, fixed=TRUE)
+      }, logical(1))), "Rendered slides and report show the model and verified test AUCs")
 source_text <- paste(readLines("presentation.Rmd", warn=FALSE), collapse="\n")
 check(grepl("warning\\s*=\\s*FALSE",source_text) && grepl("echo\\s*=\\s*FALSE",source_text),
       "Presentation source hides analysis code and routine plotting warnings")

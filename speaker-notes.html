@@ -377,32 +377,34 @@ warnings</a></li>
 dropout?</a></li>
 <li><a href="#slide-3-the-groups-overlap-at-enrolment" id="toc-slide-3-the-groups-overlap-at-enrolment">Slide 3: The groups
 overlap at enrolment</a></li>
-<li><a href="#slide-4-from-enrolment-records-to-a-warning-score" id="toc-slide-4-from-enrolment-records-to-a-warning-score">Slide 4: From
-enrolment records to a warning score</a></li>
-<li><a href="#slide-5-why-draw-the-line-at-0.31" id="toc-slide-5-why-draw-the-line-at-0.31">Slide 5: Why draw the line at
+<li><a href="#slide-4-our-logistic-regression-model" id="toc-slide-4-our-logistic-regression-model">Slide 4: Our logistic
+regression model</a></li>
+<li><a href="#slide-5-how-well-does-the-model-predict" id="toc-slide-5-how-well-does-the-model-predict">Slide 5: How well does
+the model predict?</a></li>
+<li><a href="#slide-6-why-draw-the-line-at-0.31" id="toc-slide-6-why-draw-the-line-at-0.31">Slide 6: Why draw the line at
 0.31?</a></li>
-<li><a href="#slide-6-who-received-a-warning-on-the-test-set" id="toc-slide-6-who-received-a-warning-on-the-test-set">Slide 6: Who
-received a warning on the test set?</a></li>
-<li><a href="#slide-7-more-students-reached-more-follow-up" id="toc-slide-7-more-students-reached-more-follow-up">Slide 7: More
+<li><a href="#slide-7-how-many-recorded-dropouts-did-we-catch" id="toc-slide-7-how-many-recorded-dropouts-did-we-catch">Slide 7: How
+many recorded dropouts did we catch?</a></li>
+<li><a href="#slide-8-more-students-reached-more-follow-up" id="toc-slide-8-more-students-reached-more-follow-up">Slide 8: More
 students reached, more follow-up</a></li>
-<li><a href="#slide-8-who-did-the-rule-miss" id="toc-slide-8-who-did-the-rule-miss">Slide 8: Who did the rule
+<li><a href="#slide-9-who-did-the-rule-miss" id="toc-slide-9-who-did-the-rule-miss">Slide 9: Who did the rule
 miss?</a></li>
-<li><a href="#slide-9-a-smaller-gap-can-mean-more-missed-students" id="toc-slide-9-a-smaller-gap-can-mean-more-missed-students">Slide 9: A
-smaller gap can mean more missed students</a></li>
-<li><a href="#slide-10-what-a-university-could-do-next" id="toc-slide-10-what-a-university-could-do-next">Slide 10: What a
+<li><a href="#slide-10-a-smaller-gap-can-mean-more-missed-students" id="toc-slide-10-a-smaller-gap-can-mean-more-missed-students">Slide 10:
+A smaller gap can mean more missed students</a></li>
+<li><a href="#slide-11-what-a-university-could-do-next" id="toc-slide-11-what-a-university-could-do-next">Slide 11: What a
 university could do next</a></li>
-<li><a href="#slide-11-sources-and-acknowledgements" id="toc-slide-11-sources-and-acknowledgements">Slide 11: Sources and
+<li><a href="#slide-12-sources-and-acknowledgements" id="toc-slide-12-sources-and-acknowledgements">Slide 12: Sources and
 acknowledgements</a></li>
 </ul>
 </div>
 
 <div id="four-voices-one-question" class="section level2">
 <h2>Four voices, one question</h2>
-<p>Our talk is planned for <strong>6 minutes 48 seconds</strong>,
-including handovers, pointing and pauses. Slides 1–10 carry the talk.
-Slide 11 stays on screen for questions. Allow roughly two minutes for
-questions within the group’s ten-minute slot. These are rehearsal
-targets. Time a full run together.</p>
+<p>Our talk is planned for <strong>7 minutes</strong>, including
+handovers, pointing and pauses. Slides 1–11 carry the talk. Slide 12
+stays on screen for questions. Allow roughly two minutes for questions
+within the group’s ten-minute slot. These are rehearsal targets. Time a
+full run together.</p>
 <table>
 <colgroup>
 <col width="25%" />
@@ -422,26 +424,26 @@ targets. Time a full run together.</p>
 <tr class="odd">
 <td>1</td>
 <td>1–2</td>
-<td>1:25</td>
+<td>1:20</td>
 <td>Who is in the data and what was recorded.</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>3–4</td>
-<td>2:57</td>
-<td>What the model knows on the day a student enrols.</td>
+<td>3–5</td>
+<td>3:20</td>
+<td>How the logistic model works and how well it predicts.</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>5–7</td>
-<td>4:48</td>
+<td>6–8</td>
+<td>5:05</td>
 <td>How many the rule catches and what the warnings cost in staff
 time.</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>8–10</td>
-<td>6:48</td>
+<td>9–11</td>
+<td>7:00</td>
 <td>Why a smaller gap can still leave both groups worse off on missed
 warnings.</td>
 </tr>
@@ -475,7 +477,7 @@ have graduated later. So what could we actually have known about any of
 these students on enrolment day?</p>
 </div>
 <div class="cue">
-<p>47 seconds, including the handover. Point to Dropout, then Enrolled.
+<p>42 seconds, including the handover. Point to Dropout, then Enrolled.
 Other students who still need support may also sit in the other bars.
 Let Speaker 2 pick up the question.</p>
 </div>
@@ -483,40 +485,53 @@ Let Speaker 2 pick up the question.</p>
 <div id="slide-3-the-groups-overlap-at-enrolment" class="section level2">
 <h2>Slide 3: The groups overlap at enrolment</h2>
 <div class="spoken" data-slide="3" data-speaker="Speaker 2">
-<p>Start with age in the training records. The line inside each box
-marks the median. It was 22 for the dropout group and 19 for graduates.
-Admission grades overlap too. Pick a single age or grade and you can
-easily find students with different outcomes. Quiz 7 led us to Data to
-Viz. Boxes hide how many people they represent, so we added the group
-sizes underneath.</p>
+<p>Start with age in the training records. The line marks the median and
+the box covers the middle half. The median age was 22 for recorded
+dropouts and 19 for graduates, but the age and grade distributions both
+overlap. That gives us a reason to combine the inputs.</p>
 </div>
 <div class="cue">
-<p>40 seconds. Indicate the median line on the age plot, then the
+<p>35 seconds. Indicate the median line on the age plot, then the
 overlap on the admissions plot. Both panels use training records
 only.</p>
 </div>
 </div>
-<div id="slide-4-from-enrolment-records-to-a-warning-score" class="section level2">
-<h2>Slide 4: From enrolment records to a warning score</h2>
+<div id="slide-4-our-logistic-regression-model" class="section level2">
+<h2>Slide 4: Our logistic regression model</h2>
 <div class="spoken" data-slide="4" data-speaker="Speaker 2">
-<p>We combined age, admission grade and course in a logistic regression.
-It gives each student an estimated probability of recorded dropout. Each
-course is a category because the numbers are just course codes. We
-fitted the model on training records, chose the cutoff on validation
-records, and evaluated it on test records. Later, we checked the value
-of course within training alone. Across five folds, adding course raised
-average AUC from 0.668 to 0.702. A score still leaves a practical
-question. When should it trigger a warning?</p>
+<p>Our response variable is recorded dropout, coded zero or one. We use
+logistic regression so the output is a probability. Age and admission
+grade are numerical. Course is a factor because the numbers are just
+codes. At the same grade and course, the model associates ten extra
+years of age with about twice the odds of recorded dropout. We fit on
+training data, make our choices on validation data, and assess
+performance on separate test records.</p>
 </div>
 <div class="cue">
-<p>52 seconds, including the handover. Follow the three stages in order.
-The two training AUCs compare models across the same five folds. The
-frozen model’s separate test AUC is 0.718.</p>
+<p>42 seconds. Point to the response, then the predictors. The
+coefficient compares odds for students with the same grade and
+course.</p>
 </div>
 </div>
-<div id="slide-5-why-draw-the-line-at-0.31" class="section level2">
-<h2>Slide 5: Why draw the line at 0.31?</h2>
-<div class="spoken" data-slide="5" data-speaker="Speaker 3">
+<div id="slide-5-how-well-does-the-model-predict" class="section level2">
+<h2>Slide 5: How well does the model predict?</h2>
+<div class="spoken" data-slide="5" data-speaker="Speaker 2">
+<p>AUC measures how often a student with a dropout record gets a higher
+score than one without. The original model had a test AUC of 0.718,
+compared with 0.5 when everyone got the same score. Adding prior
+qualification raised test AUC to 0.723 and slightly lowered probability
+error. The change is uncertain, so we keep using the original model for
+our warning comparison. How do we turn its scores into warnings?</p>
+</div>
+<div class="cue">
+<p>43 seconds, including the handover. Read across the AUC column. If
+asked about pseudo-R², it measures training fit relative to an
+intercept-only model. The test AUC change could be zero.</p>
+</div>
+</div>
+<div id="slide-6-why-draw-the-line-at-0.31" class="section level2">
+<h2>Slide 6: Why draw the line at 0.31?</h2>
+<div class="spoken" data-slide="6" data-speaker="Speaker 3">
 <p>We chose the cutoff on the validation set. Our target was to flag at
 least seven in ten students with recorded dropout. Among the cutoffs
 that met it, we picked the one with the fewest false warnings. At 0.31,
@@ -528,38 +543,39 @@ cutoff and evaluated it on a separate test set.</p>
 project choice. It is a goal on the validation records.</p>
 </div>
 </div>
-<div id="slide-6-who-received-a-warning-on-the-test-set" class="section level2">
-<h2>Slide 6: Who received a warning on the test set?</h2>
-<div class="spoken" data-slide="6" data-speaker="Speaker 3">
-<p>On the test set, 409 students received a warning. 187 of them had
-recorded dropout, and another 98 students with recorded dropout received
-no warning. Now imagine we warned nobody. We’d correctly leave the 604
-students with no recorded dropout unflagged. That’s 67.9% accuracy, even
-though we’d miss every one of the 285 students with recorded
-dropout.</p>
-</div>
-<div class="cue">
-<p>46 seconds. Point to 409 warnings and 98 missed students. Then point
-to the no-warning example and explain why its accuracy looks high.</p>
-</div>
-</div>
-<div id="slide-7-more-students-reached-more-follow-up" class="section level2">
-<h2>Slide 7: More students reached, more follow-up</h2>
+<div id="slide-7-how-many-recorded-dropouts-did-we-catch" class="section level2">
+<h2>Slide 7: How many recorded dropouts did we catch?</h2>
 <div class="spoken" data-slide="7" data-speaker="Speaker 3">
-<p>Dropping the cutoff from 0.50 to 0.31 means 284 more students to
-follow up with on this test set. We’d reach 107 more students who later
-had a dropout recorded and issue 177 more false warnings. If the
-university can handle those extra check-ins, the lower cutoff may be
-worthwhile. We still missed 98 students. Who were they?</p>
+<p>Now we kept the cutoff at 0.31 and used it on a separate test set. Of
+the 889 test students, 285 had a recorded dropout. We warned 187 of
+those students, or 65.6%, and missed 98. That’s the same measure we used
+on validation, with a new group of students. What would change if we
+used a higher cutoff on these same test students?</p>
 </div>
 <div class="cue">
-<p>30 seconds, including the handover. Let the question land. Speaker 4
-takes over as the two recorded-gender groups appear.</p>
+<p>33 seconds. Say that the test students are a separate group. Point to
+187 of 285 and remind listeners that slide 6 used the same calculation
+on validation.</p>
 </div>
 </div>
-<div id="slide-8-who-did-the-rule-miss" class="section level2">
-<h2>Slide 8: Who did the rule miss?</h2>
-<div class="spoken" data-slide="8" data-speaker="Speaker 4">
+<div id="slide-8-more-students-reached-more-follow-up" class="section level2">
+<h2>Slide 8: More students reached, more follow-up</h2>
+<div class="spoken" data-slide="8" data-speaker="Speaker 3">
+<p>Look at the first row. Never warning gets 604 of 889 decisions right,
+or 67.9%. It still catches zero dropouts. We care about who a warning
+reaches. Compared with 0.50, 0.31 catches 107 more dropouts and adds 177
+false warnings. Staff would need to handle 284 extra check-ins. Even
+then, we miss 98 recorded dropouts. Who are they?</p>
+</div>
+<div class="cue">
+<p>37 seconds, including the handover. Point across the first row from
+67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4
+takes over on the next slide.</p>
+</div>
+</div>
+<div id="slide-9-who-did-the-rule-miss" class="section level2">
+<h2>Slide 9: Who did the rule miss?</h2>
+<div class="spoken" data-slide="9" data-speaker="Speaker 4">
 <p>Start with the denominators. These 144 women and 141 men all had a
 dropout recorded. The same rule missed 64 women, or 44.4%, and 34 men,
 or 24.1%. The gap was 20.3 percentage points. We resampled the test
@@ -568,15 +584,15 @@ bootstrap interval for that gap ran from 9.5 to 30.7 points. What
 happens to the gap if we raise the cutoff?</p>
 </div>
 <div class="cue">
-<p>50 seconds. First point to 144 and 141, then to the female circle and
+<p>47 seconds. First point to 144 and 141, then to the female circle and
 male triangle. Pause after “percentage points”. The interval belongs to
 the difference between rates. The source records gender in two
 administrative categories.</p>
 </div>
 </div>
-<div id="slide-9-a-smaller-gap-can-mean-more-missed-students" class="section level2">
-<h2>Slide 9: A smaller gap can mean more missed students</h2>
-<div class="spoken" data-slide="9" data-speaker="Speaker 4">
+<div id="slide-10-a-smaller-gap-can-mean-more-missed-students" class="section level2">
+<h2>Slide 10: A smaller gap can mean more missed students</h2>
+<div class="spoken" data-slide="10" data-speaker="Speaker 4">
 <p>At 0.50, the gap shrinks to 13.2 percentage points. Look where both
 markers went. The rule now misses 78.5% of the women and 65.2% of the
 men with a dropout record. Total misses rise from 98 to 205. If I looked
@@ -584,14 +600,14 @@ only at the gap, I’d miss the main point. In both groups, someone who
 later had a dropout recorded was less likely to get a warning.</p>
 </div>
 <div class="cue">
-<p>38 seconds. Pause for one beat after the smaller gap. Trace both
+<p>36 seconds. Pause for one beat after the smaller gap. Trace both
 markers to the right on the same 0–100% axis. Both cutoffs were already
 in the analysis. The validation-selected cutoff stays 0.31.</p>
 </div>
 </div>
-<div id="slide-10-what-a-university-could-do-next" class="section level2">
-<h2>Slide 10: What a university could do next</h2>
-<div class="spoken" data-slide="10" data-speaker="Speaker 4">
+<div id="slide-11-what-a-university-could-do-next" class="section level2">
+<h2>Slide 11: What a university could do next</h2>
+<div class="spoken" data-slide="11" data-speaker="Speaker 4">
 <p>Before using a rule like this, I’d ask two questions. Does it hold up
 in the next intake, and can advisers follow up that many warnings? An
 adviser could use a warning to offer a conversation and check what the
@@ -600,12 +616,12 @@ conversation actually helps students stay would take a study of the
 support itself. Thank you.</p>
 </div>
 <div class="cue">
-<p>32 seconds. Look up for the last sentence. Turn to slide 11 for
+<p>32 seconds. Look up for the last sentence. Turn to slide 12 for
 questions. Your main talk ends here.</p>
 </div>
 </div>
-<div id="slide-11-sources-and-acknowledgements" class="section level2">
-<h2>Slide 11: Sources and acknowledgements</h2>
+<div id="slide-12-sources-and-acknowledgements" class="section level2">
+<h2>Slide 12: Sources and acknowledgements</h2>
 <p>Keep this slide available during questions. The group can show the
 original data description, the two Data to Viz entries on boxplots and
 interval labels, and the report’s tool disclosure. Speaker 4 can take

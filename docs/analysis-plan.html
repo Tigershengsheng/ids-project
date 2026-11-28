@@ -374,6 +374,8 @@ timing</a></li>
 <li><a href="#partition-fitting-and-warning-rule" id="toc-partition-fitting-and-warning-rule">Partition, fitting and
 warning rule</a></li>
 <li><a href="#evaluation-and-uncertainty" id="toc-evaluation-and-uncertainty">Evaluation and uncertainty</a></li>
+<li><a href="#check-in-follow-up" id="toc-check-in-follow-up">Check-in
+follow-up</a></li>
 <li><a href="#limitations-and-boundaries" id="toc-limitations-and-boundaries">Limitations and boundaries</a></li>
 <li><a href="#outstanding-course-actions" id="toc-outstanding-course-actions">Outstanding course actions</a></li>
 </ul></li>
@@ -473,6 +475,22 @@ multiple-comparison correction. They are descriptive evidence, not tests
 that certify equality or discrimination. A separate binned
 probability-calibration figure uses common score bands and is not
 labelled proof of binary sufficiency.</p>
+</div>
+<div id="check-in-follow-up" class="section level2">
+<h2>Check-in follow-up</h2>
+<p>After the model-quality feedback, compare single-variable extensions
+on the original validation partition. Fit each on the original training
+rows. Consider prior qualification (secondary education code 1 versus
+all others), prior qualification grade and Displaced. An extension must
+increase validation AUC and reduce validation Brier score to advance.
+Rank eligible candidates by validation AUC, then Brier. Compare the
+selected extension, the original and the constant training-rate score on
+the same historical test set. Report McFadden’s pseudo-R² on training
+and use shared bootstrap draws to describe uncertainty in the test AUC
+difference. The historical test partition has already supported the
+original results. A later cohort would provide a fresh check. Continue
+to use the original fit and cutoff for the warning and group
+analyses.</p>
 </div>
 <div id="limitations-and-boundaries" class="section level2">
 <h2>Limitations and boundaries</h2>

@@ -76,8 +76,8 @@ def plain(node):
 def english_notes():
     document = html.fromstring((ROOT / "speaker-notes.html").read_text(encoding="utf-8-sig"))
     spoken = document.xpath('//div[@data-slide and @data-speaker]')
-    if [int(node.get("data-slide")) for node in spoken] != list(range(1, 11)):
-        raise ValueError("Knit speaker-notes.Rmd first. Expected slides 1–10.")
+    if not spoken or [int(node.get("data-slide")) for node in spoken] != list(range(1, len(spoken) + 1)):
+        raise ValueError("Knit speaker-notes.Rmd first. Spoken slides must be numbered consecutively.")
     story = []
     timing = []
     previous_speaker = None
@@ -93,8 +93,8 @@ def english_notes():
                 story.append(PageBreak())
             story += [para(speaker, "title")]
             if slide == 1:
-                story += [para("English rehearsal script · Ten spoken slides, then sources for questions. "
-                               "Target 6:48, including handovers, pointing and pauses.", "cue")]
+                story += [para("English rehearsal script · Includes planned time for handovers, "
+                               "pointing and pauses.", "cue")]
             previous_speaker = speaker
         text = plain(node)
         story.append(KeepTogether([para(name, "heading"), para(text, "speech"), para(cue, "cue")]))

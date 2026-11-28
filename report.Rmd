@@ -39,6 +39,7 @@ female <- by_gender[by_gender$gender == "Female", ]
 male <- by_gender[by_gender$gender == "Male", ]
 gap <- subset(results$gaps, metric == "FNR")
 auc_interval <- subset(results$overall_intervals, metric == "AUC")
+extension <- results$model_extension
 
 fit <- readRDS("results/fitted-models.rds")$primary
 course_reference <- fit$xlevels$course[1]
@@ -107,7 +108,7 @@ ggplot2::ggplot(eda, ggplot2::aes(Outcome, Value, fill = Outcome)) +
 
 ## 3. Methods
 
-We used a fixed seed (`r config$seed`) to split the records by original outcome and recorded gender into training (`r fmt(config$training_n)`), validation (`r fmt(config$validation_n)`) and test (`r fmt(config$test_n)`) sets. We fitted a logistic regression on training data using age and admission grade scaled in tens, plus a course factor. The model estimates a probability from a binary outcome. Its age and grade terms are linear on the log-odds scale and share the same slopes across courses.
+We stratified by original outcome and recorded gender and used a fixed seed (`r config$seed`) for the training (`r fmt(config$training_n)`), validation (`r fmt(config$validation_n)`) and test (`r fmt(config$test_n)`) split. The response was binary (recorded Dropout = 1, Graduate or Enrolled = 0). The explanatory variables were numerical age and admission grade, scaled in tens, and course, a categorical factor. Logistic regression estimates a probability. Age and grade enter linearly on the log-odds scale, with the same slopes across courses.
 
 On validation data, we selected the cutoff with the highest specificity among those that reached at least 70% sensitivity, breaking ties in favour of the higher cutoff. We chose 70% to illustrate a warning policy that prioritises finding dropouts. We then evaluated that fixed rule on the test set against the same model at 0.50 and a baseline that never warns.
 
@@ -199,6 +200,20 @@ knitr::kable(cv_table, row.names = FALSE,
 
 Adding course improved AUC and reduced squared probability error in all five folds. That supports keeping course as a predictor in these historical data. This follow-up used the training records only. The test AUC of `r fmt(selected$AUC, 3)` describes the original fitted model.
 
+### Does one more enrolment variable help?
+
+We added prior qualification (UCI code 1, secondary education, versus other), prior qualification grade and Displaced in separate training fits. Prior qualification alone raised validation AUC and lowered Brier score. We compared it with the original and a constant training-rate benchmark on the same historical test set.
+
+```{r enrolment-model-comparison}
+comparison_table <- extension$test
+comparison_table$train_pseudo_r2 <- c(NA, extension$validation$train_pseudo_r2[c(1, which(extension$validation$selected))])
+knitr::kable(comparison_table, digits = 3, row.names = FALSE,
+             col.names = c("Model", "Test AUC", "Test Brier", "Training McFadden pseudo-R²"),
+             caption = "Table 6. Comparison against a constant risk score and one additional entry factor.")
+```
+
+The original scores rank outcomes better than a constant score. Brier is the mean squared probability error. McFadden’s pseudo-R² compares training fit to an intercept-only logistic model. The paired 95% interval for the test AUC gain (`r fmt(extension$auc_delta_ci[1], 3)` to `r fmt(extension$auc_delta_ci[2], 3)`) includes zero. The test set had already been used to evaluate the original model. We retain its warning rule and would check the extension on a new cohort.
+
 ## 5. Discussion and limitations
 
 The enrolment model detected about two-thirds of recorded dropouts at the chosen cutoff. That came with 222 false warnings and noticeably different error rates across groups. The observed gaps do not identify their causes. Course mix, underlying dropout rates and the institution's recording practices may all matter. Keeping Enrolled in the original records preserves the distinction between continuing and graduating. Restricting evaluation to Dropout and Graduate raises AUC to 0.756 for the same primary fit, but changes the evaluation population. That result is about students with a resolved outcome, so we report it as a sensitivity check.
@@ -217,4 +232,4 @@ The [group repository](https://github.com/Tigershengsheng/ids-project) contains 
 
 ## Generative AI disclosure
 
-Our team chose the project topic and directed the focus on threshold trade-offs and the exploratory Displaced comparison. ChatGPT assisted with code, source checks, report drafting and revision, and presentation design. The group's presentation draft also used AI-generated illustrative images. All numerical results in this report are generated in R.
+Our team chose the topic and directed the focus on warning trade-offs and the exploratory Displaced comparison. ChatGPT assisted with code, source checks, report and presentation revisions, and the follow-up model comparison. Earlier slides used AI-generated illustrations. All numerical results are generated in R.

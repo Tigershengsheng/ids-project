@@ -1,12 +1,11 @@
 # Spoken English for both the main deck and the four-person rehearsal script.
 # Source R/setup.R before calling this function from the project root.
 talk_notes <- function() {
-  source("R/training-course-cv.R", local = TRUE)
-  cv <- training_course_cv()$average
+  model_comparison <- load_results()$model_extension$test
   read_result <- function(file) read.csv(file.path("results", file))
   metrics <- read_result("test-metrics.csv")
-  baseline <- subset(metrics, Rule == "Always no warning")
   comparison <- subset(metrics, Rule == "Enrolment model: threshold 0.50")
+  baseline <- subset(metrics, Rule == "Always no warning")
   selected <- subset(metrics, Rule == "Enrolment model: validation rule")
   rate <- read_result("fairness-group-metrics.csv")
   alt <- read_result("fairness-threshold-05.csv")
@@ -25,14 +24,15 @@ talk_notes <- function() {
 
     "We looked at 4,424 records at the normal end of the programme, usually three years after entry, or four for Nursing. The institution recorded 1,421 dropouts. That includes some students who changed course or institution. Another 794 were still enrolled. We kept them, alongside graduates, as students with no recorded dropout at that point. They may have graduated later. So what could we actually have known about any of these students on enrolment day?",
 
-    "Start with age in the training records. The line inside each box marks the median. It was 22 for the dropout group and 19 for graduates. Admission grades overlap too. Pick a single age or grade and you can easily find students with different outcomes. Quiz 7 led us to Data to Viz. Boxes hide how many people they represent, so we added the group sizes underneath.",
+    "Start with age in the training records. The line marks the median and the box covers the middle half. The median age was 22 for recorded dropouts and 19 for graduates, but the age and grade distributions both overlap. That gives us a reason to combine the inputs.",
+
+    "Our response variable is recorded dropout, coded zero or one. We use logistic regression so the output is a probability. Age and admission grade are numerical. Course is a factor because the numbers are just codes. At the same grade and course, the model associates ten extra years of age with about twice the odds of recorded dropout. We fit on training data, make our choices on validation data, and assess performance on separate test records.",
 
     paste0(
-      "We combined age, admission grade and course in a logistic regression. It gives each student an estimated probability of recorded dropout. Each course is a category because the numbers are just course codes. We fitted the model on training records, chose the cutoff on validation records, and evaluated it on test records. Later, we checked the value of course within training alone. Across five folds, adding course raised average AUC from ",
-      num(cv["without_course","AUC"],3),
-      " to ",
-      num(cv["with_course","AUC"],3),
-      ". A score still leaves a practical question. When should it trigger a warning?"
+      "AUC measures how often a student with a dropout record gets a higher score than one without. The original model had a test AUC of ",
+      num(model_comparison$test_auc[2],3), ", compared with 0.5 when everyone got the same score. ",
+      "Adding prior qualification raised test AUC to ", num(model_comparison$test_auc[3],3),
+      " and slightly lowered probability error. The change is uncertain, so we keep using the original model for our warning comparison. How do we turn its scores into warnings?"
     ),
 
     paste0(
@@ -42,20 +42,19 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "On the test set, ", num(selected$TP + selected$FP), " students received a warning. ",
-      num(selected$TP), " of them had recorded dropout, and another ", num(selected$FN),
-      " students with recorded dropout received no warning. Now imagine we warned nobody. We'd correctly leave the ",
-      num(baseline$TN), " students with no recorded dropout unflagged. That's ",
-      pct(baseline$Accuracy), " accuracy, even though we'd miss every one of the ",
-      num(baseline$FN), " students with recorded dropout."
+      "Now we kept the cutoff at 0.31 and used it on a separate test set. Of the ",
+      num(selected$n), " test students, ", num(selected$TP + selected$FN), " had a recorded dropout. We warned ",
+      num(selected$TP), " of those students, or ", pct(selected$Sensitivity), ", and missed ",
+      num(selected$FN), ". That's the same measure we used on validation, with a new group of students. What would change if we used a higher cutoff on these same test students?"
     ),
 
     paste0(
-      "Dropping the cutoff from 0.50 to 0.31 means ", num((selected$TP + selected$FP) - (comparison$TP + comparison$FP)),
-      " more students to follow up with on this test set. We'd reach ", num(selected$TP-comparison$TP),
-      " more students who later had a dropout recorded and issue ", num(selected$FP-comparison$FP),
-      " more false warnings. If the university can handle those extra check-ins, the lower cutoff may be worthwhile. We still missed ",
-      num(selected$FN), " students. Who were they?"
+      "Look at the first row. Never warning gets ", num(baseline$TN), " of ", num(baseline$n),
+      " decisions right, or ", pct(baseline$Accuracy), ". It still catches zero dropouts. We care about who a warning reaches. ",
+      "Compared with 0.50, 0.31 catches ", num(selected$TP - comparison$TP), " more dropouts and adds ",
+      num(selected$FP - comparison$FP), " false warnings. Staff would need to handle ",
+      num((selected$TP + selected$FP) - (comparison$TP + comparison$FP)),
+      " extra check-ins. Even then, we miss ", num(selected$FN), " recorded dropouts. Who are they?"
     ),
 
     paste0(
@@ -95,7 +94,7 @@ talk_notes <- function() {
     ),
 
     "Before using a rule like this, I'd ask two questions. Does it hold up in the next intake, and can advisers follow up that many warnings? An adviser could use a warning to offer a conversation and check what the student needs. We measured a university record. Finding out whether that conversation actually helps students stay would take a study of the support itself. Thank you.",
-    ""  # Slide 11 stays on screen for questions.
+    ""  # Slide 12 stays on screen for questions.
   )
 }
 
