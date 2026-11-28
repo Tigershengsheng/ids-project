@@ -26,7 +26,7 @@ source("R/talk-figures.R")
 talk_figures(r)
 source("R/talk-notes.R")
 spoken <- talk_notes()
-stopifnot(length(spoken) == 12L)
+stopifnot(length(spoken) == 13L)
 
 m <- subset(r$metrics, Rule == "Enrolment model: validation rule")
 comparison <- subset(r$metrics, Rule == "Enrolment model: threshold 0.50")
@@ -104,17 +104,28 @@ class: cover
 
 ---
 
+<h1>Training, validation and test sets</h1>
+<table class="compare-table split-table"><thead><tr><th>Data split</th><th>Student records</th><th>Purpose</th></tr></thead>
+<tbody><tr><td>Training</td><td>`r num(r$configuration$training_n)`</td><td>Fit the model.</td></tr>
+<tr><td>Validation</td><td>`r num(r$configuration$validation_n)`</td><td>Compare candidate predictors and choose the warning cutoff.</td></tr>
+<tr><td>Test</td><td>`r num(r$configuration$test_n)`</td><td>Measure performance on separate records.</td></tr></tbody></table>
+
+???
+
+`r spoken[4]`
+
+---
+
 <div class="eyebrow">Enrolment-time prediction</div>
 <h1>Our logistic regression model</h1>
 <div class="model-formula">dropout ~ age + admission grade + course</div>
 <div class="model-detail"><strong>Response variable.</strong> Recorded dropout (1) or no recorded dropout at the endpoint (0).</div>
 <div class="model-detail"><strong>Explanatory variables.</strong> Age and admission grade are numerical. Course is a categorical factor. Logistic regression turns these inputs into a probability from 0 to 1.</div>
 <div class="model-detail"><strong>Reading a coefficient.</strong> At the same grade and course, 10 more years of age were associated with `r num(age_odds, 2)` times the odds of recorded dropout.</div>
-<div class="foot"><strong>Training (`r num(r$configuration$training_n)`)</strong> fits the model. <strong>Validation (`r num(r$configuration$validation_n)`)</strong> selects the cutoff and compares candidate variables. <strong>Test (`r num(r$configuration$test_n)`)</strong> measures performance on separate records.</div>
 
 ???
 
-`r spoken[4]`
+`r spoken[5]`
 
 ---
 
@@ -130,7 +141,7 @@ class: cover
 
 ???
 
-`r spoken[5]`
+`r spoken[6]`
 
 ---
 
@@ -144,7 +155,7 @@ class: cover
 
 ???
 
-`r spoken[6]`
+`r spoken[7]`
 
 ---
 
@@ -159,7 +170,7 @@ class: cover
 
 ???
 
-`r spoken[7]`
+`r spoken[8]`
 
 ---
 
@@ -176,7 +187,7 @@ class: cover
 
 ???
 
-`r spoken[8]`
+`r spoken[9]`
 
 ---
 
@@ -190,7 +201,7 @@ class: fair-page
 
 ???
 
-`r spoken[9]`
+`r spoken[10]`
 
 ---
 
@@ -204,7 +215,7 @@ class: fair-page
 
 ???
 
-`r spoken[10]`
+`r spoken[11]`
 
 ---
 
@@ -219,7 +230,7 @@ class: fair-page
 
 ???
 
-`r spoken[11]`
+`r spoken[12]`
 
 ---
 

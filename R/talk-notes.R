@@ -26,7 +26,9 @@ talk_notes <- function() {
 
     "Start with age in the training records. The line marks the median and the box covers the middle half. The median age was 22 for recorded dropouts and 19 for graduates, but the age and grade distributions both overlap. That gives us a reason to combine the inputs.",
 
-    "Our response variable is recorded dropout, coded zero or one. We use logistic regression so the output is a probability. Age and admission grade are numerical. Course is a factor because the numbers are just codes. At the same grade and course, the model associates ten extra years of age with about twice the odds of recorded dropout. We fit on training data, make our choices on validation data, and assess performance on separate test records.",
+    "We split the records into three groups. We fit the model on training data, make our choices on validation data, and measure performance on separate test records. So what exactly are we fitting?",
+
+    "Our response variable is recorded dropout, coded zero or one. We use logistic regression to estimate a probability. Age and admission grade are numerical, and course is a factor. At the same grade and course, ten extra years of age are associated with about twice the odds of recorded dropout. How well do those probabilities rank the test students?",
 
     paste0(
       "AUC measures how often a student with a dropout record gets a higher score than one without. The original model had a test AUC of ",
@@ -94,7 +96,7 @@ talk_notes <- function() {
     ),
 
     "Before using a rule like this, I'd ask two questions. Does it hold up in the next intake, and can advisers follow up that many warnings? An adviser could use a warning to offer a conversation and check what the student needs. We measured a university record. Finding out whether that conversation actually helps students stay would take a study of the support itself. Thank you.",
-    ""  # Slide 12 stays on screen for questions.
+    ""  # Slide 13 stays on screen for questions.
   )
 }
 
