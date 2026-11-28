@@ -719,8 +719,9 @@ AUC of 0.718 describes the original fitted model.</p>
 <p>We added prior qualification (UCI code 1, secondary education, versus
 other), prior qualification grade and Displaced in separate training
 fits. Prior qualification alone raised validation AUC and lowered Brier
-score. We compared it with the original and a constant training-rate
-benchmark on the same historical test set.</p>
+score, so we advanced it using validation results. We compared it with
+the original and a constant training-rate benchmark on the same
+historical test set.</p>
 <table>
 <caption>Table 6. Comparison against a constant risk score and one
 additional entry factor.</caption>
@@ -762,9 +763,11 @@ additional entry factor.</caption>
 <p>The original scores rank outcomes better than a constant score. Brier
 is the mean squared probability error. McFadden’s pseudo-R² compares
 training fit to an intercept-only logistic model. The paired 95%
-interval for the test AUC gain (-0.002 to 0.011) includes zero. The test
-set had already been used to evaluate the original model. We retain its
-warning rule and would check the extension on a new cohort.</p>
+interval for the test AUC change (-0.002 to 0.011) includes zero, so the
+small gain is uncertain. We had already inspected the original model’s
+results on this test set. We treat the comparison as exploratory and
+retain the original model for the formal warning and group results.
+Adopting the extension would require evaluation on a fresh cohort.</p>
 </div>
 </div>
 <div id="discussion-and-limitations" class="section level2">

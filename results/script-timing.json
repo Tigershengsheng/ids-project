@@ -5,19 +5,19 @@
       "slide": 1,
       "speaker": "Speaker 1",
       "words": 70,
-      "target_seconds": 38
+      "target_seconds": 34
     },
     {
       "slide": 2,
       "speaker": "Speaker 1",
       "words": 74,
-      "target_seconds": 42
+      "target_seconds": 37
     },
     {
       "slide": 3,
-      "speaker": "Speaker 2",
-      "words": 48,
-      "target_seconds": 30
+      "speaker": "Speaker 1",
+      "words": 49,
+      "target_seconds": 29
     },
     {
       "slide": 4,
@@ -29,31 +29,31 @@
       "slide": 5,
       "speaker": "Speaker 2",
       "words": 74,
-      "target_seconds": 34
+      "target_seconds": 43
     },
     {
       "slide": 6,
       "speaker": "Speaker 2",
-      "words": 71,
-      "target_seconds": 36
+      "words": 73,
+      "target_seconds": 42
     },
     {
       "slide": 7,
       "speaker": "Speaker 3",
       "words": 61,
-      "target_seconds": 35
+      "target_seconds": 33
     },
     {
       "slide": 8,
       "speaker": "Speaker 3",
       "words": 64,
-      "target_seconds": 33
+      "target_seconds": 31
     },
     {
       "slide": 9,
       "speaker": "Speaker 3",
       "words": 58,
-      "target_seconds": 37
+      "target_seconds": 36
     },
     {
       "slide": 10,
@@ -74,6 +74,6 @@
       "target_seconds": 32
     }
   ],
-  "total_words": 757,
+  "total_words": 760,
   "target_seconds": 420
 }

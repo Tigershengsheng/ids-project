@@ -24,17 +24,17 @@ talk_notes <- function() {
 
     "We looked at 4,424 records at the normal end of the programme, usually three years after entry, or four for Nursing. The institution recorded 1,421 dropouts. That includes some students who changed course or institution. Another 794 were still enrolled. We kept them, alongside graduates, as students with no recorded dropout at that point. They may have graduated later. So what could we actually have known about any of these students on enrolment day?",
 
-    "Start with age in the training records. The line marks the median and the box covers the middle half. The median age was 22 for recorded dropouts and 19 for graduates, but the age and grade distributions both overlap. That gives us a reason to combine the inputs.",
+    "In the training records, the median age was 22 for recorded dropouts and 19 for graduates. The line marks the median and the box covers the middle half. Age and grade both overlap across outcomes. I'll hand over to our second speaker to explain how we combine those inputs.",
 
     "We split the records into three groups. We fit the model on training data, make our choices on validation data, and measure performance on separate test records. So what exactly are we fitting?",
 
     "This is the actual logistic regression we fitted in R. The response is recorded dropout, coded zero or one. R estimates a coefficient for age, admission grade and each course relative to the reference. Here is what the fit predicts for a 20-year-old in the reference course with a grade of 130. The fitted equation gives about a 40 percent probability of recorded dropout. How well do scores like this rank the test students?",
 
     paste0(
-      "AUC measures how often a student with a dropout record gets a higher score than one without. The original model had a test AUC of ",
+      "AUC measures how well the scores rank recorded dropouts above other students. Our original model scored ",
       num(model_comparison$test_auc[2],3), ", compared with 0.5 when everyone got the same score. ",
-      "Adding prior qualification raised test AUC to ", num(model_comparison$test_auc[3],3),
-      " and slightly lowered probability error. The change is uncertain, so we keep using the original model for our warning comparison. How do we turn its scores into warnings?"
+      "Adding prior qualification scored ", num(model_comparison$test_auc[3],3),
+      ". The interval for that change includes zero, and we had already seen results on these test records. So we treat it as exploratory. We use the highlighted original model for the rest of the talk. How did we choose when to warn?"
     ),
 
     paste0(

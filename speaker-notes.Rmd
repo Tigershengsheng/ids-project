@@ -24,8 +24,8 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 
 | Speaker | Slides | Clock when handing over | What the audience should understand |
 | --- | --- | --- | --- |
-| 1 | 1–2 | 1:20 | Who is in the data and what was recorded. |
-| 2 | 3–6 | 3:20 | How the logistic model works and how well it predicts. |
+| 1 | 1–3 | 1:40 | Who is in the data, what was recorded, and how age and grade overlap. |
+| 2 | 4–6 | 3:25 | How the logistic model works, how well it predicts, and why we kept it. |
 | 3 | 7–9 | 5:05 | How many the rule catches and what the warnings cost in staff time. |
 | 4 | 10–12 | 7:00 | Why a smaller gap can still leave both groups worse off on missed warnings. |
 
@@ -36,7 +36,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-38 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
+34 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
 :::
 
 ## Slide 2: What counts as a dropout?
@@ -46,17 +46,17 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-42 seconds, including the handover. Point to Dropout, then Enrolled. Other students who still need support may also sit in the other bars. Let Speaker 2 pick up the question.
+37 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
 :::
 
 ## Slide 3: The groups overlap at enrolment
 
-::: {.spoken data-slide="3" data-speaker="Speaker 2"}
+::: {.spoken data-slide="3" data-speaker="Speaker 1"}
 `r talk[3]`
 :::
 
 ::: {.cue}
-30 seconds. Indicate the median line on the age plot, then the overlap on the admissions plot. Both panels use training records only.
+29 seconds, including the handover. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
 :::
 
 ## Slide 4: Training, validation and test sets
@@ -76,7 +76,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-34 seconds. Point to the fitted equation, then the worked prediction. If asked, the age coefficient is per ten years and gives about twice the odds at the same grade and course.
+43 seconds. Point to the fitted equation, then the worked prediction. If asked, the age coefficient is per ten years and gives about twice the odds at the same grade and course.
 :::
 
 ## Slide 6: How well does the model predict?
@@ -86,7 +86,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-36 seconds, including the handover. Read across the AUC column. If asked about pseudo-R², it measures training fit relative to an intercept-only model. The test AUC change could be zero.
+42 seconds, including the handover. Point to the highlighted original model first. Explain why the small AUC difference is uncertain and why a fresh test set is needed before adopting the extension.
 :::
 
 ## Slide 7: Why draw the line at 0.31?
@@ -96,7 +96,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-35 seconds. Point once to the chosen cutoff. The 70% target was our project choice. It is a goal on the validation records.
+33 seconds. Point once to the chosen cutoff. The 70% target was our project choice. It is a goal on the validation records.
 :::
 
 ## Slide 8: How many recorded dropouts did we catch?
@@ -106,7 +106,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-33 seconds. Say that the test students are a separate group. Point to 187 of 285 and remind listeners that slide 7 used the same calculation on validation.
+31 seconds. Say that the test students are a separate group. Point to 187 of 285 and remind listeners that slide 7 used the same calculation on validation.
 :::
 
 ## Slide 9: More students reached, more follow-up
@@ -116,7 +116,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-37 seconds, including the handover. Point across the first row from 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4 takes over on the next slide.
+36 seconds, including the handover. Point across the first row from 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4 takes over on the next slide.
 :::
 
 ## Slide 10: Who did the rule miss?

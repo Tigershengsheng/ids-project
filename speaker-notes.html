@@ -425,15 +425,17 @@ full run together.</p>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>1–2</td>
-<td>1:20</td>
-<td>Who is in the data and what was recorded.</td>
+<td>1–3</td>
+<td>1:40</td>
+<td>Who is in the data, what was recorded, and how age and grade
+overlap.</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>3–6</td>
-<td>3:20</td>
-<td>How the logistic model works and how well it predicts.</td>
+<td>4–6</td>
+<td>3:25</td>
+<td>How the logistic model works, how well it predicts, and why we kept
+it.</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -463,7 +465,7 @@ a Portuguese institution. Our question has two parts. How well could we
 flag later recorded dropout, and who would that warning miss?</p>
 </div>
 <div class="cue">
-<p>38 seconds. Give the room a moment to look at the dots. Say “recorded
+<p>34 seconds. Give the room a moment to look at the dots. Say “recorded
 dropout” clearly.</p>
 </div>
 </div>
@@ -479,23 +481,22 @@ have graduated later. So what could we actually have known about any of
 these students on enrolment day?</p>
 </div>
 <div class="cue">
-<p>42 seconds, including the handover. Point to Dropout, then Enrolled.
-Other students who still need support may also sit in the other bars.
-Let Speaker 2 pick up the question.</p>
+<p>37 seconds. Point to Dropout, then Enrolled. Use the last question to
+move to the age and grade distributions.</p>
 </div>
 </div>
 <div id="slide-3-the-groups-overlap-at-enrolment" class="section level2">
 <h2>Slide 3: The groups overlap at enrolment</h2>
-<div class="spoken" data-slide="3" data-speaker="Speaker 2">
-<p>Start with age in the training records. The line marks the median and
-the box covers the middle half. The median age was 22 for recorded
-dropouts and 19 for graduates, but the age and grade distributions both
-overlap. That gives us a reason to combine the inputs.</p>
+<div class="spoken" data-slide="3" data-speaker="Speaker 1">
+<p>In the training records, the median age was 22 for recorded dropouts
+and 19 for graduates. The line marks the median and the box covers the
+middle half. Age and grade both overlap across outcomes. I’ll hand over
+to our second speaker to explain how we combine those inputs.</p>
 </div>
 <div class="cue">
-<p>30 seconds. Indicate the median line on the age plot, then the
-overlap on the admissions plot. Both panels use training records
-only.</p>
+<p>29 seconds, including the handover. Indicate the age median and the
+overlap on the grade plot. Both panels use training records only. Hand
+over to Speaker 2.</p>
 </div>
 </div>
 <div id="slide-4-training-validation-and-test-sets" class="section level2">
@@ -522,7 +523,7 @@ of recorded dropout. How well do scores like this rank the test
 students?</p>
 </div>
 <div class="cue">
-<p>34 seconds. Point to the fitted equation, then the worked prediction.
+<p>43 seconds. Point to the fitted equation, then the worked prediction.
 If asked, the age coefficient is per ten years and gives about twice the
 odds at the same grade and course.</p>
 </div>
@@ -530,17 +531,18 @@ odds at the same grade and course.</p>
 <div id="slide-6-how-well-does-the-model-predict" class="section level2">
 <h2>Slide 6: How well does the model predict?</h2>
 <div class="spoken" data-slide="6" data-speaker="Speaker 2">
-<p>AUC measures how often a student with a dropout record gets a higher
-score than one without. The original model had a test AUC of 0.718,
-compared with 0.5 when everyone got the same score. Adding prior
-qualification raised test AUC to 0.723 and slightly lowered probability
-error. The change is uncertain, so we keep using the original model for
-our warning comparison. How do we turn its scores into warnings?</p>
+<p>AUC measures how well the scores rank recorded dropouts above other
+students. Our original model scored 0.718, compared with 0.5 when
+everyone got the same score. Adding prior qualification scored 0.723.
+The interval for that change includes zero, and we had already seen
+results on these test records. So we treat it as exploratory. We use the
+highlighted original model for the rest of the talk. How did we choose
+when to warn?</p>
 </div>
 <div class="cue">
-<p>36 seconds, including the handover. Read across the AUC column. If
-asked about pseudo-R², it measures training fit relative to an
-intercept-only model. The test AUC change could be zero.</p>
+<p>42 seconds, including the handover. Point to the highlighted original
+model first. Explain why the small AUC difference is uncertain and why a
+fresh test set is needed before adopting the extension.</p>
 </div>
 </div>
 <div id="slide-7-why-draw-the-line-at-0.31" class="section level2">
@@ -553,7 +555,7 @@ we flagged 200 of 284 such students in validation. Then we froze the
 cutoff and evaluated it on a separate test set.</p>
 </div>
 <div class="cue">
-<p>35 seconds. Point once to the chosen cutoff. The 70% target was our
+<p>33 seconds. Point once to the chosen cutoff. The 70% target was our
 project choice. It is a goal on the validation records.</p>
 </div>
 </div>
@@ -567,7 +569,7 @@ on validation, with a new group of students. What would change if we
 used a higher cutoff on these same test students?</p>
 </div>
 <div class="cue">
-<p>33 seconds. Say that the test students are a separate group. Point to
+<p>31 seconds. Say that the test students are a separate group. Point to
 187 of 285 and remind listeners that slide 7 used the same calculation
 on validation.</p>
 </div>
@@ -582,7 +584,7 @@ false warnings. Staff would need to handle 284 extra check-ins. Even
 then, we miss 98 recorded dropouts. Who are they?</p>
 </div>
 <div class="cue">
-<p>37 seconds, including the handover. Point across the first row from
+<p>36 seconds, including the handover. Point across the first row from
 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4
 takes over on the next slide.</p>
 </div>

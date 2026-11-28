@@ -138,11 +138,10 @@ class: cover
 <h1>How well does the model predict?</h1>
 <table class="compare-table performance-table"><thead><tr><th>Model</th><th>Test AUC ↑</th><th>Test Brier ↓</th><th>Training pseudo-R²</th></tr></thead>
 <tbody><tr><td>Same risk for everyone</td><td>`r num(model_test$test_auc[1], 3)`</td><td>`r num(model_test$test_brier[1], 3)`</td><td>—</td></tr>
-<tr><td>Original enrolment model</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
-<tr class="chosen"><td>+ Prior qualification category</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
+<tr class="chosen"><td>Original model · used for warnings</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
+<tr><td>Exploratory · adds prior qualification</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
 <div class="table-interpretation"><strong>AUC</strong> measures how well the scores rank students. <strong>Brier</strong> is the mean squared probability error. <strong>McFadden’s pseudo-R²</strong> compares training fit with an intercept-only model.</div>
-<div class="table-interpretation">The original model separates outcomes better than a constant score. Adding prior qualification (secondary vs other) gave a small gain. The 95% interval for the AUC change includes zero.</div>
-<div class="foot">We keep the original model for the warning and group comparisons that follow.</div>
+<div class="table-interpretation"><strong>Why we kept the original.</strong> The 95% interval for the AUC change (`r num(ext$auc_delta_ci[1], 3)` to `r num(ext$auc_delta_ci[2], 3)`) includes zero. We had already seen results on these test records. The extension needs a fresh test set.</div>
 
 ???
 

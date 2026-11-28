@@ -222,7 +222,7 @@ We looked at 4,424 records at the normal end of the programme, usually three yea
 
 ???
 
-Start with age in the training records. The line marks the median and the box covers the middle half. The median age was 22 for recorded dropouts and 19 for graduates, but the age and grade distributions both overlap. That gives us a reason to combine the inputs.
+In the training records, the median age was 22 for recorded dropouts and 19 for graduates. The line marks the median and the box covers the middle half. Age and grade both overlap across outcomes. I&#39;ll hand over to our second speaker to explain how we combine those inputs.
 
 ---
 
@@ -255,15 +255,14 @@ This is the actual logistic regression we fitted in R. The response is recorded 
 &lt;h1&gt;How well does the model predict?&lt;/h1&gt;
 &lt;table class=&quot;compare-table performance-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Model&lt;/th&gt;&lt;th&gt;Test AUC ↑&lt;/th&gt;&lt;th&gt;Test Brier ↓&lt;/th&gt;&lt;th&gt;Training pseudo-R²&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Same risk for everyone&lt;/td&gt;&lt;td&gt;0.500&lt;/td&gt;&lt;td&gt;0.218&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Original enrolment model&lt;/td&gt;&lt;td&gt;0.718&lt;/td&gt;&lt;td&gt;0.188&lt;/td&gt;&lt;td&gt;0.098&lt;/td&gt;&lt;/tr&gt;
-&lt;tr class=&quot;chosen&quot;&gt;&lt;td&gt;+ Prior qualification category&lt;/td&gt;&lt;td&gt;0.723&lt;/td&gt;&lt;td&gt;0.187&lt;/td&gt;&lt;td&gt;0.100&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;tr class=&quot;chosen&quot;&gt;&lt;td&gt;Original model · used for warnings&lt;/td&gt;&lt;td&gt;0.718&lt;/td&gt;&lt;td&gt;0.188&lt;/td&gt;&lt;td&gt;0.098&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Exploratory · adds prior qualification&lt;/td&gt;&lt;td&gt;0.723&lt;/td&gt;&lt;td&gt;0.187&lt;/td&gt;&lt;td&gt;0.100&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
 &lt;div class=&quot;table-interpretation&quot;&gt;&lt;strong&gt;AUC&lt;/strong&gt; measures how well the scores rank students. &lt;strong&gt;Brier&lt;/strong&gt; is the mean squared probability error. &lt;strong&gt;McFadden’s pseudo-R²&lt;/strong&gt; compares training fit with an intercept-only model.&lt;/div&gt;
-&lt;div class=&quot;table-interpretation&quot;&gt;The original model separates outcomes better than a constant score. Adding prior qualification (secondary vs other) gave a small gain. The 95% interval for the AUC change includes zero.&lt;/div&gt;
-&lt;div class=&quot;foot&quot;&gt;We keep the original model for the warning and group comparisons that follow.&lt;/div&gt;
+&lt;div class=&quot;table-interpretation&quot;&gt;&lt;strong&gt;Why we kept the original.&lt;/strong&gt; The 95% interval for the AUC change (-0.002 to 0.011) includes zero. We had already seen results on these test records. The extension needs a fresh test set.&lt;/div&gt;
 
 ???
 
-AUC measures how often a student with a dropout record gets a higher score than one without. The original model had a test AUC of 0.718, compared with 0.5 when everyone got the same score. Adding prior qualification raised test AUC to 0.723 and slightly lowered probability error. The change is uncertain, so we keep using the original model for our warning comparison. How do we turn its scores into warnings?
+AUC measures how well the scores rank recorded dropouts above other students. Our original model scored 0.718, compared with 0.5 when everyone got the same score. Adding prior qualification scored 0.723. The interval for that change includes zero, and we had already seen results on these test records. So we treat it as exploratory. We use the highlighted original model for the rest of the talk. How did we choose when to warn?
 
 ---
 
