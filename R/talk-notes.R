@@ -41,29 +41,29 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "We chose the cutoff on the validation set. Our target was to flag at least seven in ten students with recorded dropout. Among the cutoffs that met it, we picked the one with the fewest false warnings. At 0.31, we flagged ",
+      "The original model gives us a risk score. To decide when to warn, we used the validation set. We required the rule to warn at least seven in ten recorded dropouts, then chose the cutoff with the fewest false warnings. At 0.31, we warned ",
       num(round(validation_dropouts * validation$Sensitivity)), " of ", num(validation_dropouts),
-      " such students in validation. Then we froze the cutoff and evaluated it on a separate test set."
+      " recorded dropouts. How did that same cutoff do on another group?"
     ),
 
     paste0(
-      "Now we kept the cutoff at 0.31 and used it on a separate test set. Of the ",
+      "We kept 0.31 and switched from validation to test. This was a separate group. Of the ",
       num(selected$n), " test students, ", num(selected$TP + selected$FN), " had a recorded dropout. We warned ",
-      num(selected$TP), " of those students, or ", pct(selected$Sensitivity), ", and missed ",
-      num(selected$FN), ". That's the same measure we used on validation, with a new group of students. What would change if we used a higher cutoff on these same test students?"
+      num(selected$TP), " of them, or ", pct(selected$Sensitivity), ", and missed ",
+      num(selected$FN), ". We can now compare different warning rules on these same test students."
     ),
 
     paste0(
-      "Look at the first row. Never warning gets ", num(baseline$TN), " of ", num(baseline$n),
-      " decisions right, or ", pct(baseline$Accuracy), ". It still catches zero dropouts. We care about who a warning reaches. ",
-      "Compared with 0.50, 0.31 catches ", num(selected$TP - comparison$TP), " more dropouts and adds ",
-      num(selected$FP - comparison$FP), " false warnings. Staff would need to handle ",
+      "Never warning looks reasonable if we only read the accuracy column. It gets ", pct(baseline$Accuracy),
+      " right because most students had no recorded dropout. It catches zero dropouts. Lowering the cutoff from 0.50 to 0.31 warns ",
+      num(selected$TP - comparison$TP), " more students with a dropout record, with ",
+      num(selected$FP - comparison$FP), " extra false warnings. That's ",
       num((selected$TP + selected$FP) - (comparison$TP + comparison$FP)),
-      " extra check-ins. Even then, we miss ", num(selected$FN), " recorded dropouts. Who are they?"
+      " extra check-ins if we follow up every warning. Who was still missed?"
     ),
 
     paste0(
-      "So who are those ", num(selected$FN), " students? Among women with a dropout record, we missed ",
+      "To understand the ", num(selected$FN), " missed warnings, start with the students who had recorded dropout. Among women with a dropout record, we missed ",
       num(female$FN), " of ", num(female$TP+female$FN), ", about ", pct(female$FNR,0),
       ". For men it was ", num(male$FN), " of ", num(male$TP+male$FN), ", about ", pct(male$FNR,0),
       ". That's a gap of about ", num(-100*gap$estimate,0), " points, with a bootstrap interval from ",
@@ -71,14 +71,14 @@ talk_notes <- function() {
       ". But there's another side. Among students with no dropout record, we falsely warned ",
       pct(male$FPR,0), " of men and ", pct(female$FPR,0),
       " of women. And on validation, the missed-dropout gap was only about ", num(100*s4$validation_gap,0),
-      " points, so I wouldn't treat ", num(-100*gap$estimate,0), " as a fixed number. So, could we just close the gap by raising the cutoff?"
+      " points. Let's see what happens to each group if we raise the cutoff."
     ),
 
     paste0(
-      "Well, let's try it. At 0.50 the gap does shrink, from ", num(-100*gap$estimate,0), " points to ", num(100*(women50$FNR-men50$FNR),0),
-      ". Sounds fairer, right? But total misses go from ", num(selected$FN), " to ", num(comparison$FN),
+      "At 0.50 the gap shrinks from ", num(-100*gap$estimate,0), " points to ", num(100*(women50$FNR-men50$FNR),0),
+      ". Both markers still move towards more misses. The total goes from ", num(selected$FN), " to ", num(comparison$FN),
       ". That's ", s4$more_missed_men, " more men and ", s4$more_missed_women,
-      " more women with no warning. The gap got smaller because both groups did worse, and men by more. So if that isn't the answer, what is?"
+      " more women with no warning. We need to look at the miss rate in each group as well as the gap between them."
     ),
 
     paste0(

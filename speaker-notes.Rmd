@@ -96,7 +96,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-33 seconds. Point once to the chosen cutoff. The 70% target was our project choice. It is a goal on the validation records.
+33 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
 :::
 
 ## Slide 8: How many recorded dropouts did we catch?
@@ -106,7 +106,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-31 seconds. Say that the test students are a separate group. Point to 187 of 285 and remind listeners that slide 7 used the same calculation on validation.
+31 seconds. Point to 187 of 285. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
 :::
 
 ## Slide 9: More students reached, more follow-up
@@ -116,7 +116,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-36 seconds, including the handover. Point across the first row from 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4 takes over on the next slide.
+36 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
 :::
 
 ## Slide 10: Who did the rule get wrong?
@@ -126,7 +126,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-47 seconds. Point to the two missed bars, then to the two false-warning bars. Pause before the validation gap. The interval belongs to the test-set difference. The source records gender in two administrative categories.
+47 seconds. Connect the 98 missed warnings to 64 plus 34. Then point to the false-warning panel. The first panel counts recorded dropouts and the second counts everyone else. The interval applies to the test-set miss-rate difference.
 :::
 
 ## Slide 11: A smaller gap can mean more missed students
@@ -136,7 +136,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-28 seconds. Let "Sounds fairer, right?" land. Trace both markers to the right on the same 0–100% axis. The validation-selected cutoff stays 0.31.
+28 seconds. Trace both markers to the right and point to the total rising from 98 to 205. Then move from the cutoff comparison to how staff could use the curve.
 :::
 
 ## Slide 12: How many students can advisers contact?
@@ -146,7 +146,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-40 seconds. Point to 0.40 on the curve, then down to the dashed line. Look up for the last sentence. Turn to slide 13 for questions. Your main talk ends here.
+40 seconds. Point to 0.40 on the curve, then to the dashed line showing random outreach. Separate the next-intake check from a study of whether the outreach helps. Turn to slide 13 for questions.
 :::
 
 ## Slide 13: Sources and acknowledgements

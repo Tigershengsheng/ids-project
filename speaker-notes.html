@@ -548,78 +548,80 @@ fresh test set is needed before adopting the extension.</p>
 <div id="slide-7-why-draw-the-line-at-0.31" class="section level2">
 <h2>Slide 7: Why draw the line at 0.31?</h2>
 <div class="spoken" data-slide="7" data-speaker="Speaker 3">
-<p>We chose the cutoff on the validation set. Our target was to flag at
-least seven in ten students with recorded dropout. Among the cutoffs
-that met it, we picked the one with the fewest false warnings. At 0.31,
-we flagged 200 of 284 such students in validation. Then we froze the
-cutoff and evaluated it on a separate test set.</p>
+<p>The original model gives us a risk score. To decide when to warn, we
+used the validation set. We required the rule to warn at least seven in
+ten recorded dropouts, then chose the cutoff with the fewest false
+warnings. At 0.31, we warned 200 of 284 recorded dropouts. How did that
+same cutoff do on another group?</p>
 </div>
 <div class="cue">
-<p>33 seconds. Point once to the chosen cutoff. The 70% target was our
-project choice. It is a goal on the validation records.</p>
+<p>33 seconds. Pick up Speaker 2’s question about when to warn. Point to
+0.31 and the 200 of 284 recorded dropouts warned on validation. If
+asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.</p>
 </div>
 </div>
 <div id="slide-8-how-many-recorded-dropouts-did-we-catch" class="section level2">
 <h2>Slide 8: How many recorded dropouts did we catch?</h2>
 <div class="spoken" data-slide="8" data-speaker="Speaker 3">
-<p>Now we kept the cutoff at 0.31 and used it on a separate test set. Of
-the 889 test students, 285 had a recorded dropout. We warned 187 of
-those students, or 65.6%, and missed 98. That’s the same measure we used
-on validation, with a new group of students. What would change if we
-used a higher cutoff on these same test students?</p>
+<p>We kept 0.31 and switched from validation to test. This was a
+separate group. Of the 889 test students, 285 had a recorded dropout. We
+warned 187 of them, or 65.6%, and missed 98. We can now compare
+different warning rules on these same test students.</p>
 </div>
 <div class="cue">
-<p>31 seconds. Say that the test students are a separate group. Point to
-187 of 285 and remind listeners that slide 7 used the same calculation
-on validation.</p>
+<p>31 seconds. Point to 187 of 285. The 284 on slide 7 were recorded
+dropouts in validation. The 285 here are recorded dropouts in the
+separate test set.</p>
 </div>
 </div>
 <div id="slide-9-more-students-reached-more-follow-up" class="section level2">
 <h2>Slide 9: More students reached, more follow-up</h2>
 <div class="spoken" data-slide="9" data-speaker="Speaker 3">
-<p>Look at the first row. Never warning gets 604 of 889 decisions right,
-or 67.9%. It still catches zero dropouts. We care about who a warning
-reaches. Compared with 0.50, 0.31 catches 107 more dropouts and adds 177
-false warnings. Staff would need to handle 284 extra check-ins. Even
-then, we miss 98 recorded dropouts. Who are they?</p>
+<p>Never warning looks reasonable if we only read the accuracy column.
+It gets 67.9% right because most students had no recorded dropout. It
+catches zero dropouts. Lowering the cutoff from 0.50 to 0.31 warns 107
+more students with a dropout record, with 177 extra false warnings.
+That’s 284 extra check-ins if we follow up every warning. Who was still
+missed?</p>
 </div>
 <div class="cue">
-<p>36 seconds, including the handover. Point across the first row from
-67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4
-takes over on the next slide.</p>
+<p>36 seconds, including the handover. Point from 67.9% accuracy to zero
+recorded dropouts warned. Then show how 107 additional dropouts warned
+and 177 additional false warnings add up to 284 extra check-ins. Hand
+over to Speaker 4 to explain who was missed.</p>
 </div>
 </div>
 <div id="slide-10-who-did-the-rule-get-wrong" class="section level2">
 <h2>Slide 10: Who did the rule get wrong?</h2>
 <div class="spoken" data-slide="10" data-speaker="Speaker 4">
-<p>So who are those 98 students? Among women with a dropout record, we
-missed 64 of 144, about 44%. For men it was 34 of 141, about 24%. That’s
-a gap of about 20 points, with a bootstrap interval from 9.5 to 30.7.
-But there’s another side. Among students with no dropout record, we
-falsely warned 49% of men and 32% of women. And on validation, the
-missed-dropout gap was only about 3 points, so I wouldn’t treat 20 as a
-fixed number. So, could we just close the gap by raising the cutoff?</p>
+<p>To understand the 98 missed warnings, start with the students who had
+recorded dropout. Among women with a dropout record, we missed 64 of
+144, about 44%. For men it was 34 of 141, about 24%. That’s a gap of
+about 20 points, with a bootstrap interval from 9.5 to 30.7. But there’s
+another side. Among students with no dropout record, we falsely warned
+49% of men and 32% of women. And on validation, the missed-dropout gap
+was only about 3 points. Let’s see what happens to each group if we
+raise the cutoff.</p>
 </div>
 <div class="cue">
-<p>47 seconds. Point to the two missed bars, then to the two
-false-warning bars. Pause before the validation gap. The interval
-belongs to the test-set difference. The source records gender in two
-administrative categories.</p>
+<p>47 seconds. Connect the 98 missed warnings to 64 plus 34. Then point
+to the false-warning panel. The first panel counts recorded dropouts and
+the second counts everyone else. The interval applies to the test-set
+miss-rate difference.</p>
 </div>
 </div>
 <div id="slide-11-a-smaller-gap-can-mean-more-missed-students" class="section level2">
 <h2>Slide 11: A smaller gap can mean more missed students</h2>
 <div class="spoken" data-slide="11" data-speaker="Speaker 4">
-<p>Well, let’s try it. At 0.50 the gap does shrink, from 20 points to
-13. Sounds fairer, right? But total misses go from 98 to 205. That’s 58
-more men and 49 more women with no warning. The gap got smaller because
-both groups did worse, and men by more. So if that isn’t the answer,
-what is?</p>
+<p>At 0.50 the gap shrinks from 20 points to 13. Both markers still move
+towards more misses. The total goes from 98 to 205. That’s 58 more men
+and 49 more women with no warning. We need to look at the miss rate in
+each group as well as the gap between them.</p>
 </div>
 <div class="cue">
-<p>28 seconds. Let “Sounds fairer, right?” land. Trace both markers to
-the right on the same 0–100% axis. The validation-selected cutoff stays
-0.31.</p>
+<p>28 seconds. Trace both markers to the right and point to the total
+rising from 98 to 205. Then move from the cutoff comparison to how staff
+could use the curve.</p>
 </div>
 </div>
 <div id="slide-12-how-many-students-can-advisers-contact" class="section level2">
@@ -635,9 +637,9 @@ recheck the gap in each cohort. Does that contact help anyone stay?
 That’s the next study. Thank you.</p>
 </div>
 <div class="cue">
-<p>40 seconds. Point to 0.40 on the curve, then down to the dashed line.
-Look up for the last sentence. Turn to slide 13 for questions. Your main
-talk ends here.</p>
+<p>40 seconds. Point to 0.40 on the curve, then to the dashed line
+showing random outreach. Separate the next-intake check from a study of
+whether the outreach helps. Turn to slide 13 for questions.</p>
 </div>
 </div>
 <div id="slide-13-sources-and-acknowledgements" class="section level2">
