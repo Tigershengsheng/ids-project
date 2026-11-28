@@ -1,5 +1,5 @@
 # Compare fixed enrolment models within the original training partition.
-training_course_cv <- function() {
+training_course_cv <- function(compare_age_curve = FALSE) {
   seed <- 20261123L
   fold_count <- 5L
   membership <- read.csv("results/split-membership.csv")
@@ -52,5 +52,16 @@ training_course_cv <- function() {
   )
   average <- rbind(colMeans(without_course), colMeans(with_course))
   rownames(average) <- c("without_course", "with_course")
-  list(seed = seed, n = nrow(records), folds = fold_results, average = average)
+  result <- list(seed = seed, n = nrow(records), folds = fold_results, average = average)
+  if (compare_age_curve) {
+    # One extra coefficient lets the relationship between age and log-odds bend.
+    curved_age <- t(vapply(seq_len(fold_count), score_fold, numeric(2),
+      predictors = dropout ~ age10 + I(age10^2) + admission10 + course))
+    result$comparison <- rbind(
+      data.frame(model = "Age + grade", fold = seq_len(fold_count), without_course),
+      data.frame(model = "Age + grade + course", fold = seq_len(fold_count), with_course),
+      data.frame(model = "Age + grade + course + squared age", fold = seq_len(fold_count), curved_age)
+    )
+  }
+  result
 }

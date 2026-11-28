@@ -157,6 +157,27 @@ check(grepl("Our logistic regression model", html, fixed=TRUE) &&
 source_text <- paste(readLines("presentation.Rmd", warn=FALSE), collapse="\n")
 check(grepl("warning\\s*=\\s*FALSE",source_text) && grepl("echo\\s*=\\s*FALSE",source_text),
       "Presentation source hides analysis code and routine plotting warnings")
+# Data-quality and stability figures quoted in the report and slides.
+train_rows <- raw[membership$row_id[membership$split == "Training"], ]
+iqr_flags <- function(x) {
+  q <- quantile(x, c(.25, .75)); fence <- 1.5 * diff(q)
+  sum(x < q[1] - fence | x > q[2] + fence)
+}
+check(near(c(iqr_flags(train_rows$`Age at enrollment`), iqr_flags(train_rows$`Admission grade`)), c(255, 54)) &&
+      near(range(train_rows$`Age at enrollment`), c(17, 70)) && near(range(train_rows$`Admission grade`), c(95, 190)),
+      "Training outlier counts and ranges match the report")
+v_gender <- ifelse(raw$Gender[ids] == 0, "Female", "Male")
+v_missed <- tapply(vp[vy == 1] < r$threshold, v_gender[vy == 1], sum)
+v_total <- table(v_gender[vy == 1])
+check(near(v_missed[c("Female", "Male")], c(45, 39)) && near(v_total[c("Female", "Male")], c(144, 140)),
+      "Validation missed-dropout counts by recorded gender match the report and slide 10")
+curve <- training_course_cv(compare_age_curve = TRUE)$comparison
+curve_mean <- aggregate(AUC ~ model, curve, mean)
+check(near(round(curve_mean$AUC[grepl("squared age", curve_mean$model)], 3), .712),
+      "Training-only squared-age comparison matches the report")
+check(grepl("Validity and reliability", report_html, fixed=TRUE) && grepl("Ethics", report_html, fixed=TRUE) &&
+      grepl("45/144", report_html, fixed=TRUE) && grepl("45.7%", html, fixed=TRUE),
+      "Report and slides contain the data-quality, stability and precision statements")
 writeLines(c(paste(length(checks),"independent checks passed"),checks),"results/verification.txt")
 jsonlite::write_json(list(checks_passed=length(checks),checks=checks),"results/verification.json",pretty=TRUE,auto_unbox=TRUE)
 cat(length(checks),"independent checks passed.\n")

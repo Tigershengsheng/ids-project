@@ -1,4 +1,4 @@
-46 independent checks passed
+50 independent checks passed
 Raw file matches independently retrieved SHA-256
 Raw dimensions and explicit missingness
 Every original student row retained exactly once in split membership
@@ -45,3 +45,7 @@ The validation figure caption shows the pooled numerator and denominator recompu
 Rendered slide content includes the verified primary results
 Rendered slides and report show the model and verified test AUCs
 Presentation source hides analysis code and routine plotting warnings
+Training outlier counts and ranges match the report
+Validation missed-dropout counts by recorded gender match the report and slide 10
+Training-only squared-age comparison matches the report
+Report and slides contain the data-quality, stability and precision statements
