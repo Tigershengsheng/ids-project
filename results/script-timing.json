@@ -58,22 +58,22 @@
     {
       "slide": 10,
       "speaker": "Speaker 4",
-      "words": 94,
-      "target_seconds": 47
+      "words": 97,
+      "target_seconds": 48
     },
     {
       "slide": 11,
       "speaker": "Speaker 4",
-      "words": 53,
-      "target_seconds": 28
+      "words": 66,
+      "target_seconds": 27
     },
     {
       "slide": 12,
       "speaker": "Speaker 4",
-      "words": 93,
+      "words": 96,
       "target_seconds": 40
     }
   ],
-  "total_words": 825,
+  "total_words": 844,
   "target_seconds": 420
 }

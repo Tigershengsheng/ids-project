@@ -63,28 +63,28 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "Ninety-eight students, and I want to know who they were. Among women with a dropout record, we missed ",
+      "Ninety-eight students. Here's who they were. Among women with a dropout record, we missed ",
       num(female$FN), " of ", num(female$TP+female$FN), ", about ", pct(female$FNR,0),
       ". Among men, ", num(male$FN), " of ", num(male$TP+male$FN), ", about ", pct(male$FNR,0),
-      ". That's a ", num(-100*gap$estimate,0), "-point gap. But there's another side. Among students with no dropout record, we falsely warned ",
-      pct(male$FPR,0), " of men and ", pct(female$FPR,0),
-      " of women. And here's where I'd be careful. Same model, same cutoff, but on validation the missed gap was only about ", num(100*s4$validation_gap,0),
-      " points. Same direction, very different size, so 20 isn't a number I'd build a policy on. Could we just close the gap by raising the cutoff?"
+      ". That's a ", num(-100*gap$estimate,0), "-point gap. But there's another side. Among students with no dropout record, we falsely warned about half the men, ",
+      pct(male$FPR,0), ", and a third of the women, ", pct(female$FPR,0),
+      ". And here's where I'd be careful. Same model, same cutoff, but on validation the missed gap was only about ", num(100*s4$validation_gap,0),
+      " points. So ", num(-100*gap$estimate,0), " isn't a number I'd build a policy on. But could we just close the gap by raising the cutoff?"
     ),
 
     paste0(
       "Well, let's try it. At 0.50 the gap does shrink, from ", num(-100*gap$estimate,0), " points to ", num(100*(women50$FNR-men50$FNR),0),
-      ". Sounds fairer, right? But look where both markers went. Total misses jump from ", num(selected$FN), " to ", num(comparison$FN),
+      ". Sounds fairer, right? But look where both markers went. Total misses more than double, from ", num(selected$FN), " to ", num(comparison$FN),
       ". That's ", s4$more_missed_men, " more men and ", s4$more_missed_women,
-      " more women with no warning. We'd narrow the gap by missing more people in both groups. So if a smaller gap isn't the goal, what is?"
+      " more women with no warning. The gap got smaller, but we missed more people in both groups. So if a smaller gap isn't the goal, what is?"
     ),
 
     paste0(
-      "So what would a university actually do with this? Start with staff time. Say advisers can contact ",
-      round(1000*reach$WarningRate[2]), " in every 1,000 new students. Pick them at random and you'd expect to reach about ", pct(reach$WarningRate[2],0),
-      " of recorded dropouts. Use our scores, and on validation you reach ", pct(reach$Sensitivity[2],0),
-      ". Same staff, many more of those students. The test set tells a similar story, at ", pct(s4$test_reach[2],0),
-      ". We still miss people, so keep another route to support open, and check the next intake. A warning can tell a university who to call first. Whether the call helps is the next thing to find out. Thank you."
+      "So what would a university actually do with this? Start with staff time. Say your advisers can contact ",
+      round(1000*reach$WarningRate[2]), " of every 1,000 new students. At random, you'd expect to reach about one in four recorded dropouts, ", pct(reach$WarningRate[2],0),
+      ". Use our scores, and on validation you reach ", pct(reach$Sensitivity[2],0),
+      ". Same staff, many more of those students. Test looks similar: ", pct(s4$test_reach[2],0),
+      ". We'll still miss people, so keep another route to support open and check the next intake. A warning can tell a university who to call first. Whether the call helps is the next thing to find out. Thank you."
     ),
     ""  # Slide 13 stays on screen for questions.
   )
