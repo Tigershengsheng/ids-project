@@ -19,6 +19,9 @@ talk_notes <- function() {
                                    split == "Validation" & target == "Dropout")$n)
   # The stored gap runs male minus female. Reverse the sign and the interval ends together.
   gap <- subset(read_result("fairness-gaps.csv"), metric == "FNR")
+  source("R/speaker4.R", local = TRUE)
+  s4 <- speaker4_numbers()
+  reach <- s4$capacity
   c(
     "Imagine it's enrolment week. A university has advisers who can offer students a check-in, but nobody has any marks for the new semester yet. Could the information on an enrolment form help those advisers decide whom to contact first? Each dot here stands for one student record from a Portuguese institution. Our question has two parts. How well could we flag later recorded dropout, and who would that warning miss?",
 
@@ -60,42 +63,31 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "Start with the denominators. These ",
-      num(female$TP+female$FN),
-      " women and ",
-      num(male$TP+male$FN),
-      " men all had a dropout recorded. The same rule missed ",
-      num(female$FN),
-      " women, or ",
-      pct(female$FNR),
-      ", and ",
-      num(male$FN),
-      " men, or ",
-      pct(male$FNR),
-      ". The gap was ",
-      pp(-gap$estimate),
-      ". We resampled the test records within each group, keeping the model and cutoff fixed. The 95% bootstrap interval for that gap ran from ",
-      num(-100*gap$upper,1),
-      " to ",
-      num(-100*gap$lower,1),
-      " points. What happens to the gap if we raise the cutoff?"
+      "So who are those ", num(selected$FN), " students? Among women with a dropout record, we missed ",
+      num(female$FN), " of ", num(female$TP+female$FN), ", about ", pct(female$FNR,0),
+      ". For men it was ", num(male$FN), " of ", num(male$TP+male$FN), ", about ", pct(male$FNR,0),
+      ". That's a gap of about ", num(-100*gap$estimate,0), " points, with a bootstrap interval from ",
+      num(-100*gap$upper,1), " to ", num(-100*gap$lower,1),
+      ". But there's another side. Among students with no dropout record, we falsely warned ",
+      pct(male$FPR,0), " of men and ", pct(female$FPR,0),
+      " of women. And on validation, the missed-dropout gap was only about ", num(100*s4$validation_gap,0),
+      " points, so I wouldn't treat ", num(-100*gap$estimate,0), " as a fixed number. So, could we just close the gap by raising the cutoff?"
     ),
 
     paste0(
-      "At 0.50, the gap shrinks to ",
-      pp(women50$FNR-men50$FNR),
-      ". Look where both markers went. The rule now misses ",
-      pct(women50$FNR),
-      " of the women and ",
-      pct(men50$FNR),
-      " of the men with a dropout record. Total misses rise from ",
-      num(selected$FN),
-      " to ",
-      num(comparison$FN),
-      ". If I looked only at the gap, I'd miss the main point. In both groups, someone who later had a dropout recorded was less likely to get a warning."
+      "Well, let's try it. At 0.50 the gap does shrink, from ", num(-100*gap$estimate,0), " points to ", num(100*(women50$FNR-men50$FNR),0),
+      ". Sounds fairer, right? But total misses go from ", num(selected$FN), " to ", num(comparison$FN),
+      ". That's ", s4$more_missed_men, " more men and ", s4$more_missed_women,
+      " more women with no warning. The gap got smaller because both groups did worse, and men by more. So if that isn't the answer, what is?"
     ),
 
-    "Before using a rule like this, I'd ask two questions. Does it hold up in the next intake, and can advisers follow up that many warnings? An adviser could use a warning to offer a conversation and check what the student needs. We measured a university record. Finding out whether that conversation actually helps students stay would take a study of the support itself. Thank you.",
+    paste0(
+      "So what would a university actually do with this? Start with one question: how many students can your advisers contact? Say it's ",
+      round(1000*reach$WarningRate[2]), " in every 1,000. On validation, a cutoff of 0.40 reaches ", pct(reach$Sensitivity[2],0),
+      " of recorded dropouts. Pick the same number at random and you'd expect about ", pct(reach$WarningRate[2],0),
+      ". With more staff, our 0.31 rule contacts ", round(1000*reach$WarningRate[3]), " and reaches ", pct(reach$Sensitivity[3],0),
+      ", and ", pct(s4$test_reach[3],0), " on the test set. Keep another way in for the students it misses, and recheck the gap in each cohort. Does that contact help anyone stay? That's the next study. Thank you."
+    ),
     ""  # Slide 13 stays on screen for questions.
   )
 }

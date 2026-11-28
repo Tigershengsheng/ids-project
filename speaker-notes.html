@@ -389,12 +389,12 @@ the model predict?</a></li>
 many recorded dropouts did we catch?</a></li>
 <li><a href="#slide-9-more-students-reached-more-follow-up" id="toc-slide-9-more-students-reached-more-follow-up">Slide 9: More
 students reached, more follow-up</a></li>
-<li><a href="#slide-10-who-did-the-rule-miss" id="toc-slide-10-who-did-the-rule-miss">Slide 10: Who did the rule
-miss?</a></li>
+<li><a href="#slide-10-who-did-the-rule-get-wrong" id="toc-slide-10-who-did-the-rule-get-wrong">Slide 10: Who did the rule
+get wrong?</a></li>
 <li><a href="#slide-11-a-smaller-gap-can-mean-more-missed-students" id="toc-slide-11-a-smaller-gap-can-mean-more-missed-students">Slide 11:
 A smaller gap can mean more missed students</a></li>
-<li><a href="#slide-12-what-a-university-could-do-next" id="toc-slide-12-what-a-university-could-do-next">Slide 12: What a
-university could do next</a></li>
+<li><a href="#slide-12-how-many-students-can-advisers-contact" id="toc-slide-12-how-many-students-can-advisers-contact">Slide 12: How
+many students can advisers contact?</a></li>
 <li><a href="#slide-13-sources-and-acknowledgements" id="toc-slide-13-sources-and-acknowledgements">Slide 13: Sources and
 acknowledgements</a></li>
 </ul>
@@ -589,51 +589,55 @@ then, we miss 98 recorded dropouts. Who are they?</p>
 takes over on the next slide.</p>
 </div>
 </div>
-<div id="slide-10-who-did-the-rule-miss" class="section level2">
-<h2>Slide 10: Who did the rule miss?</h2>
+<div id="slide-10-who-did-the-rule-get-wrong" class="section level2">
+<h2>Slide 10: Who did the rule get wrong?</h2>
 <div class="spoken" data-slide="10" data-speaker="Speaker 4">
-<p>Start with the denominators. These 144 women and 141 men all had a
-dropout recorded. The same rule missed 64 women, or 44.4%, and 34 men,
-or 24.1%. The gap was 20.3 percentage points. We resampled the test
-records within each group, keeping the model and cutoff fixed. The 95%
-bootstrap interval for that gap ran from 9.5 to 30.7 points. What
-happens to the gap if we raise the cutoff?</p>
+<p>So who are those 98 students? Among women with a dropout record, we
+missed 64 of 144, about 44%. For men it was 34 of 141, about 24%. That’s
+a gap of about 20 points, with a bootstrap interval from 9.5 to 30.7.
+But there’s another side. Among students with no dropout record, we
+falsely warned 49% of men and 32% of women. And on validation, the
+missed-dropout gap was only about 3 points, so I wouldn’t treat 20 as a
+fixed number. So, could we just close the gap by raising the cutoff?</p>
 </div>
 <div class="cue">
-<p>47 seconds. First point to 144 and 141, then to the female circle and
-male triangle. Pause after “percentage points”. The interval belongs to
-the difference between rates. The source records gender in two
+<p>47 seconds. Point to the two missed bars, then to the two
+false-warning bars. Pause before the validation gap. The interval
+belongs to the test-set difference. The source records gender in two
 administrative categories.</p>
 </div>
 </div>
 <div id="slide-11-a-smaller-gap-can-mean-more-missed-students" class="section level2">
 <h2>Slide 11: A smaller gap can mean more missed students</h2>
 <div class="spoken" data-slide="11" data-speaker="Speaker 4">
-<p>At 0.50, the gap shrinks to 13.2 percentage points. Look where both
-markers went. The rule now misses 78.5% of the women and 65.2% of the
-men with a dropout record. Total misses rise from 98 to 205. If I looked
-only at the gap, I’d miss the main point. In both groups, someone who
-later had a dropout recorded was less likely to get a warning.</p>
+<p>Well, let’s try it. At 0.50 the gap does shrink, from 20 points to
+13. Sounds fairer, right? But total misses go from 98 to 205. That’s 58
+more men and 49 more women with no warning. The gap got smaller because
+both groups did worse, and men by more. So if that isn’t the answer,
+what is?</p>
 </div>
 <div class="cue">
-<p>36 seconds. Pause for one beat after the smaller gap. Trace both
-markers to the right on the same 0–100% axis. Both cutoffs were already
-in the analysis. The validation-selected cutoff stays 0.31.</p>
+<p>28 seconds. Let “Sounds fairer, right?” land. Trace both markers to
+the right on the same 0–100% axis. The validation-selected cutoff stays
+0.31.</p>
 </div>
 </div>
-<div id="slide-12-what-a-university-could-do-next" class="section level2">
-<h2>Slide 12: What a university could do next</h2>
+<div id="slide-12-how-many-students-can-advisers-contact" class="section level2">
+<h2>Slide 12: How many students can advisers contact?</h2>
 <div class="spoken" data-slide="12" data-speaker="Speaker 4">
-<p>Before using a rule like this, I’d ask two questions. Does it hold up
-in the next intake, and can advisers follow up that many warnings? An
-adviser could use a warning to offer a conversation and check what the
-student needs. We measured a university record. Finding out whether that
-conversation actually helps students stay would take a study of the
-support itself. Thank you.</p>
+<p>So what would a university actually do with this? Start with one
+question: how many students can your advisers contact? Say it’s 264 in
+every 1,000. On validation, a cutoff of 0.40 reaches 44% of recorded
+dropouts. Pick the same number at random and you’d expect about 26%.
+With more staff, our 0.31 rule contacts 472 and reaches 70%, and 66% on
+the test set. Keep another way in for the students it misses, and
+recheck the gap in each cohort. Does that contact help anyone stay?
+That’s the next study. Thank you.</p>
 </div>
 <div class="cue">
-<p>32 seconds. Look up for the last sentence. Turn to slide 13 for
-questions. Your main talk ends here.</p>
+<p>40 seconds. Point to 0.40 on the curve, then down to the dashed line.
+Look up for the last sentence. Turn to slide 13 for questions. Your main
+talk ends here.</p>
 </div>
 </div>
 <div id="slide-13-sources-and-acknowledgements" class="section level2">

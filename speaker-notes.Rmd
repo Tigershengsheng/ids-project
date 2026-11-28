@@ -119,14 +119,14 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 36 seconds, including the handover. Point across the first row from 67.9% to zero dropouts caught. Then compare the two cutoffs. Speaker 4 takes over on the next slide.
 :::
 
-## Slide 10: Who did the rule miss?
+## Slide 10: Who did the rule get wrong?
 
 ::: {.spoken data-slide="10" data-speaker="Speaker 4"}
 `r talk[10]`
 :::
 
 ::: {.cue}
-47 seconds. First point to 144 and 141, then to the female circle and male triangle. Pause after “percentage points”. The interval belongs to the difference between rates. The source records gender in two administrative categories.
+47 seconds. Point to the two missed bars, then to the two false-warning bars. Pause before the validation gap. The interval belongs to the test-set difference. The source records gender in two administrative categories.
 :::
 
 ## Slide 11: A smaller gap can mean more missed students
@@ -136,17 +136,17 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-36 seconds. Pause for one beat after the smaller gap. Trace both markers to the right on the same 0–100% axis. Both cutoffs were already in the analysis. The validation-selected cutoff stays 0.31.
+28 seconds. Let "Sounds fairer, right?" land. Trace both markers to the right on the same 0–100% axis. The validation-selected cutoff stays 0.31.
 :::
 
-## Slide 12: What a university could do next
+## Slide 12: How many students can advisers contact?
 
 ::: {.spoken data-slide="12" data-speaker="Speaker 4"}
 `r talk[12]`
 :::
 
 ::: {.cue}
-32 seconds. Look up for the last sentence. Turn to slide 13 for questions. Your main talk ends here.
+40 seconds. Point to 0.40 on the curve, then down to the dashed line. Look up for the last sentence. Turn to slide 13 for questions. Your main talk ends here.
 :::
 
 ## Slide 13: Sources and acknowledgements
