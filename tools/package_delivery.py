@@ -27,7 +27,7 @@ def package(destination, include_rehearsal):
     shared = ["presentation.html", "report.html", PPT, PDF + "01_Presentation.pdf",
               PDF + "02_Speaker_Notes.pdf"]
     source = [".Rprofile", "README.md", "repository-status.md", "student-dropout-final.Rproj",
-              "slides.css", "render_project.R", "verify_project.R", "vendor/remark-latest.min.js",
+              "slides.css", "report.css", "references.bib", "render_project.R", "verify_project.R", "vendor/remark-latest.min.js",
               "docs/revision-review.md", "docs/delivery-policy.md", "data/data.csv", "data/README.md",
               "results/analysis.rds", "results/fitted-models.rds", "results/stage-two-validation.json",
               "results/frozen-configuration.json", "results/script-timing.json",

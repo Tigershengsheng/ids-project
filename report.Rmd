@@ -8,6 +8,9 @@ output:
     toc_depth: 2
     theme: readable
     mathjax: null
+    css: report.css
+bibliography: references.bib
+link-citations: true
 ---
 
 ```{r setup, include=FALSE}
@@ -97,6 +100,23 @@ auc_text <- paste(fmt(auc_interval$lower, 3), "to", fmt(auc_interval$upper, 3))
 delta_text <- paste(minus(fmt(extension$auc_delta_ci[1], 3)), "to",
                     fmt(extension$auc_delta_ci[2], 3))
 
+records <- fmt(results$audit$rows)
+outcome <- fmt(counts[c("Dropout", "Enrolled", "Graduate")])
+size <- fmt(c(config$training_n, config$validation_n, config$test_n))
+base <- percent(c(female$BaseRate, male$BaseRate))
+missed <- c(selected$FN, default$FN)
+auc <- fmt(selected$AUC, 3)
+precision <- percent(selected$PPV)
+resolved <- fmt(endpoint_auc, 3)
+half <- c(female_missed_half, male_missed_half)
+wide <- c(displaced_low, displaced_high)
+gap_pair <- c(gap_test, pp(gap_validation))
+vmiss <- c(paste0(v_female[["missed"]], "/", v_female[["dropouts"]]),
+           paste0(v_male[["missed"]], "/", v_male[["dropouts"]]))
+more <- c(validation_errors$more_missed_men, validation_errors$more_missed_women)
+contact <- validation_errors$capacity
+per1000 <- fmt(1000 * contact$WarningRate)
+
 # Data checks quoted in section 2.
 students <- readr::read_delim("data/data.csv", delim = ";", show_col_types = FALSE,
                              name_repair = "minimal")
@@ -116,29 +136,27 @@ medians <- function(column, digits = 0) {
 }
 median_age <- medians("median_age")
 median_grade <- medians("median_admission", 1)
+blank <- c(results$audit$missing_cells, results$audit$exact_duplicate_rows)
+flag <- c(iqr_flags(age), iqr_flags(grade))
+ages <- range(age)
+grades <- fmt(range(grade))
+mid <- median_age
+midgrade <- median_grade
 ```
-
-<style>
-@media (max-width: 700px) {
-  .main-container table { display: block; overflow-x: auto; max-width: 100%; }
-}
-.figure img { max-width: 100%; height: auto; }
-.main-container caption { color: #555; }
-</style>
 
 ## 1. Research question
 
-An enrolment-time warning could help student-support staff decide whom to contact while there is still time to offer help. A low cutoff can catch more departures but also creates more follow-up work. First, we ask how accurately age, admission grade and course predict recorded dropout by the normal end of a programme. Second, we ask who the same warning rule misses, and how the errors change at two cutoffs. Whether outreach improves outcomes is a separate question.
+An enrolment-time warning could help support staff decide whom to contact while there is still time to help. A low cutoff catches more departures but creates more follow-up. First, how accurately do age, admission grade and course predict recorded dropout by the normal end of a programme? Second, who does the warning rule miss, and how do the errors change at two cutoffs? Whether outreach works is a separate question.
 
 ## 2. Data and exploration
 
-Each row in UCI dataset 697 represents a student record from one Portuguese higher education institution. The data cover enrolments from 2008/09 to 2018/19 (Realinho et al., 2022). Of the `r fmt(results$audit$rows)` records, `r fmt(counts[["Dropout"]])` were labelled Dropout, `r fmt(counts[["Enrolled"]])` Enrolled and `r fmt(counts[["Graduate"]])` Graduate. The endpoint is the normal programme duration, typically three years and four for Nursing. The source counts changes of programme or institution as dropout. We retain all three labels and code the model outcome as 1 for Dropout and 0 for Graduate or Enrolled. Enrolled students were still studying.
+Each row in UCI dataset 697 [@realinho2021] is one student record from a Portuguese institution, with enrolments from 2008/09 to 2018/19 [@realinho2022]. Of `r records` records, `r outcome[1]` were labelled Dropout, `r outcome[2]` Enrolled and `r outcome[3]` Graduate at the normal programme end, typically three years and four for Nursing. The source counts changes of programme or institution as dropout. We code Dropout as 1 and Graduate or Enrolled as 0. Enrolled students were still studying.
 
-We checked missing values, duplicates and unusual values before interpreting the model. The table had `r results$audit$missing_cells` empty cells and `r results$audit$exact_duplicate_rows` duplicate rows. Missingness can also hide in codes: "Unknown" is recorded for `r unknown_parent[1]` mothers' and `r unknown_parent[2]` fathers' qualifications. Our three predictors do not use those fields. In the training data, the 1.5×IQR rule flags `r iqr_flags(age)` ages and `r iqr_flags(grade)` admission grades. Ages run from `r min(age)` to `r max(age)` and grades from `r fmt(min(grade))` to `r fmt(max(grade))`. These values are plausible, and removing them would drop mature students whom the warning should serve, so we kept every record.
+We checked missing values, duplicates and unusual values. The table had `r blank[1]` empty cells and `r blank[2]` duplicate rows. Missingness can also hide in codes: "Unknown" is recorded for `r unknown_parent[1]` mothers' and `r unknown_parent[2]` fathers' qualifications, which our predictors do not use. The 1.5×IQR rule flags `r flag[1]` training ages and `r flag[2]` admission grades. Ages run from `r ages[1]` to `r ages[2]` and grades from `r grades[1]` to `r grades[2]`. These values are plausible, and removing them would drop mature students, so we kept every record.
 
-We excluded semester records, which become available after the intended warning, and fields with uncertain recording times. Recorded gender and Displaced were used to audit errors. The source records Displaced as a yes/no field for students away from their original homes.
+We excluded semester records, which arrive after the intended warning, and fields with uncertain recording times. Recorded gender and Displaced (a yes/no field for students away from their original homes) were used to audit errors.
 
-The median training age was `r median_age[1]` for Dropout, `r median_age[2]` for Enrolled and `r median_age[3]` for Graduate. Median admission grades were `r median_grade[1]`, `r median_grade[2]` and `r median_grade[3]`. Both distributions overlap across outcomes (Figure 1).
+The median training age was `r mid[1]` for Dropout, `r mid[2]` for Enrolled and `r mid[3]` for Graduate. Median grades were `r midgrade[1]`, `r midgrade[2]` and `r midgrade[3]`. The distributions overlap (Figure 1).
 
 ```{r entry-profile, fig.cap="Figure 1. Enrolment age and admission grades by recorded outcome in the training data. The boxes show the middle 50% and median. Group sizes are shown below the outcome labels."}
 eda <- data.frame(
@@ -165,13 +183,13 @@ ggplot2::ggplot(eda, ggplot2::aes(Outcome, Value, fill = Outcome)) +
 
 ## 3. Methods
 
-We stratified by original outcome and recorded gender and used a fixed seed (`r config$seed`) for the training (`r fmt(config$training_n)`), validation (`r fmt(config$validation_n)`) and test (`r fmt(config$test_n)`) split. The response was binary (recorded Dropout = 1, Graduate or Enrolled = 0). The explanatory variables were numerical age and admission grade, scaled in tens, and course, a categorical factor. We chose logistic regression because the outcome is binary and its coefficients can be explained to staff. Age and grade enter linearly on the log-odds scale, with the same slopes across courses.
+We split the records into training (`r size[1]`), validation (`r size[2]`) and test (`r size[3]`) sets, stratified by outcome and recorded gender, with a fixed seed. We chose logistic regression because the outcome is binary and its coefficients can be explained to staff. Predictors are age and admission grade, scaled in tens, and course as a factor. Age and grade enter linearly on the log-odds scale.
 
-On validation data, we selected the cutoff with the highest specificity among those that reached at least 70% sensitivity, breaking ties in favour of the higher cutoff. We had no data on adviser capacity, so 70% illustrates a policy that prioritises finding dropouts. We then evaluated that fixed rule on the test set against the same model at 0.50 and a baseline that never warns.
+On validation data, we selected the cutoff with the highest specificity among those reaching at least 70% sensitivity, breaking ties in favour of the higher cutoff. We had no data on adviser capacity, so 70% illustrates a policy that prioritises finding dropouts. We evaluated that fixed rule on the test set against the same model at 0.50 and a baseline that never warns.
 
-After the main analysis, we ran a five-fold comparison within the original training set. Both logistic models used the same folds, stratified by original outcome and recorded gender. We compared mean fold AUC and Brier score for age and admission grade, with and without course. A later check added squared age on the same folds.
+After the main analysis, we ran a five-fold comparison within the training set, using the same stratified folds with and without course. A later check added squared age.
 
-Sensitivity is the fraction of recorded dropouts warned, specificity the fraction of other records left unflagged, and precision the fraction of warnings that match a dropout. ROC AUC measures score ranking across cutoffs. For the gender audit, we compared warning proportions (Independence), error rates at the same observed outcome (Separation), and dropout proportions within both warned and unwarned records (binary Sufficiency; Barocas et al., 2023). Pointwise percentile intervals come from 5,000 bootstrap resamples within recorded-gender groups of the test set, with the fitted model and cutoff fixed. We used the same scores for an exploratory comparison by Displaced.
+Sensitivity is the fraction of recorded dropouts warned, specificity the fraction of other records left unflagged, and precision the fraction of warnings that match a dropout. ROC AUC measures score ranking across cutoffs. For the gender audit, we compared warning proportions (Independence), error rates at the same outcome (Separation), and dropout proportions within warned and unwarned records (binary Sufficiency) [@barocas2023]. Percentile intervals come from 5,000 bootstrap resamples within recorded-gender groups of the test set, with model and cutoff fixed. An exploratory comparison used Displaced.
 
 ## 4. Results
 
@@ -188,11 +206,11 @@ knitr::kable(coef_table, row.names = FALSE,
              caption = "Table 1. Fitted log-odds coefficients and their exponentiated values.")
 ```
 
-At the same admission grade and course, a student ten years older had estimated odds of recorded dropout about twice as high. At the same age and course, ten more admission points were associated with about 16% lower odds. The probability difference depends on the starting probability. Course coefficients are relative to Animation and Multimedia Design (course `r course_reference`).
+At the same grade and course, a student ten years older had about twice the estimated odds of recorded dropout. At the same age and course, ten more admission points were associated with about 16% lower odds. The probability difference depends on the starting probability. Course coefficients are relative to Animation and Multimedia Design.
 
 ### The warning cutoff changes the errors
 
-The validation rule chose `r cutoff`. On `r selected$n` test records, it caught `r selected$TP` of `r n_dropout` dropout records and missed `r selected$FN`. Lowering the cutoff from 0.50 to `r cutoff` caught `r extra_found` more dropout records and generated `r extra_false` more false warnings. The no-warning baseline had higher accuracy than our chosen rule and caught zero cases. ROC AUC was `r fmt(selected$AUC, 3)` (95% conditional bootstrap interval `r auc_text`), shared by both cutoffs because they use the same ranking.
+The validation rule chose `r cutoff`. On the test set it caught `r selected$TP` of `r n_dropout` dropout records and missed `r missed[1]`. Lowering the cutoff from 0.50 to `r cutoff` caught `r extra_found` more and generated `r extra_false` more false warnings. Never warning had higher accuracy and caught zero cases. ROC AUC was `r auc` (95% conditional bootstrap interval `r auc_text`), shared by both cutoffs.
 
 ```{r rule-results}
 performance <- data.frame(
@@ -206,9 +224,9 @@ knitr::kable(performance, caption = "Table 2. Three decision rules applied to th
 
 ### Who is missed by the same rule?
 
-At `r cutoff`, the rule missed a greater share of recorded female dropouts. The female-minus-male gap was `r gap_test` percentage points (95% conditional bootstrap interval `r gap_ci`). The false-warning rate was higher for male records without dropout. The overall dropout proportions were `r percent(female$BaseRate)` for female and `r percent(male$BaseRate)` for male records, which helps explain why the comparisons in Table 3 answer different questions.
+At `r cutoff`, the rule missed a greater share of recorded female dropouts, and falsely warned a greater share of male records without dropout (Table 3). The female-minus-male missed gap was `r gap_pair[1]` percentage points (95% conditional bootstrap interval `r gap_ci`). Overall dropout proportions were `r base[1]` for female and `r base[2]` for male records, which helps explain why these comparisons answer different questions.
 
-The size of the missed gap was unstable. On validation, the same cutoff missed `r v_female[["missed"]]`/`r v_female[["dropouts"]]` female and `r v_male[["missed"]]`/`r v_male[["dropouts"]]` male dropouts, a gap of `r pp(gap_validation)` points (approximate 95% interval `r gap_validation_ci`). The direction agrees, but that interval includes zero. We therefore treat the test gap as one estimate that needs checking on new students.
+**The size of that gap was unstable.** On validation, the same model and cutoff missed `r vmiss[1]` female and `r vmiss[2]` male dropouts, a gap of only `r gap_pair[2]` points (approximate 95% interval `r gap_validation_ci`, which includes zero). The direction agrees but the size does not, so we would not build a policy on 20 points without checking new students.
 
 ```{r fairness-results}
 group_rates <- function(g) c(
@@ -227,9 +245,9 @@ fairness <- data.frame(
 knitr::kable(fairness, caption = "Table 3. Group counts, denominators and rates at the 0.31 cutoff.")
 ```
 
-Raising the cutoff to 0.50 narrowed the test gap to `r gap_half` points. Yet the rule now missed `r female_missed_half` female and `r male_missed_half` male dropout records, and total misses rose from `r selected$FN` to `r default$FN`. Looking only at the smaller gap would hide what happened to both groups.
+**A smaller gap hid more misses.** Raising the cutoff to 0.50 narrowed the test gap to `r gap_half` points, yet the rule now missed `r half[1]` female and `r half[2]` male dropout records. Total misses rose from `r missed[1]` to `r missed[2]`: `r more[1]` more men and `r more[2]` more women. Both groups did worse, and men by more.
 
-The exploratory Displaced comparison went the other way. Its missed-dropout gap widened from `r displaced_low` to `r displaced_high` percentage points. The group marked Displaced had a lower false-warning rate at both cutoffs.
+The exploratory Displaced comparison went the other way: its missed gap widened from `r wide[1]` to `r wide[2]` points, and the Displaced group had a lower false-warning rate at both cutoffs.
 
 ```{r displaced-results}
 displaced_table <- data.frame(
@@ -242,7 +260,26 @@ displaced_table <- data.frame(
 knitr::kable(displaced_table, caption = "Table 4. Exploratory error comparison by Displaced status at both cutoffs.")
 ```
 
-For students recorded as living away from home, raising the cutoff to 0.50 meant `r displaced_more_missed` more missed dropouts and `r displaced_fewer_false` fewer false warnings.
+For Displaced students, raising the cutoff to 0.50 meant `r displaced_more_missed` more missed dropouts and `r displaced_fewer_false` fewer false warnings.
+
+### What could a university do with this?
+
+A university can start from staff time. Table 5 reads the cutoff from adviser capacity on validation data and compares it with contacting the same number of students at random.
+
+```{r capacity-results}
+capacity_table <- data.frame(
+  Cutoff = fmt(contact$threshold, 2),
+  "Contacts per 1,000 entrants" = per1000,
+  "Dropouts reached, validation" = percent(contact$Sensitivity),
+  "Reached at random" = percent(contact$WarningRate),
+  "Dropouts reached, test" = percent(validation_errors$test_reach),
+  check.names = FALSE
+)
+knitr::kable(capacity_table, row.names = FALSE,
+             caption = "Table 5. Reach of three cutoffs against random contact. Random contact reaches, on average, the same share of dropouts as of all entrants.")
+```
+
+With `r per1000[2]` contacts per 1,000 entrants, the model reached `r percent(contact$Sensitivity[2])` of recorded dropouts, against `r percent(contact$WarningRate[2])` at random. We suggest choosing the cutoff from the contacts advisers can make, keeping another route to support for those missed, and rechecking each intake.
 
 ### What does course add?
 
@@ -254,32 +291,32 @@ cv_table <- data.frame(
   check.names = FALSE
 )
 knitr::kable(cv_table, row.names = FALSE,
-             caption = "Table 5. Five-fold comparison within the 2,652 original training records.")
+             caption = "Table 6. Five-fold comparison within the 2,652 original training records.")
 ```
 
-Adding course improved AUC and reduced squared probability error in all five folds. That supports keeping course as a predictor. This follow-up used the training records only.
+Adding course improved AUC and Brier score (mean squared probability error) in all five training folds, which supports keeping it.
 
 ### Does one more enrolment variable help?
 
-We added prior qualification (UCI code 1, secondary education, versus other), prior qualification grade and Displaced in separate training fits. Prior qualification alone raised validation AUC and lowered Brier score, so we advanced it using validation results. Table 6 compares it with the original model and a constant rate on the test set.
+We added prior qualification (secondary education versus other), prior grade and Displaced separately. Only prior qualification improved both validation AUC and Brier, so Table 7 compares it with the original model and a constant rate on the test set.
 
 ```{r enrolment-model-comparison}
 comparison_table <- extension$test
 comparison_table$train_pseudo_r2 <- c(NA, extension$validation$train_pseudo_r2[c(1, which(extension$validation$selected))])
 knitr::kable(comparison_table, digits = 3, row.names = FALSE,
              col.names = c("Model", "Test AUC", "Test Brier", "Training McFadden pseudo-R²"),
-             caption = "Table 6. Comparison against a constant risk score and one additional entry factor.")
+             caption = "Table 7. Comparison against a constant risk score and one additional entry factor.")
 ```
 
-Brier is the mean squared probability error. McFadden’s pseudo-R² compares training fit to an intercept-only logistic model. The paired 95% interval for the test AUC change (`r delta_text`) includes zero, so the small gain is uncertain. We had already inspected the original model's results on this test set. We treat the comparison as exploratory and retain the original model for the formal results.
+McFadden’s pseudo-R² compares training fit with an intercept-only model. The paired 95% interval for the test AUC change (`r delta_text`) includes zero, and we had already inspected this test set. We therefore keep the original model.
 
 ## 5. Discussion and limitations
 
-The model detected about two-thirds of recorded dropouts at the chosen cutoff, and `r percent(selected$PPV)` of its warnings matched a dropout. It can help staff order their contacts, but any single warning is uncertain. Different underlying dropout rates, course mix and age may contribute to the group gaps. Our data cannot separate these explanations.
+The model detected about two-thirds of recorded dropouts, and `r precision` of its warnings matched one. It can help staff order their contacts, but any single warning is uncertain. Dropout rates, course mix and age may contribute to the group gaps. Our data cannot separate these explanations.
 
 ### Validity and reliability
 
-A transfer counts as dropout, so the label measures a recorded departure and is an imperfect proxy for needing help. The definition affects performance: evaluating the same fit on Dropout and Graduate records alone raises AUC to `r fmt(endpoint_auc, 3)`, on a different population. Reliability is limited by administrative coding at one institution, two recorded gender categories and no cohort field for a test over time. The change in the gender gap between validation and test shows how much one split can matter. The bootstrap holds the fit and cutoff fixed, so it leaves out refitting and future cohorts.
+A transfer counts as dropout, so the label is an imperfect proxy for needing help. Definition matters: evaluating the same fit on Dropout and Graduate records alone raises AUC to `r resolved`, on a different population. Reliability is limited by administrative coding at one institution, two recorded gender categories and no cohort field for a test over time. The bootstrap holds the fit and cutoff fixed, so it leaves out refitting and future cohorts.
 
 ### Critique of our method
 
@@ -287,19 +324,16 @@ A straight line for age on the log-odds scale may be too simple. In the training
 
 ### Ethics
 
-The records are anonymised (Realinho et al., 2022), but a live warning would label a person. A false warning could lower expectations of a student, and a missed one could leave a student without an offer. Leaving gender out of the model did not equalise errors. A score should prompt a voluntary conversation and should never decide admission, funding or progression. Students without warnings need an open route to help.
+The records are anonymised [@realinho2022], but a live warning would label a person. A false warning could lower expectations of a student, and a missed one could leave a student without an offer. Leaving gender out of the model did not equalise errors. A score should prompt a voluntary conversation and should never decide admission, funding or progression.
 
-Before use, we would validate the frozen rule on a later cohort, ask staff whether they could review `r n_warned` warnings per `r selected$n` entrants, and evaluate separately whether outreach helps students stay.
+Before use, we would validate the frozen rule on a later cohort, ask staff whether they could review `r n_warned` warnings per `r size[3]` entrants, and evaluate separately whether outreach helps students stay.
 
-## Reproducibility and sources
+## Reproducibility
 
-The [group repository](https://github.com/Tigershengsheng/ids-project) contains the raw data and R scripts. From the project root in RStudio, use `source("R/analysis.R")` to regenerate results and then knit this report.
-
-- Realinho et al. (2021). *Predict Students' Dropout and Academic Success*. UCI Machine Learning Repository. [Dataset](https://doi.org/10.24432/C5MC89), accessed 5 November 2026.
-- Realinho et al. (2022). *Predicting Student Dropout and Academic Success*. *Data*, 7(11), 146. [Data descriptor](https://doi.org/10.3390/data7110146).
-- Barocas, S., Hardt, M. and Narayanan, A. (2023). *Fairness and Machine Learning: Limitations and Opportunities*. MIT Press. [Classification chapter](https://fairmlbook.org/classification.html).
-- Introduction to Data Science (2026/27). *Cross Validation*, slides 29–33 and 38–40; *Ethics in Data Science: Algorithmic Bias*.
+Data, R scripts and the full history are in the [group repository](https://github.com/Tigershengsheng/ids-project). Run `source("R/analysis.R")` from the project root, then knit this report. Course sources: *Cross Validation* (slides 29–33, 38–40) and *Algorithmic Bias*.
 
 ## Generative AI disclosure
 
 The team used ChatGPT, Codex and Claude as assistants. They explained statistical ideas and how R code works, suggested code changes, and helped draft and edit some of the code, figures and text. Earlier slides used AI-generated illustrations. The team made the research, analysis and interpretation decisions, reviewed and checked AI-assisted content, and is responsible for the final work. All numerical results are generated in R.
+
+## References

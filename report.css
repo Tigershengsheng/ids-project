@@ -1,0 +1,5 @@
+@media (max-width: 700px) {
+  .main-container table { display: block; overflow-x: auto; max-width: 100%; }
+}
+.figure img { max-width: 100%; height: auto; }
+.main-container caption { color: #555; }

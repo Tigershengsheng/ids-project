@@ -8,4 +8,4 @@
 | 4 · 10–12 | Which recorded group missed more warnings, and would narrowing the gap help? | Read the denominators alongside the missed counts. At the higher cutoff, both groups miss more. Conclude with staff capacity and later-cohort validation. | 1:55 |
 | All · 13 | Where did the data and visual advice come from? | Keep sources on screen for questions. The Displaced follow-up and technical questions are in the report and rehearsal materials. | No separate speech |
 
-The four budgets total seven minutes, including planned pointing, pauses and handovers. The evidence is in report Tables 2–6, the investigation and the frozen test-prediction export.
+The four budgets total seven minutes, including planned pointing, pauses and handovers. The evidence is in report Tables 2–7, the investigation and the frozen test-prediction export.
