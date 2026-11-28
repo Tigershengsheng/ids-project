@@ -138,8 +138,10 @@ color: var(--ink);
 .stat-label { margin: 6px 0 16px; }
 .body-copy { font-size: 22px; }
 .takeaway { margin-top: 12px; }
-.model-formula { border-bottom: 1px solid var(--line); padding-bottom: 12px; font-size: 28px; font-weight: 650; color: var(--teal); }
-.model-detail { margin-top: 15px; max-width: 1040px; }
+.model-r-code { padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--teal); font-size: 21px; }
+.model-detail { margin-top: 14px; font-size: 21px; }
+.model-equation { margin-top: 18px; font-size: 23px; line-height: 1.5; }
+.model-equation strong { color: var(--teal); }
 .choice-grid { column-gap: 35px; }
 .dropout-result { margin-top: 22px; }
 .dropout-result strong { color: var(--teal); font-size: 33px; font-variant-numeric: tabular-nums; }
@@ -238,14 +240,14 @@ We split the records into three groups. We fit the model on training data, make 
 
 &lt;div class=&quot;eyebrow&quot;&gt;Enrolment-time prediction&lt;/div&gt;
 &lt;h1&gt;Our logistic regression model&lt;/h1&gt;
-&lt;div class=&quot;model-formula&quot;&gt;dropout ~ age + admission grade + course&lt;/div&gt;
-&lt;div class=&quot;model-detail&quot;&gt;&lt;strong&gt;Response variable.&lt;/strong&gt; Recorded dropout (1) or no recorded dropout at the endpoint (0).&lt;/div&gt;
-&lt;div class=&quot;model-detail&quot;&gt;&lt;strong&gt;Explanatory variables.&lt;/strong&gt; Age and admission grade are numerical. Course is a categorical factor. Logistic regression turns these inputs into a probability from 0 to 1.&lt;/div&gt;
-&lt;div class=&quot;model-detail&quot;&gt;&lt;strong&gt;Reading a coefficient.&lt;/strong&gt; At the same grade and course, 10 more years of age were associated with 2.00 times the odds of recorded dropout.&lt;/div&gt;
+&lt;div class=&quot;model-r-code&quot;&gt;&lt;code&gt;primary_formula &amp;lt;- dropout ~ age10 + admission10 + course&lt;br&gt;primary &amp;lt;- glm(primary_formula, data = training, family = binomial())&lt;/code&gt;&lt;/div&gt;
+&lt;div class=&quot;model-detail&quot;&gt;&lt;strong&gt;Response variable.&lt;/strong&gt; &lt;code&gt;dropout&lt;/code&gt; is 1 for recorded dropout and 0 otherwise. &lt;strong&gt;Explanatory variables.&lt;/strong&gt; &lt;code&gt;age10&lt;/code&gt; and &lt;code&gt;admission10&lt;/code&gt; are measured in tens. &lt;code&gt;course&lt;/code&gt; is a factor.&lt;/div&gt;
+&lt;div class=&quot;model-equation&quot;&gt;&lt;strong&gt;Fitted log-odds&lt;/strong&gt; = 0.405 + 0.695 × age10 − 0.170 × admission10 + course coefficient&lt;br&gt;&lt;strong&gt;Dropout probability&lt;/strong&gt; = 1 / (1 + exp(−log-odds))&lt;/div&gt;
+&lt;div class=&quot;model-detail&quot;&gt;&lt;strong&gt;Worked prediction.&lt;/strong&gt; Age 20, admission grade 130/200, reference course 171 (Animation and Multimedia Design, course coefficient 0). Log-odds of -0.411 give a predicted dropout probability of &lt;strong&gt;39.9%&lt;/strong&gt;.&lt;/div&gt;
 
 ???
 
-Our response variable is recorded dropout, coded zero or one. We use logistic regression to estimate a probability. Age and admission grade are numerical, and course is a factor. At the same grade and course, ten extra years of age are associated with about twice the odds of recorded dropout. How well do those probabilities rank the test students?
+This is the actual logistic regression we fitted in R. The response is recorded dropout, coded zero or one. R estimates a coefficient for age, admission grade and each course relative to the reference. Here is what the fit predicts for a 20-year-old in the reference course with a grade of 130. The fitted equation gives about a 40 percent probability of recorded dropout. How well do scores like this rank the test students?
 
 ---
 

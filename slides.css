@@ -51,8 +51,10 @@
 .body-copy { font-size: 22px; }
 .takeaway { margin-top: 12px; }
 
-.model-formula { border-bottom: 1px solid var(--line); padding-bottom: 12px; font-size: 28px; font-weight: 650; color: var(--teal); }
-.model-detail { margin-top: 15px; max-width: 1040px; }
+.model-r-code { padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--teal); font-size: 21px; }
+.model-detail { margin-top: 14px; font-size: 21px; }
+.model-equation { margin-top: 18px; font-size: 23px; line-height: 1.5; }
+.model-equation strong { color: var(--teal); }
 
 .choice-grid { column-gap: 35px; }
 .dropout-result { margin-top: 22px; }

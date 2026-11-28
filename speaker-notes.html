@@ -513,16 +513,18 @@ separately from the choices made on validation.</p>
 <div id="slide-5-our-logistic-regression-model" class="section level2">
 <h2>Slide 5: Our logistic regression model</h2>
 <div class="spoken" data-slide="5" data-speaker="Speaker 2">
-<p>Our response variable is recorded dropout, coded zero or one. We use
-logistic regression to estimate a probability. Age and admission grade
-are numerical, and course is a factor. At the same grade and course, ten
-extra years of age are associated with about twice the odds of recorded
-dropout. How well do those probabilities rank the test students?</p>
+<p>This is the actual logistic regression we fitted in R. The response
+is recorded dropout, coded zero or one. R estimates a coefficient for
+age, admission grade and each course relative to the reference. Here is
+what the fit predicts for a 20-year-old in the reference course with a
+grade of 130. The fitted equation gives about a 40 percent probability
+of recorded dropout. How well do scores like this rank the test
+students?</p>
 </div>
 <div class="cue">
-<p>34 seconds. Point to the response, then the predictors. The
-coefficient compares odds for students with the same grade and
-course.</p>
+<p>34 seconds. Point to the fitted equation, then the worked prediction.
+If asked, the age coefficient is per ten years and gives about twice the
+odds at the same grade and course.</p>
 </div>
 </div>
 <div id="slide-6-how-well-does-the-model-predict" class="section level2">

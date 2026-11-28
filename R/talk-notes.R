@@ -28,7 +28,7 @@ talk_notes <- function() {
 
     "We split the records into three groups. We fit the model on training data, make our choices on validation data, and measure performance on separate test records. So what exactly are we fitting?",
 
-    "Our response variable is recorded dropout, coded zero or one. We use logistic regression to estimate a probability. Age and admission grade are numerical, and course is a factor. At the same grade and course, ten extra years of age are associated with about twice the odds of recorded dropout. How well do those probabilities rank the test students?",
+    "This is the actual logistic regression we fitted in R. The response is recorded dropout, coded zero or one. R estimates a coefficient for age, admission grade and each course relative to the reference. Here is what the fit predicts for a 20-year-old in the reference course with a grade of 130. The fitted equation gives about a 40 percent probability of recorded dropout. How well do scores like this rank the test students?",
 
     paste0(
       "AUC measures how often a student with a dropout record gets a higher score than one without. The original model had a test AUC of ",

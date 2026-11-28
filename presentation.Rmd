@@ -36,7 +36,12 @@ found_validation <- round(r$threshold_row$Sensitivity * n_validation_dropout)
 actual <- m$TP + m$FN
 warnings <- m$TP + m$FP
 age_median <- setNames(r$training_summary$median_age, r$training_summary$target)
-age_odds <- exp(coef(readRDS("results/fitted-models.rds")$primary)["age10"])
+primary_fit <- readRDS("results/fitted-models.rds")$primary
+primary_coefficients <- coef(primary_fit)
+reference_course <- primary_fit$xlevels$course[1]
+example_student <- data.frame(age10=20/10, admission10=130/10, course=reference_course)
+example_log_odds <- predict(primary_fit, newdata=example_student, type="link")
+example_probability <- predict(primary_fit, newdata=example_student, type="response")
 ext <- r$model_extension
 model_test <- ext$test
 model_fit <- ext$validation$train_pseudo_r2[c(1, which(ext$validation$selected))]
@@ -118,10 +123,10 @@ class: cover
 
 <div class="eyebrow">Enrolment-time prediction</div>
 <h1>Our logistic regression model</h1>
-<div class="model-formula">dropout ~ age + admission grade + course</div>
-<div class="model-detail"><strong>Response variable.</strong> Recorded dropout (1) or no recorded dropout at the endpoint (0).</div>
-<div class="model-detail"><strong>Explanatory variables.</strong> Age and admission grade are numerical. Course is a categorical factor. Logistic regression turns these inputs into a probability from 0 to 1.</div>
-<div class="model-detail"><strong>Reading a coefficient.</strong> At the same grade and course, 10 more years of age were associated with `r num(age_odds, 2)` times the odds of recorded dropout.</div>
+<div class="model-r-code"><code>primary_formula &lt;- `r r$configuration$primary_formula`<br>primary &lt;- glm(primary_formula, data = training, family = binomial())</code></div>
+<div class="model-detail"><strong>Response variable.</strong> <code>dropout</code> is 1 for recorded dropout and 0 otherwise. <strong>Explanatory variables.</strong> <code>age10</code> and <code>admission10</code> are measured in tens. <code>course</code> is a factor.</div>
+<div class="model-equation"><strong>Fitted log-odds</strong> = `r num(primary_coefficients["(Intercept)"], 3)` + `r num(primary_coefficients["age10"], 3)` × age10 − `r num(abs(primary_coefficients["admission10"]), 3)` × admission10 + course coefficient<br><strong>Dropout probability</strong> = 1 / (1 + exp(−log-odds))</div>
+<div class="model-detail"><strong>Worked prediction.</strong> Age 20, admission grade 130/200, reference course `r reference_course` (Animation and Multimedia Design, course coefficient 0). Log-odds of `r num(example_log_odds, 3)` give a predicted dropout probability of <strong>`r pct(example_probability)`</strong>.</div>
 
 ???
 

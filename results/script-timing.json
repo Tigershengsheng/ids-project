@@ -28,7 +28,7 @@
     {
       "slide": 5,
       "speaker": "Speaker 2",
-      "words": 59,
+      "words": 74,
       "target_seconds": 34
     },
     {
@@ -74,6 +74,6 @@
       "target_seconds": 32
     }
   ],
-  "total_words": 742,
+  "total_words": 757,
   "target_seconds": 420
 }

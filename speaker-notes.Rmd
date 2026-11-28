@@ -76,7 +76,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-34 seconds. Point to the response, then the predictors. The coefficient compares odds for students with the same grade and course.
+34 seconds. Point to the fitted equation, then the worked prediction. If asked, the age coefficient is per ten years and gives about twice the odds at the same grade and course.
 :::
 
 ## Slide 6: How well does the model predict?
