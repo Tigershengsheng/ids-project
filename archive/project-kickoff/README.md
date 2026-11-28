@@ -18,7 +18,7 @@ The user confirmed that the four-person Lab 03 group continues for this project.
 
 ## Open these first
 
-- [Star Wars exercises: rendered answers](lab-04.html) — all eight optional exercises.
+- [Star Wars exercises: rendered answers](../../lab-04.html) — all eight optional exercises.
 - [Project exploration: rendered draft](investigation.html) — data checks and three initial plots.
 - [Data source and dictionary](data/README.md).
 
@@ -44,7 +44,7 @@ source("check_lab04.R")
 
 The CSV is included, so re-running the analysis does not download data.
 [session-info.txt](session-info.txt) records the R and package versions.
-[verification.txt](verification.txt) records the final checks.
+The checks script writes `verification.txt` when it is run.
 
 ## Lab 04 requirements
 
