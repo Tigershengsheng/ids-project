@@ -21,7 +21,17 @@ source("verify_project.R")   # independently check results against the underlyin
 
 ## Check-in and team work
 
-The 27 November check-in feedback asked us to support model quality with data, explain core IDS concepts and introduce the model directly on a slide. The revised slides define the response and explanatory variables, explain a fitted coefficient and compare test AUC and Brier score with a constant-risk benchmark. The follow-up fits one additional entry variable at a time and compares candidates on the validation set. The original model still anchors the warning and group comparisons. Earlier project-kickoff materials remain in the archive and its history.
+Feedback from the 27 November check-in, as recorded by the team, and what we changed:
+
+| Feedback | Response |
+| --- | --- |
+| The model was not explained clearly | Slide 5 shows the fitted model, interprets its coefficients and works through one prediction. Slide 6 compares it with a constant-risk benchmark. |
+| "What a university can do" was too vague | Slide 12 reads the cutoff from adviser capacity, using the validation curve. |
+| Missing values and outliers were not explained | Slide 3 and report section 2 state the checks, the coded unknowns and why we kept every record. |
+
+Attendance at the check-in: to be confirmed by the team.
+
+The feedback also asked us to support model quality with data, explain core IDS concepts and introduce the model directly on a slide. The revised slides define the response and explanatory variables, explain a fitted coefficient and compare test AUC and Brier score with a constant-risk benchmark. The follow-up fits one additional entry variable at a time and compares candidates on the validation set. The original model still anchors the warning and group comparisons. Earlier project-kickoff materials remain in the archive and its history.
 
 The team roster in the kick-off workspace lists Tiger, Harry, yingcheLiu and Reiyume. `yingcheliu0723` contributed the report and exploratory Displaced comparison in [5201072](https://github.com/Tigershengsheng/ids-project/commit/52010729291c62865b81816630c45ba2e6679c2c). The [access record](repository-status.md) distinguishes accepted collaborators from pending invitations. One member submits the two HTML files on Gradescope and adds the rest of the group. Every member completes their own peer evaluation.
 
