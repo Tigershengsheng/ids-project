@@ -1,7 +1,7 @@
 ---
 title: "Student dropout warnings"
 subtitle: "English speaker notes · Strong Tiger"
-date: "24 November 2026"
+date: "4 December 2026"
 output:
   html_document:
     self_contained: true
@@ -36,7 +36,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-34 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
+32 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
 :::
 
 ## Slide 2: What counts as a dropout?
@@ -46,7 +46,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-37 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
+35 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
 :::
 
 ## Slide 3: The groups overlap at enrolment
@@ -56,7 +56,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-29 seconds, including the handover. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
+33 seconds, including the handover. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
 :::
 
 ## Slide 4: Training, validation and test sets
@@ -66,7 +66,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-20 seconds. Point down the three rows. The test results are presented separately from the choices made on validation.
+19 seconds. Point down the three rows. The test results are presented separately from the choices made on validation.
 :::
 
 ## Slide 5: Our logistic regression model
@@ -76,7 +76,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-43 seconds. Point to the fitted equation, then the worked prediction. If asked, the age coefficient is per ten years and gives about twice the odds at the same grade and course.
+47 seconds. Point to the equation, then the coefficient line, then the worked prediction. The age coefficient is per ten years and the grade coefficient per ten points.
 :::
 
 ## Slide 6: How well does the model predict?
@@ -86,7 +86,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-42 seconds, including the handover. Point to the highlighted original model first. Explain why the small AUC difference is uncertain and why a fresh test set is needed before adopting the extension.
+39 seconds, including the handover. Point to the highlighted original model first. Explain why the small AUC difference is uncertain and why a fresh test set is needed before adopting the extension.
 :::
 
 ## Slide 7: Why draw the line at 0.31?
@@ -96,7 +96,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-33 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
+36 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
 :::
 
 ## Slide 8: How many recorded dropouts did we catch?
@@ -106,7 +106,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-31 seconds. Point to 187 of 285. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
+25 seconds. Point to 187 of 285. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
 :::
 
 ## Slide 9: More students reached, more follow-up
@@ -116,7 +116,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-36 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
+39 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show precision, and how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
 :::
 
 ## Slide 10: Who did the rule get wrong?

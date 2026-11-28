@@ -27,11 +27,11 @@ talk_notes <- function() {
 
     "We looked at 4,424 records at the normal end of the programme, usually three years after entry, or four for Nursing. The institution recorded 1,421 dropouts. That includes some students who changed course or institution. Another 794 were still enrolled. We kept them, alongside graduates, as students with no recorded dropout at that point. They may have graduated later. So what could we actually have known about any of these students on enrolment day?",
 
-    "In the training records, the median age was 22 for recorded dropouts and 19 for graduates. The line marks the median and the box covers the middle half. Age and grade both overlap across outcomes. I'll hand over to our second speaker to explain how we combine those inputs.",
+    "In the training records, the median age was 22 for recorded dropouts and 19 for graduates. The line marks the median and the box covers the middle half. Age and grade both overlap across outcomes. The dots are unusual but plausible, so we kept them, and no cells were empty. I'll hand over to our second speaker to explain how we combine those inputs.",
 
     "We split the records into three groups. We fit the model on training data, make our choices on validation data, and measure performance on separate test records. So what exactly are we fitting?",
 
-    "This is the actual logistic regression we fitted in R. The response is recorded dropout, coded zero or one. R estimates a coefficient for age, admission grade and each course relative to the reference. Here is what the fit predicts for a 20-year-old in the reference course with a grade of 130. The fitted equation gives about a 40 percent probability of recorded dropout. How well do scores like this rank the test students?",
+    "The outcome is yes or no, so we used logistic regression, with only what a university knows on enrolment day. Each coefficient has a meaning. With the same grade and course, a student ten years older has about twice the odds of recorded dropout. Ten more grade points means about 16 percent lower odds. For a 20-year-old in the reference course with a grade of 130, the model gives about a 40 percent probability. How well do scores like this rank the test students?",
 
     paste0(
       "AUC measures how well the scores rank recorded dropouts above other students. Our original model scored ",
@@ -41,7 +41,7 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "The original model gives us a risk score. To decide when to warn, we used the validation set. We required the rule to warn at least seven in ten recorded dropouts, then chose the cutoff with the fewest false warnings. At 0.31, we warned ",
+      "The original model gives us a risk score. To decide when to warn, we used the validation set. We required the rule to warn at least seven in ten recorded dropouts, then chose the cutoff with the fewest false warnings. Seventy percent is our example, and a university would set its own. At 0.31, we warned ",
       num(round(validation_dropouts * validation$Sensitivity)), " of ", num(validation_dropouts),
       " recorded dropouts. How did that same cutoff do on another group?"
     ),
@@ -59,7 +59,7 @@ talk_notes <- function() {
       num(selected$TP - comparison$TP), " more students with a dropout record, with ",
       num(selected$FP - comparison$FP), " extra false warnings. That's ",
       num((selected$TP + selected$FP) - (comparison$TP + comparison$FP)),
-      " extra check-ins if we follow up every warning. Who was still missed?"
+      " extra check-ins if we follow up every warning, and fewer than half of our warnings matched a recorded dropout. Who was still missed?"
     ),
 
     paste0(

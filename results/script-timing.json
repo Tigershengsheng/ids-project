@@ -5,55 +5,55 @@
       "slide": 1,
       "speaker": "Speaker 1",
       "words": 70,
-      "target_seconds": 34
+      "target_seconds": 32
     },
     {
       "slide": 2,
       "speaker": "Speaker 1",
       "words": 74,
-      "target_seconds": 37
+      "target_seconds": 35
     },
     {
       "slide": 3,
       "speaker": "Speaker 1",
-      "words": 49,
-      "target_seconds": 29
+      "words": 64,
+      "target_seconds": 33
     },
     {
       "slide": 4,
       "speaker": "Speaker 2",
       "words": 33,
-      "target_seconds": 20
+      "target_seconds": 19
     },
     {
       "slide": 5,
       "speaker": "Speaker 2",
-      "words": 74,
-      "target_seconds": 43
+      "words": 84,
+      "target_seconds": 47
     },
     {
       "slide": 6,
       "speaker": "Speaker 2",
       "words": 73,
-      "target_seconds": 42
+      "target_seconds": 39
     },
     {
       "slide": 7,
       "speaker": "Speaker 3",
-      "words": 58,
-      "target_seconds": 33
+      "words": 70,
+      "target_seconds": 36
     },
     {
       "slide": 8,
       "speaker": "Speaker 3",
       "words": 46,
-      "target_seconds": 31
+      "target_seconds": 25
     },
     {
       "slide": 9,
       "speaker": "Speaker 3",
-      "words": 60,
-      "target_seconds": 36
+      "words": 71,
+      "target_seconds": 39
     },
     {
       "slide": 10,
@@ -74,6 +74,6 @@
       "target_seconds": 40
     }
   ],
-  "total_words": 777,
+  "total_words": 825,
   "target_seconds": 420
 }

@@ -3,7 +3,7 @@ title: "Student dropout warnings"
 subtitle: "How accurate are they, and who gets missed?"
 author: "Strong Tiger — Tiger, Harry, Reiyume and yingcheLiu"
 institute: "University of Edinburgh"
-date: "24 November 2026"
+date: "4 December 2026"
 output:
   xaringan::moon_reader:
     css: ["default", "slides.css"]
@@ -41,6 +41,11 @@ warnings <- m$TP + m$FP
 age_median <- setNames(r$training_summary$median_age, r$training_summary$target)
 primary_fit <- readRDS("results/fitted-models.rds")$primary
 primary_coefficients <- coef(primary_fit)
+odds <- exp(primary_coefficients[c("age10", "admission10")])
+train_ids <- subset(read.csv("results/split-membership.csv"), split == "Training")$row_id
+entry <- read.csv("data/data.csv", sep=";", check.names=FALSE, fileEncoding="UTF-8-BOM")[train_ids, ]
+age_range <- range(entry[["Age at enrollment"]])
+grade_range <- range(entry[["Admission grade"]])
 reference_course <- primary_fit$xlevels$course[1]
 example_student <- data.frame(age10=20/10, admission10=130/10, course=reference_course)
 example_log_odds <- predict(primary_fit, newdata=example_student, type="link")
@@ -104,7 +109,7 @@ class: cover
 <h1>The groups overlap at enrolment</h1>
 <div class="figure-wrap">`r chart("profiles", "Training boxplots by recorded outcome. The median ages for Graduate, Enrolled and Dropout are 19, 20 and 22 years. Grades overlap across groups.", 370)`</div>
 <div class="takeaway">Median age was `r num(age_median["Dropout"])` for the dropout group and `r num(age_median["Graduate"])` for graduates. Admission grades overlapped too.</div>
-<div class="foot">The line is the median. The box spans the middle 50% (the interquartile range). Group sizes are below each box. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
+<div class="foot">The line is the median. The box spans the middle 50% (the interquartile range). Dots are unusual values. Ages span `r age_range[1]`–`r age_range[2]` and grades `r num(grade_range[1])`–`r num(grade_range[2])`, all plausible, so we kept every record. No cells were empty. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
 
 ???
 
@@ -130,6 +135,8 @@ class: cover
 <div class="model-detail"><strong>Response variable.</strong> <code>dropout</code> is 1 for recorded dropout and 0 otherwise. <strong>Explanatory variables.</strong> <code>age10</code> and <code>admission10</code> are measured in tens. <code>course</code> is a factor.</div>
 <div class="model-equation"><strong>Fitted log-odds</strong> = `r num(primary_coefficients["(Intercept)"], 3)` + `r num(primary_coefficients["age10"], 3)` × age10 − `r num(abs(primary_coefficients["admission10"]), 3)` × admission10 + course coefficient<br><strong>Dropout probability</strong> = 1 / (1 + exp(−log-odds))</div>
 <div class="model-detail"><strong>Worked prediction.</strong> Age 20, admission grade 130/200, reference course `r reference_course` (Animation and Multimedia Design, course coefficient 0). Log-odds of `r num(example_log_odds, 3)` give a predicted dropout probability of <strong>`r pct(example_probability)`</strong>.</div>
+<div class="model-detail"><strong>Reading the coefficients.</strong> Ten years older, same grade and course: odds × <strong>`r num(odds["age10"], 2)`</strong>. Ten grade points higher, same age and course: odds × <strong>`r num(odds["admission10"], 2)`</strong>.</div>
+<div class="model-detail"><strong>Why this model?</strong> The outcome is yes or no, staff can read the coefficients, and every input is known on enrolment day.</div>
 
 ???
 
@@ -143,7 +150,7 @@ class: cover
 <tbody><tr><td>Same risk for everyone</td><td>`r num(model_test$test_auc[1], 3)`</td><td>`r num(model_test$test_brier[1], 3)`</td><td>—</td></tr>
 <tr class="chosen"><td>Original model · used for warnings</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
 <tr><td>Exploratory · adds prior qualification</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
-<div class="table-interpretation"><strong>AUC</strong> measures how well the scores rank students. <strong>Brier</strong> is the mean squared probability error. <strong>McFadden’s pseudo-R²</strong> compares training fit with an intercept-only model.</div>
+<div class="table-interpretation"><strong>AUC</strong> of `r num(model_test$test_auc[2], 2)`: a random dropout outscores a random other student about `r pct(model_test$test_auc[2], 0)` of the time. <strong>Brier</strong> is the mean squared probability error. <strong>McFadden’s pseudo-R²</strong>: about `r pct(model_fit[1], 0)` less training deviance than an intercept-only model.</div>
 <div class="table-interpretation"><strong>Why we kept the original.</strong> The 95% interval for the AUC change (`r num(ext$auc_delta_ci[1], 3)` to `r num(ext$auc_delta_ci[2], 3)`) includes zero. We had already seen results on these test records. The extension needs a fresh test set.</div>
 
 ???
@@ -158,7 +165,7 @@ class: cover
 <div><div class="stat">`r chosen`</div><div class="stat-label">Warn when the original model’s score reaches this cutoff.</div><div class="body-copy">Among cutoffs that warn at least 70% of recorded dropouts, pick the one with the fewest false warnings.</div><div class="dropout-result"><strong>`r found_validation` / `r n_validation_dropout`</strong> <span>(`r pct(r$threshold_row$Sensitivity)`)</span><div>Recorded dropouts warned in validation</div></div></div>
 <div class="figure-wrap">`r chart("validation", "Validation sensitivity falls as the threshold rises. Specificity rises. The marked threshold meets our illustrative 70 per cent sensitivity target.", 340)`</div>
 </div>
-<div class="foot"><strong>Sensitivity</strong> is the share of recorded dropouts warned. <strong>Specificity</strong> is the share of other students left unflagged.</div>
+<div class="foot"><strong>Sensitivity</strong> is the share of recorded dropouts warned. <strong>Specificity</strong> is the share of other students left unflagged. The 70% target is our example. A university would set it from its staffing.</div>
 
 ???
 
@@ -183,14 +190,14 @@ class: cover
 
 <div class="eyebrow">Same test set · `r num(m$n)` students</div>
 <h1>More students reached, more follow-up</h1>
-<table class="compare-table"><thead><tr><th>Warning rule</th><th>Recorded dropouts warned</th><th>False warnings</th><th>Accuracy</th></tr></thead>
-<tbody><tr><td>Never warn</td><td>`r baseline$TP`</td><td>`r baseline$FP`</td><td>`r pct(baseline$Accuracy)`</td></tr>
-<tr><td>Cutoff 0.50</td><td>`r comparison$TP`</td><td>`r comparison$FP`</td><td>`r pct(comparison$Accuracy)`</td></tr>
-<tr class="chosen"><td>Cutoff `r chosen`</td><td>`r m$TP`</td><td>`r m$FP`</td><td>`r pct(m$Accuracy)`</td></tr></tbody></table>
+<table class="compare-table"><thead><tr><th>Warning rule</th><th>Recorded dropouts warned</th><th>False warnings</th><th>Precision</th><th>Accuracy</th></tr></thead>
+<tbody><tr><td>Never warn</td><td>`r baseline$TP`</td><td>`r baseline$FP`</td><td>—</td><td>`r pct(baseline$Accuracy)`</td></tr>
+<tr><td>Cutoff 0.50</td><td>`r comparison$TP`</td><td>`r comparison$FP`</td><td>`r pct(comparison$PPV)`</td><td>`r pct(comparison$Accuracy)`</td></tr>
+<tr class="chosen"><td>Cutoff `r chosen`</td><td>`r m$TP`</td><td>`r m$FP`</td><td>`r pct(m$PPV)`</td><td>`r pct(m$Accuracy)`</td></tr></tbody></table>
 <div class="table-interpretation"><strong>Why accuracy can mislead.</strong> Never warning gets `r pct(baseline$Accuracy)` accuracy because `r num(baseline$TN)` students had no recorded dropout. It misses all `r num(baseline$FN)` recorded dropouts.</div>
 <div class="table-interpretation">Lowering the cutoff from 0.50 to `r chosen` warns <strong>`r m$TP - comparison$TP` more</strong> students who later had a recorded dropout and adds <strong>`r m$FP - comparison$FP` false warnings</strong>.</div>
 <div class="capacity-note"><strong>What would staff need?</strong> Capacity for `r num(warnings - (comparison$TP + comparison$FP))` more check-ins per `r num(m$n)` students if every warning gets a follow-up.</div>
-<div class="foot">A false warning flags a student with no recorded dropout by the endpoint. Both cutoffs use the same test scores.</div>
+<div class="foot">Precision is the share of warnings that matched a recorded dropout: `r m$TP` of `r num(warnings)` at `r chosen`. A false warning flags a student with no recorded dropout by the endpoint. Both cutoffs use the same test scores.</div>
 
 ???
 
@@ -250,6 +257,6 @@ class: fair-page
 <p>IDS modelling, uncertainty and cross-validation lectures; <a href="https://uoeids.github.io/labs/lab-08/lab-08.html">Lab 08</a> on ROC curves.</p>
 <p>Quiz 7 prompted our review of <a href="https://www.data-to-viz.com/caveat/boxplot.html">boxplots</a> and <a href="https://www.data-to-viz.com/caveat/error_bar.html">interval labels</a> in Data to Viz.</p></div>
 </div>
-<div class="disclosure">ChatGPT/Codex assisted with code and text drafts, explanations, source checks, slide production and AI-generated campus illustrations in earlier drafts. Details and responsibilities are recorded in the report.</div>
+<div class="disclosure">The team used ChatGPT, Codex and Claude as assistants to explain statistics and R code, suggest code changes, and help draft and edit some code, figures and text. Earlier drafts used AI-generated illustrations. The team made the decisions, checked the content and is responsible for the final work. The report has the full statement.</div>
 <div class="foot"><a href="https://github.com/Tigershengsheng/ids-project">Project repository</a> · R source, data, analysis and full references</div>
 
