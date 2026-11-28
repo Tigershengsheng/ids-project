@@ -3,12 +3,12 @@
 talk_figures <- function(r) {
   suppressPackageStartupMessages(library(ggplot2))
   paper <- "#FFFFFF"
-  ink <- "#172D30"
-  muted <- "#445B59"
-  teal <- "#086764"
-  purple <- "#694D87"
-  gold <- "#986922"
-  line <- "#CACCC2"
+  ink <- "#14263A"
+  muted <- "#51606F"
+  teal <- "#1B9E87"
+  purple <- "#7A3BB8"
+  gold <- "#7A3BB8"
+  line <- "#E3E8ED"
   group_colours <- c(Female = purple, Male = teal)
   outcome_colours <- c(Graduate = "#9CBDB4", Enrolled = "#D8C39B", Dropout = "#A48EAE")
   percent <- scales::label_percent(accuracy = 1)
@@ -33,21 +33,24 @@ talk_figures <- function(r) {
   # One dot per record, with a single ink colour because no groups are encoded.
   id <- seq_len(r$audit$rows) - 1L
   cohort <- data.frame(column = id %% 56L, row = id %/% 56L)
-  dots <- ggplot(cohort, aes(column, row)) + geom_point(size = 0.66, colour = teal) +
+  dots <- ggplot(cohort, aes(column, row)) + geom_point(size = 0.66, colour = "#B79BE0") +
     scale_x_continuous(expand = c(0, 0.6)) + scale_y_continuous(expand = c(0, 0.6)) +
     coord_fixed() + theme_void() + theme(plot.margin = margin(0, 0, 0, 0))
-  save_chart("cohort", dots, 4.2, 5.9)
+  # Transparent background so the dots sit on the dark cover.
+  for (ext in c("png", "pdf")) ggsave(file.path("figures", paste0("talk-cohort.", ext)), dots,
+    width = 4.2, height = 5.9, dpi = 155, bg = "transparent")
 
   outcomes <- r$outcomes
   outcomes$target <- factor(outcomes$target, levels = c("Dropout", "Enrolled", "Graduate"))
   bars <- ggplot(outcomes, aes(n, target, fill = target)) +
-    geom_col(width = 0.53) +
-    geom_text(aes(label = num(n)), nudge_x = 45, hjust = 0, size = 6.5, colour = ink) +
+    geom_col(width = 0.58) +
+    geom_text(aes(label = paste0(num(n), "  (", pct(n / sum(n), 0), ")")), nudge_x = 40, hjust = 0, size = 7, colour = ink, fontface = "bold") +
     scale_fill_manual(values = outcome_colours, guide = "none") +
-    scale_x_continuous(limits = c(0, max(outcomes$n) * 1.20), expand = c(0, 0),
+    scale_x_continuous(limits = c(0, max(outcomes$n) * 1.42), expand = c(0, 0),
                        breaks = c(0, 1000, 2000), labels = scales::label_comma()) +
-    labs(x = "Student records", y = NULL) + slide_theme +
-    theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 18))
+    labs(x = NULL, y = NULL) + slide_theme +
+    theme(panel.grid.major = element_blank(), axis.text.x = element_blank(),
+          axis.text.y = element_text(size = 20, colour = ink))
   save_chart("outcomes", bars, 8.9, 3.75)
 
   # Only the rows assigned to training contribute to these boxplots.
@@ -80,13 +83,14 @@ talk_figures <- function(r) {
     geom_vline(xintercept = r$threshold, colour = gold, linewidth = 0.65) +
     geom_line(linewidth = 1.1) +
     annotate("point", x = r$threshold, y = r$threshold_row$Sensitivity,
-             shape = 21, size = 3.6, colour = teal, fill = paper, stroke = 1.4) +
-    scale_colour_manual(values = c(Sensitivity = teal, Specificity = purple)) +
+             shape = 21, size = 4.2, colour = purple, fill = paper, stroke = 1.4) +
+    scale_colour_manual(values = c(Sensitivity = "#086764", Specificity = "#B36A12")) +
     scale_linetype_manual(values = c(Sensitivity = "solid", Specificity = "longdash")) +
     scale_x_continuous(breaks = c(0.1, r$threshold, 0.5, 0.7)) +
     scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.5, 0.7, 1), labels = percent) +
-    labs(x = "Candidate warning threshold", y = NULL) + slide_theme +
-    theme(legend.key.width = grid::unit(0.45, "in"), legend.box.margin = margin(-7, 0, 0, 0))
+    annotate("text", x = 0.60, y = 0.19, label = "Sensitivity", colour = ink, size = 6, hjust = 0) +
+    annotate("text", x = 0.54, y = 0.85, label = "Specificity", colour = ink, size = 6, hjust = 0) +
+    labs(x = "Warning cutoff", y = NULL) + slide_theme + theme(legend.position = "none")
   save_chart("validation", curves, 8.1, 3.9)
 
   main <- r$metrics[r$metrics$Rule == "Enrolment model: validation rule", ]
@@ -134,7 +138,7 @@ talk_figures <- function(r) {
                    inherit.aes = FALSE, colour = "#B6BFB7", linewidth = 0.55) +
       geom_point(aes(colour = gender, shape = gender), size = 4.7) +
       geom_text(aes(colour = gender), y = label_y, label = caption, lineheight = 0.96,
-                size = 5.1, fontface = "bold", show.legend = FALSE) +
+                size = 5.4, fontface = "bold", show.legend = FALSE) +
       scale_colour_manual(values = group_colours, guide = "none") +
       scale_shape_manual(values = c(Female = 16, Male = 17), guide = "none") +
       scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = percent,
@@ -145,6 +149,30 @@ talk_figures <- function(r) {
       theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 18, face = "bold"),
             axis.title.y = element_text(size = 15))
   }
+  # How the records are divided.
+  parts <- data.frame(part = factor(c("Training", "Validation", "Test"), levels = c("Test", "Validation", "Training")),
+                      n = c(r$configuration$training_n, r$configuration$validation_n, r$configuration$test_n),
+                      job = c("Fit the model", "Choose the cutoff", "Measure"))
+  parts$end <- cumsum(parts$n); parts$mid <- parts$end - parts$n / 2
+  bar <- ggplot(parts) +
+    geom_rect(aes(xmin = end - n + 12, xmax = end - 12, ymin = 0, ymax = 1, fill = part)) +
+    geom_text(aes(mid, 0.5, label = num(n)), colour = c("white", "white", "white"), size = 11, fontface = "bold") +
+    geom_text(aes(mid, 1.28, label = part), colour = ink, size = 8, fontface = "bold") +
+    geom_text(aes(mid, -0.26, label = job), colour = muted, size = 6.6) +
+    scale_fill_manual(values = c(Training = ink, Validation = purple, Test = "#51606F"), guide = "none") +
+    scale_y_continuous(limits = c(-0.5, 1.5)) + theme_void()
+  save_chart("split", bar, 11.2, 2.9)
+
+  # One mark per recorded dropout in the test set: warned (filled) or missed (open).
+  grid_dots <- data.frame(i = seq_len(main$TP + main$FN) - 1L)
+  grid_dots$x <- grid_dots$i %/% 15L; grid_dots$y <- 14L - grid_dots$i %% 15L
+  grid_dots$state <- factor(ifelse(grid_dots$i < main$TP, "Warned", "Missed"), levels = c("Warned", "Missed"))
+  waffle <- ggplot(grid_dots, aes(x, y, fill = state, colour = state)) +
+    geom_point(shape = 21, size = 5.2, stroke = 1.1) +
+    scale_fill_manual(values = c(Warned = ink, Missed = "#FFFFFF"), guide = "none") +
+    scale_colour_manual(values = c(Warned = ink, Missed = purple), guide = "none") +
+    coord_fixed() + theme_void()
+  save_chart("waffle", waffle, 7.2, 5.8)
   save_chart("misses", miss_plot(FALSE), 11.0, 3.45)
   save_chart("thresholds", miss_plot(TRUE), 11.0, 3.45)
   invisible(NULL)

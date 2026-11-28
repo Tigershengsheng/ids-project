@@ -75,15 +75,11 @@ chart <- function(name, alt, height) {
 
 class: cover
 
-<div class="eyebrow">University of Edinburgh · Introduction to Data Science</div>
 <div class="cover-grid">
-<div class="title-pair"><h1>Student dropout<br>warnings</h1><div class="subtitle">How accurate are they,<br>and who gets missed?</div><div class="cover-question">Before first-term grades arrive, who might a university reach out to?</div></div>
-<div class="cover-art"><div class="cover-cohort"><div class="figure-wrap">`r chart("cohort", paste(num(r$audit$rows), "dots, one for each student record in the dataset"), 360)`</div><div class="caption">`r num(r$audit$rows)` records · one dot per record</div></div></div>
+<div class="title-pair"><div class="eyebrow">University of Edinburgh · Introduction to Data Science</div><h1>Student dropout<br>warnings</h1><div class="subtitle">How accurate are they,<br>and who gets missed?</div><div class="cover-question">Before first-term grades arrive, who might a university reach out to?</div></div>
+<div class="cover-art">`r chart("cohort", paste(num(r$audit$rows), "dots, one for each student record in the dataset"), 470)`<div class="caption">`r num(r$audit$rows)` records · one dot per record</div></div>
 </div>
-<div class="foot cover-credits">
-<div><strong>Strong Tiger</strong><br>Tiger · Harry · Reiyume · yingcheLiu</div>
-<div class="cover-source">UCI Machine Learning Repository, dataset 697</div>
-</div>
+<div class="cover-credits"><div><strong>Strong Tiger</strong> · Tiger · Harry · Reiyume · yingcheLiu</div><div>UCI Machine Learning Repository, dataset 697</div></div>
 
 ???
 
@@ -91,11 +87,11 @@ class: cover
 
 ---
 
-<div class="eyebrow">The outcome</div>
-<h1>What counts as a dropout?</h1>
-<div class="two-col">
-<div><div class="stat">`r num(r$audit$rows)`</div><div class="stat-label">student records from one Portuguese institution</div><div class="body-copy">A change of course or institution can count as <strong>Dropout</strong>.</div></div>
-<div class="figure-wrap">`r chart("outcomes", paste(r$outcomes$target, num(r$outcomes$n), collapse = "; "), 330)`</div>
+<div class="eyebrow">What counts as a dropout?</div>
+<h1>About one in three records ended in a recorded dropout</h1>
+<div class="two-col roomy">
+<div><div class="stat">`r num(r$audit$rows)`</div><div class="stat-label">student records from one Portuguese institution</div><div class="note">A change of course or institution can count as <strong>Dropout</strong>.</div></div>
+<div class="figure-wrap">`r chart("outcomes", paste(r$outcomes$target, num(r$outcomes$n), collapse = "; "), 380)`</div>
 </div>
 <div class="foot">Status at the normal course endpoint, usually three years (four for Nursing). Enrolled means still studying at that endpoint.</div>
 
@@ -106,10 +102,10 @@ class: cover
 ---
 
 <div class="eyebrow">Training data · `r num(r$configuration$training_n)` students</div>
-<h1>The groups overlap at enrolment</h1>
-<div class="figure-wrap">`r chart("profiles", "Training boxplots by recorded outcome. The median ages for Graduate, Enrolled and Dropout are 19, 20 and 22 years. Grades overlap across groups.", 370)`</div>
-<div class="takeaway">Median age was `r num(age_median["Dropout"])` for the dropout group and `r num(age_median["Graduate"])` for graduates. Admission grades overlapped too.</div>
-<div class="foot">The line is the median. The box spans the middle 50% (the interquartile range). Dots are unusual values. Ages span `r age_range[1]`–`r age_range[2]` and grades `r num(grade_range[1])`–`r num(grade_range[2])`, all plausible, so we kept every record. No cells were empty. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
+<h1>Dropouts tended to be older, but the groups overlap</h1>
+<div class="figure-wrap">`r chart("profiles", "Training boxplots by recorded outcome. The median ages for Graduate, Enrolled and Dropout are 19, 20 and 22 years. Grades overlap across groups.", 400)`</div>
+<div class="takeaway">Median age <strong>`r num(age_median["Dropout"])`</strong> for dropouts and <strong>`r num(age_median["Graduate"])`</strong> for graduates. Admission grades overlapped too.</div>
+<div class="foot">Line: median. Box: middle 50%. Dots are unusual but plausible (ages `r age_range[1]`–`r age_range[2]`, grades `r num(grade_range[1])`–`r num(grade_range[2])`), so we kept every record. No cells were empty. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
 
 ???
 
@@ -117,11 +113,10 @@ class: cover
 
 ---
 
-<h1>Training, validation and test sets</h1>
-<table class="compare-table split-table"><thead><tr><th>Data split</th><th>Student records</th><th>Purpose</th></tr></thead>
-<tbody><tr><td>Training</td><td>`r num(r$configuration$training_n)`</td><td>Fit the model.</td></tr>
-<tr><td>Validation</td><td>`r num(r$configuration$validation_n)`</td><td>Compare candidate predictors and choose the warning cutoff.</td></tr>
-<tr><td>Test</td><td>`r num(r$configuration$test_n)`</td><td>Measure performance on separate records.</td></tr></tbody></table>
+<div class="eyebrow">Training, validation and test sets</div>
+<h1>We fit, choose and measure on separate students</h1>
+<div class="figure-wrap split-wrap">`r chart("split", paste("Training", r$configuration$training_n, "records to fit the model; validation", r$configuration$validation_n, "to compare candidates and choose the cutoff; test", r$configuration$test_n, "to measure performance"), 320)`</div>
+<div class="foot">Validation also compares candidate predictors.</div>
 
 ???
 
@@ -129,14 +124,16 @@ class: cover
 
 ---
 
-<div class="eyebrow">Enrolment-time prediction</div>
-<h1>Our logistic regression model</h1>
-<div class="model-r-code"><code>primary_formula &lt;- `r r$configuration$primary_formula`<br>primary &lt;- glm(primary_formula, data = training, family = binomial())</code></div>
-<div class="model-detail"><strong>Response variable.</strong> <code>dropout</code> is 1 for recorded dropout and 0 otherwise. <strong>Explanatory variables.</strong> <code>age10</code> and <code>admission10</code> are measured in tens. <code>course</code> is a factor.</div>
+<div class="eyebrow">Our logistic regression model</div>
+<h1>Ten years older: about twice the odds of dropout</h1>
+<div class="stat-row">
+<div class="stat-card"><div class="stat">× `r num(odds["age10"], 2)`</div><div class="stat-label">odds, ten years older,<br>same grade and course</div></div>
+<div class="stat-card"><div class="stat">× `r num(odds["admission10"], 2)`</div><div class="stat-label">odds, ten grade points higher,<br>same age and course</div></div>
+<div class="stat-card"><div class="stat">`r pct(example_probability)`</div><div class="stat-label">predicted probability: age 20, grade 130/200, reference course `r reference_course` (log-odds `r gsub("-", "−", num(example_log_odds, 3))`, course coefficient 0)</div></div>
+</div>
+<div class="model-r-code"><code>glm(`r r$configuration$primary_formula`, data = training, family = binomial())</code></div>
 <div class="model-equation"><strong>Fitted log-odds</strong> = `r num(primary_coefficients["(Intercept)"], 3)` + `r num(primary_coefficients["age10"], 3)` × age10 − `r num(abs(primary_coefficients["admission10"]), 3)` × admission10 + course coefficient<br><strong>Dropout probability</strong> = 1 / (1 + exp(−log-odds))</div>
-<div class="model-detail"><strong>Worked prediction.</strong> Age 20, admission grade 130/200, reference course `r reference_course` (Animation and Multimedia Design, course coefficient 0). Log-odds of `r num(example_log_odds, 3)` give a predicted dropout probability of <strong>`r pct(example_probability)`</strong>.</div>
-<div class="model-detail"><strong>Reading the coefficients.</strong> Ten years older, same grade and course: odds × <strong>`r num(odds["age10"], 2)`</strong>. Ten grade points higher, same age and course: odds × <strong>`r num(odds["admission10"], 2)`</strong>.</div>
-<div class="model-detail"><strong>Why this model?</strong> The outcome is yes or no, staff can read the coefficients, and every input is known on enrolment day.</div>
+<div class="foot"><strong>Response variable:</strong> dropout (1 if recorded, 0 otherwise). <strong>Explanatory variables:</strong> age and grade in tens, course as a factor (reference: Animation and Multimedia Design). Logistic because the outcome is yes or no and staff can read the coefficients. Every input is known on enrolment day.</div>
 
 ???
 
@@ -145,13 +142,16 @@ class: cover
 ---
 
 <div class="eyebrow">Model comparison · same `r num(r$configuration$test_n)` test records</div>
-<h1>How well does the model predict?</h1>
-<table class="compare-table performance-table"><thead><tr><th>Model</th><th>Test AUC ↑</th><th>Test Brier ↓</th><th>Training pseudo-R²</th></tr></thead>
+<h1>The model ranks students better than a constant score</h1>
+<div class="two-col compare-grid roomy">
+<div><div class="stat big">`r num(model_test$test_auc[2], 3)`</div><div class="stat-label">test AUC. A random dropout outscores a random other student about `r pct(model_test$test_auc[2], 0)` of the time.</div></div>
+<div><table class="compare-table performance-table"><thead><tr><th>Model</th><th>AUC ↑</th><th>Brier ↓</th><th>Pseudo-R²</th></tr></thead>
 <tbody><tr><td>Same risk for everyone</td><td>`r num(model_test$test_auc[1], 3)`</td><td>`r num(model_test$test_brier[1], 3)`</td><td>—</td></tr>
-<tr class="chosen"><td>Original model · used for warnings</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
-<tr><td>Exploratory · adds prior qualification</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
-<div class="table-interpretation"><strong>AUC</strong> of `r num(model_test$test_auc[2], 2)`: a random dropout outscores a random other student about `r pct(model_test$test_auc[2], 0)` of the time. <strong>Brier</strong> is the mean squared probability error. <strong>McFadden’s pseudo-R²</strong>: about `r pct(model_fit[1], 0)` less training deviance than an intercept-only model.</div>
-<div class="table-interpretation"><strong>Why we kept the original.</strong> The 95% interval for the AUC change (`r num(ext$auc_delta_ci[1], 3)` to `r num(ext$auc_delta_ci[2], 3)`) includes zero. We had already seen results on these test records. The extension needs a fresh test set.</div>
+<tr class="chosen"><td>Original · used for warnings</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
+<tr><td>Exploratory · prior qualification</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
+<div class="note"><strong>Why we kept the original.</strong> The 95% interval for the AUC change (`r gsub("-", "−", num(ext$auc_delta_ci[1], 3))` to `r num(ext$auc_delta_ci[2], 3)`) includes zero, and we had already seen results on these test records. The extension needs a fresh test set.</div></div>
+</div>
+<div class="foot"><strong>Brier</strong>: mean squared probability error. <strong>McFadden’s pseudo-R²</strong> (training): about `r pct(model_fit[1], 0)` less deviance than an intercept-only model.</div>
 
 ???
 
@@ -160,12 +160,12 @@ class: cover
 ---
 
 <div class="eyebrow">Validation set · `r num(r$configuration$validation_n)` students</div>
-<h1>Why draw the line at `r chosen`?</h1>
+<h1>We drew the line at `r chosen` to reach 70% of dropouts</h1>
 <div class="two-col choice-grid">
-<div><div class="stat">`r chosen`</div><div class="stat-label">Warn when the original model’s score reaches this cutoff.</div><div class="body-copy">Among cutoffs that warn at least 70% of recorded dropouts, pick the one with the fewest false warnings.</div><div class="dropout-result"><strong>`r found_validation` / `r n_validation_dropout`</strong> <span>(`r pct(r$threshold_row$Sensitivity)`)</span><div>Recorded dropouts warned in validation</div></div></div>
-<div class="figure-wrap">`r chart("validation", "Validation sensitivity falls as the threshold rises. Specificity rises. The marked threshold meets our illustrative 70 per cent sensitivity target.", 340)`</div>
+<div><div class="stat big">`r chosen`</div><div class="stat-label">Warn when the original model’s score reaches this cutoff.</div><div class="note">Among cutoffs that warn at least 70% of recorded dropouts, the one with the fewest false warnings.</div><div class="note"><strong>`r found_validation` / `r n_validation_dropout`</strong> (`r pct(r$threshold_row$Sensitivity)`) recorded dropouts warned in validation</div></div>
+<div class="figure-wrap">`r chart("validation", "Validation sensitivity falls as the threshold rises. Specificity rises. The marked threshold meets our illustrative 70 per cent sensitivity target.", 400)`</div>
 </div>
-<div class="foot"><strong>Sensitivity</strong> is the share of recorded dropouts warned. <strong>Specificity</strong> is the share of other students left unflagged. The 70% target is our example. A university would set it from its staffing.</div>
+<div class="foot"><strong>Sensitivity</strong>: share of recorded dropouts warned. <strong>Specificity</strong>: share of other students left unflagged. The 70% target is our example. A university would set it from its staffing.</div>
 
 ???
 
@@ -174,13 +174,12 @@ class: cover
 ---
 
 <div class="eyebrow">Held-out test set · `r num(m$n)` students · cutoff `r chosen`</div>
-<h1>How many recorded dropouts did we catch?</h1>
-<div class="test-outcome">
-<p>Of the `r num(m$n)` students in the test set, <strong>`r num(actual)`</strong> had a recorded dropout.</p>
-<div class="dropout-result"><strong>`r num(m$TP)` / `r num(actual)`</strong> <span>(`r pct(m$Sensitivity)`)</span><div>Students with recorded dropout who received a warning</div></div>
-<p class="missed-result"><strong>`r num(m$FN)`</strong> students with recorded dropout received no warning.</p>
+<h1>The rule caught about two in three recorded dropouts</h1>
+<div class="two-col waffle-grid">
+<div><div class="stat big caught">`r num(m$TP)` <span class="versus">of `r num(actual)`</span></div><div class="stat-label">students with recorded dropout received a warning (`r pct(m$Sensitivity)`)</div><div class="stat missed">`r num(m$FN)`</div><div class="stat-label">received no warning (open circles)</div></div>
+<div class="figure-wrap">`r chart("waffle", paste(actual, "circles, one for each recorded dropout in the test set:", m$TP, "filled (warned) and", m$FN, "open (missed)"), 420)`</div>
 </div>
-<div class="foot">We kept the validation cutoff fixed. Next we compare warning rules on these same `r num(m$n)` test students.</div>
+<div class="foot">One circle is one test-set student with recorded dropout. We kept the validation cutoff fixed. Next we compare warning rules on these same `r num(m$n)` students.</div>
 
 ???
 
@@ -189,15 +188,18 @@ class: cover
 ---
 
 <div class="eyebrow">Same test set · `r num(m$n)` students</div>
-<h1>More students reached, more follow-up</h1>
+<h1>`r m$TP - comparison$TP` more dropouts caught, `r m$FP - comparison$FP` more false warnings</h1>
 <table class="compare-table"><thead><tr><th>Warning rule</th><th>Recorded dropouts warned</th><th>False warnings</th><th>Precision</th><th>Accuracy</th></tr></thead>
 <tbody><tr><td>Never warn</td><td>`r baseline$TP`</td><td>`r baseline$FP`</td><td>—</td><td>`r pct(baseline$Accuracy)`</td></tr>
 <tr><td>Cutoff 0.50</td><td>`r comparison$TP`</td><td>`r comparison$FP`</td><td>`r pct(comparison$PPV)`</td><td>`r pct(comparison$Accuracy)`</td></tr>
 <tr class="chosen"><td>Cutoff `r chosen`</td><td>`r m$TP`</td><td>`r m$FP`</td><td>`r pct(m$PPV)`</td><td>`r pct(m$Accuracy)`</td></tr></tbody></table>
-<div class="table-interpretation"><strong>Why accuracy can mislead.</strong> Never warning gets `r pct(baseline$Accuracy)` accuracy because `r num(baseline$TN)` students had no recorded dropout. It misses all `r num(baseline$FN)` recorded dropouts.</div>
-<div class="table-interpretation">Lowering the cutoff from 0.50 to `r chosen` warns <strong>`r m$TP - comparison$TP` more</strong> students who later had a recorded dropout and adds <strong>`r m$FP - comparison$FP` false warnings</strong>.</div>
-<div class="capacity-note"><strong>What would staff need?</strong> Capacity for `r num(warnings - (comparison$TP + comparison$FP))` more check-ins per `r num(m$n)` students if every warning gets a follow-up.</div>
-<div class="foot">Precision is the share of warnings that matched a recorded dropout: `r m$TP` of `r num(warnings)` at `r chosen`. A false warning flags a student with no recorded dropout by the endpoint. Both cutoffs use the same test scores.</div>
+<div class="note"><strong>Why accuracy can mislead.</strong> Never warning gets `r pct(baseline$Accuracy)` because `r num(baseline$TN)` students had no recorded dropout. It misses all `r num(baseline$FN)`.</div>
+<div class="stat-row">
+<div class="stat-card"><div class="stat">+`r m$TP - comparison$TP`</div><div class="stat-label">recorded dropouts warned</div></div>
+<div class="stat-card"><div class="stat">+`r m$FP - comparison$FP`</div><div class="stat-label">false warnings</div></div>
+<div class="stat-card"><div class="stat">+`r num(warnings - (comparison$TP + comparison$FP))`</div><div class="stat-label">check-ins per `r num(m$n)` students, if every warning gets one</div></div>
+</div>
+<div class="foot">Precision is the share of warnings that matched a recorded dropout (`r m$TP` of `r num(warnings)` at `r chosen`). A false warning flags a student with no recorded dropout by the endpoint. The + numbers go from cutoff 0.50 to `r chosen`, on the same test scores.</div>
 
 ???
 
@@ -208,10 +210,12 @@ class: cover
 class: fair-page
 
 <div class="eyebrow">Recorded gender · test set · cutoff `r chosen`</div>
-<h1>Who did the rule get wrong?</h1>
-<div class="figure-wrap">`r chart("errors", "Missed among recorded dropouts: female 64 of 144 (44.4%), male 34 of 141 (24.1%). Falsely warned among students without recorded dropout: female 138 of 431 (32.0%), male 84 of 173 (48.6%).", 340)`</div>
-<div class="gap"><div class="gap-main">Missed gap, female minus male: <strong>`r num(gap, 1)` points</strong> in test, <strong>`r num(100 * s4$validation_gap, 1)` points</strong> in validation</div><div class="gap-sub">95% intervals: `r num(limits[1], 1)` to `r num(limits[2], 1)` (test) and `r gsub("-", "−", num(100 * s4$validation_ci[1], 1))` to `r num(100 * s4$validation_ci[2], 1)` (validation, approximate). Same model, same cutoff.</div></div>
-<div class="foot">The panels use different denominators. The test interval uses `r num(r$bootstrap_reps)` resamples with the model and cutoff fixed.</div>
+<h1>Women were missed more, men falsely warned more</h1>
+<div class="two-col error-grid">
+<div class="figure-wrap">`r chart("errors", "Missed among recorded dropouts: female 64 of 144 (44.4%), male 34 of 141 (24.1%). Falsely warned among students without recorded dropout: female 138 of 431 (32.0%), male 84 of 173 (48.6%).", 420)`</div>
+<div class="side"><div class="side-title">Missed gap, female minus male</div><div class="stat">`r num(gap, 1)` <span class="versus">points, test</span></div><div class="stat-label">95% interval `r num(limits[1], 1)` to `r num(limits[2], 1)`</div><div class="stat">`r num(100 * s4$validation_gap, 1)` <span class="versus">points, validation</span></div><div class="stat-label">approx. `r gsub("-", "−", num(100 * s4$validation_ci[1], 1))` to `r num(100 * s4$validation_ci[2], 1)`</div></div>
+</div>
+<div class="foot">Same model, same cutoff. The panels use different denominators. The test interval uses `r num(r$bootstrap_reps)` resamples with the model and cutoff fixed.</div>
 
 ???
 
@@ -223,8 +227,11 @@ class: fair-page
 
 <div class="eyebrow">Same students · the higher cutoff added for comparison</div>
 <h1>A smaller gap can mean more missed students</h1>
-<div class="figure-wrap">`r chart("thresholds", paste0("At 0.31: female 64/144, male 34/141. At 0.50: female 113/144, male 92/141. Both groups have higher miss rates at 0.50."), 346)`</div>
-<div class="gap"><div class="gap-main">Gap: `r num(gap, 1)` → <strong>`r num(other_gap, 1)` percentage points</strong> &nbsp;·&nbsp; Total missed: `r m$FN` → <strong>`r comparison$FN` students</strong></div><div class="gap-sub">More missed at 0.50: `r s4$more_missed_men` men and `r s4$more_missed_women` women.</div></div>
+<div class="figure-wrap">`r chart("thresholds", paste0("At 0.31: female 64/144, male 34/141. At 0.50: female 113/144, male 92/141. Both groups have higher miss rates at 0.50."), 350)`</div>
+<div class="stat-row tight">
+<div class="stat-card"><div class="stat soft">`r num(gap, 1)` → `r num(other_gap, 1)`</div><div class="stat-label">gap in percentage points</div></div>
+<div class="stat-card"><div class="stat">`r m$FN` → `r comparison$FN`</div><div class="stat-label">students missed: `r s4$more_missed_men` more men, `r s4$more_missed_women` more women</div></div>
+</div>
 <div class="foot">Both groups had more missed warnings at 0.50. We keep `r chosen` as the primary cutoff chosen on validation.</div>
 
 ???
@@ -236,8 +243,8 @@ class: fair-page
 <div class="eyebrow">What a university could do · validation set, per 1,000 entrants</div>
 <h1>Same staff time, more students reached</h1>
 <div class="two-col capacity-grid">
-<div><div class="stat">`r pct(s4$capacity$Sensitivity[2], 0)` <span class="versus">vs `r pct(s4$capacity$WarningRate[2], 0)` at random</span></div><div class="stat-label">of recorded dropouts reached with `r num(1000 * s4$capacity$WarningRate[2])` contacts</div><div class="action-title">Start with adviser capacity</div><div class="body-copy">More staff: `r num(1000 * s4$capacity$WarningRate[3])` contacts at `r chosen` reach `r pct(s4$capacity$Sensitivity[3], 0)`.</div><div class="action-title">Keep another route to support</div><div class="body-copy">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts got no warning.</div><div class="action-title">Check the next intake</div><div class="body-copy">See who misses a warning before relying on it.</div></div>
-<div class="figure-wrap">`r chart("capacity", "Validation curve of recorded dropouts reached against students contacted per 1,000 entrants. At cutoff 0.40, 264 contacts reach 44 per cent, against 26 per cent expected at random. Cutoff 0.50: 149 contacts reach 26 per cent. Cutoff 0.31: 472 contacts reach 70 per cent.", 400)`</div>
+<div class="capacity-text"><div class="stat big">`r pct(s4$capacity$Sensitivity[2], 0)` <span class="versus">vs `r pct(s4$capacity$WarningRate[2], 0)` at random</span></div><div class="stat-label">of recorded dropouts reached with `r num(1000 * s4$capacity$WarningRate[2])` contacts</div><div class="action-title">Start with adviser capacity</div><div class="note">More staff: `r num(1000 * s4$capacity$WarningRate[3])` contacts at `r chosen` reach `r pct(s4$capacity$Sensitivity[3], 0)`.</div><div class="action-title">Keep another route to support</div><div class="note">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts got no warning.</div><div class="action-title">Check the next intake</div><div class="note">See who misses a warning before relying on it.</div></div>
+<div class="figure-wrap">`r chart("capacity", "Validation curve of recorded dropouts reached against students contacted per 1,000 entrants. At cutoff 0.40, 264 contacts reach 44 per cent, against 26 per cent expected at random. Cutoff 0.50: 149 contacts reach 26 per cent. Cutoff 0.31: 472 contacts reach 70 per cent.", 440)`</div>
 </div>
 <div class="foot">On the test set, cutoff 0.40 contacted `r pct(s4$test_contact[2], 0)` of students and reached `r pct(s4$test_reach[2], 0)`; `r chosen` reached `r pct(s4$test_reach[3], 0)`. Whether contact helps needs its own study.</div>
 
@@ -247,8 +254,10 @@ class: fair-page
 
 ---
 
-<div class="eyebrow">Strong Tiger · Introduction to Data Science</div>
-<h1>Sources and acknowledgements</h1>
+class: closing
+
+<div class="eyebrow">Sources and acknowledgements · Strong Tiger</div>
+<h1>A warning can tell a university who to call first.<br><span>Whether the call helps is the next thing to find out.</span></h1>
 <div class="ref-grid">
 <div class="ref-block"><div class="ref-title">Data and definitions</div>
 <p>Realinho and colleagues. <a href="https://doi.org/10.24432/C5MC89">UCI dataset 697</a> (CC BY 4.0) and the <a href="https://doi.org/10.3390/data7110146">original data paper</a>.</p>
@@ -259,4 +268,3 @@ class: fair-page
 </div>
 <div class="disclosure">The team used ChatGPT, Codex and Claude as assistants to explain statistics and R code, suggest code changes, and help draft and edit some code, figures and text. Earlier drafts used AI-generated illustrations. The team made the decisions, checked the content and is responsible for the final work. The report has the full statement.</div>
 <div class="foot"><a href="https://github.com/Tigershengsheng/ids-project">Project repository</a> · R source, data, analysis and full references</div>
-

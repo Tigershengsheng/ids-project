@@ -47,7 +47,7 @@ speaker4_numbers <- function() {
 
 speaker4_figures <- function(s) {
   suppressPackageStartupMessages(library(ggplot2))
-  ink <- "#172D30"; muted <- "#445B59"; teal <- "#086764"; purple <- "#694D87"; line <- "#CACCC2"
+  ink <- "#14263A"; muted <- "#51606F"; teal <- "#1B9E87"; purple <- "#7A3BB8"; line <- "#E3E8ED"
   percent <- scales::label_percent(accuracy = 1)
   base <- theme_minimal(base_size = 20, base_family = "sans") +
     theme(text = element_text(colour = ink), axis.title = element_text(size = 17),
@@ -78,7 +78,7 @@ speaker4_figures <- function(s) {
     labs(x = NULL, y = NULL) + base +
     theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 17),
           strip.text = element_text(colour = ink, size = 17, face = "bold", hjust = 0))
-  save_chart("errors", chart, 11, 3.75)
+  save_chart("errors", chart, 10, 4.5)
 
   points <- s$capacity
   focus <- points[which.min(abs(points$threshold - 0.40)), ]
@@ -86,12 +86,12 @@ speaker4_figures <- function(s) {
   points$label <- paste("cutoff", num(points$threshold, 2))
   curve <- ggplot(s$thresholds, aes(WarningRate * 1000, Sensitivity)) +
     annotate("segment", x = 0, y = 0, xend = 1000, yend = 1, linetype = "longdash", colour = muted) +
-    geom_line(colour = teal, linewidth = 1.3) +
+    geom_line(colour = ink, linewidth = 1.3) +
     annotate("segment", x = x, xend = x, y = focus$WarningRate, yend = focus$Sensitivity,
              colour = purple, linewidth = 1.3, arrow = grid::arrow(length = grid::unit(0.13, "in"))) +
     annotate("point", x = x, y = focus$WarningRate, size = 3.6, shape = 21, fill = "#FFFFFF",
              colour = purple, stroke = 1.4) +
-    geom_point(data = points, size = 4, colour = teal) +
+    geom_point(data = points, size = 4, colour = ink) +
     geom_text(data = points, aes(label = label), hjust = 1, nudge_x = -20, nudge_y = 0.035,
               size = 5, colour = ink) +
     annotate("label", x = x + 22, y = 0.375, hjust = 0, size = 5.6, colour = purple, fill = "#FFFFFF",
