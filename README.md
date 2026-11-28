@@ -29,7 +29,7 @@ Feedback from the 27 November check-in, as recorded by the team, and what we cha
 | "What a university can do" was too vague | Slide 12 reads the cutoff from adviser capacity, using the validation curve. |
 | Missing values and outliers were not explained | Slide 3 and report section 2 state the checks, the coded unknowns and why we kept every record. |
 
-Attendance at the check-in: to be confirmed by the team.
+Attendance at the check-in: Tiger, Harry, yingcheLiu and Reiyume.
 
 The feedback also asked us to support model quality with data, explain core IDS concepts and introduce the model directly on a slide. The revised slides define the response and explanatory variables, explain a fitted coefficient and compare test AUC and Brier score with a constant-risk benchmark. The follow-up fits one additional entry variable at a time and compares candidates on the validation set. The original model still anchors the warning and group comparisons. Earlier project-kickoff materials and unused drafts are in [archive](archive/README.md).
 
