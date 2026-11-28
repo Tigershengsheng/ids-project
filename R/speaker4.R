@@ -20,6 +20,7 @@ speaker4_numbers <- function() {
   validation <- lapply(c(Female = 0, Male = 1), function(code) {
     c(missed = sum(missed[rows$Gender == code]), dropouts = sum(dropout[rows$Gender == code]))
   })
+  rate_variance <- function(x) unname(prod(c(x["missed"], x["dropouts"] - x["missed"])) / x["dropouts"]^3)
   miss_rate <- vapply(validation, function(x) unname(x["missed"] / x["dropouts"]), numeric(1))
 
   thresholds <- read_result("validation-thresholds.csv")
@@ -37,6 +38,10 @@ speaker4_numbers <- function() {
        more_missed_men = at(alt, "Male")$FN - at(rate, "Male")$FN,
        validation = validation,
        validation_gap = miss_rate[["Female"]] - miss_rate[["Male"]],
+       # Normal-approximation interval, the same method as the report.
+       validation_ci = miss_rate[["Female"]] - miss_rate[["Male"]] +
+         c(-1.96, 1.96) * sqrt(rate_variance(validation$Female) + rate_variance(validation$Male)),
+       test_contact = vapply(capacity$threshold, function(x) mean(test$probability >= x - 1e-8), numeric(1)),
        thresholds = thresholds, capacity = capacity, test_reach = test_reach)
 }
 
@@ -76,15 +81,24 @@ speaker4_figures <- function(s) {
   save_chart("errors", chart, 11, 3.75)
 
   points <- s$capacity
-  points$label <- sprintf("%s: contact %d, reach %s", num(points$threshold, 2),
-                          as.integer(round(1000 * points$WarningRate)), pct(points$Sensitivity, 0))
+  focus <- points[which.min(abs(points$threshold - 0.40)), ]
+  x <- 1000 * focus$WarningRate
+  points$label <- paste("cutoff", num(points$threshold, 2))
   curve <- ggplot(s$thresholds, aes(WarningRate * 1000, Sensitivity)) +
     annotate("segment", x = 0, y = 0, xend = 1000, yend = 1, linetype = "longdash", colour = muted) +
-    geom_line(colour = teal, linewidth = 1.2) +
-    geom_point(data = points, size = 4, colour = purple) +
-    geom_label(data = points, aes(label = label), hjust = 0, nudge_x = 18, nudge_y = -0.055,
-               size = 5.6, colour = ink, fill = "#FFFFFF", linewidth = 0) +
-    annotate("text", x = 640, y = 0.53, label = "contacted at random", colour = muted, size = 5.2, hjust = 0) +
+    geom_line(colour = teal, linewidth = 1.3) +
+    annotate("segment", x = x, xend = x, y = focus$WarningRate, yend = focus$Sensitivity,
+             colour = purple, linewidth = 1.3, arrow = grid::arrow(length = grid::unit(0.13, "in"))) +
+    annotate("point", x = x, y = focus$WarningRate, size = 3.6, shape = 21, fill = "#FFFFFF",
+             colour = purple, stroke = 1.4) +
+    geom_point(data = points, size = 4, colour = teal) +
+    geom_text(data = points, aes(label = label), hjust = 1, nudge_x = -20, nudge_y = 0.035,
+              size = 5, colour = ink) +
+    annotate("label", x = x + 22, y = 0.375, hjust = 0, size = 5.6, colour = purple, fill = "#FFFFFF",
+             linewidth = 0, fontface = "bold",
+             label = sprintf("%d contacts: %s, not %s", as.integer(round(x)),
+                             pct(focus$Sensitivity, 0), pct(focus$WarningRate, 0))) +
+    annotate("text", x = 610, y = 0.52, label = "contacted at random", colour = muted, size = 5.2, hjust = 0) +
     scale_x_continuous(limits = c(0, 1000), breaks = seq(0, 1000, 250)) +
     scale_y_continuous(limits = c(0, 1), labels = percent) +
     labs(x = "Students contacted per 1,000 entrants", y = "Recorded dropouts reached") + base

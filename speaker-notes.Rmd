@@ -126,7 +126,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-47 seconds. Connect the 98 missed warnings to 64 plus 34. Then point to the false-warning panel. The first panel counts recorded dropouts and the second counts everyone else. The interval applies to the test-set miss-rate difference.
+48 seconds. Connect the 98 missed warnings to 64 plus 34. Then point to the false-warning panel. Slow down for the validation gap. The first panel counts recorded dropouts and the second counts everyone else.
 :::
 
 ## Slide 11: A smaller gap can mean more missed students
@@ -136,17 +136,17 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-28 seconds. Trace both markers to the right and point to the total rising from 98 to 205. Then move from the cutoff comparison to how staff could use the curve.
+27 seconds. Pause after “right?”. Trace both markers to the right and point to the total rising from 98 to 205.
 :::
 
-## Slide 12: How many students can advisers contact?
+## Slide 12: Same staff time, more students reached
 
 ::: {.spoken data-slide="12" data-speaker="Speaker 4"}
 `r talk[12]`
 :::
 
 ::: {.cue}
-40 seconds. Point to 0.40 on the curve, then to the dashed line showing random outreach. Separate the next-intake check from a study of whether the outreach helps. Turn to slide 13 for questions.
+40 seconds. Follow the purple arrow from the dashed line up to the curve. Slow down for the last two sentences. They close the whole talk. Turn to slide 13 for questions.
 :::
 
 ## Slide 13: Sources and acknowledgements

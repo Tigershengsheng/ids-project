@@ -210,8 +210,8 @@ class: fair-page
 <div class="eyebrow">Recorded gender · test set · cutoff `r chosen`</div>
 <h1>Who did the rule get wrong?</h1>
 <div class="figure-wrap">`r chart("errors", "Missed among recorded dropouts: female 64 of 144 (44.4%), male 34 of 141 (24.1%). Falsely warned among students without recorded dropout: female 138 of 431 (32.0%), male 84 of 173 (48.6%).", 340)`</div>
-<div class="gap"><div class="gap-main">Missed gap, female minus male: <strong>`r num(gap, 1)` percentage points</strong> (95% interval `r num(limits[1], 1)` to `r num(limits[2], 1)`)</div><div class="gap-sub">Validation set, same cutoff: `r s4$validation$Female["missed"]`/`r s4$validation$Female["dropouts"]` and `r s4$validation$Male["missed"]`/`r s4$validation$Male["dropouts"]` missed, a gap of <strong>`r num(100 * s4$validation_gap, 1)`</strong> points.</div></div>
-<div class="foot">The two panels use different denominators. The interval uses `r num(r$bootstrap_reps)` test-set resamples within recorded-gender groups, with the model and cutoff fixed.</div>
+<div class="gap"><div class="gap-main">Missed gap, female minus male: <strong>`r num(gap, 1)` points</strong> in test, <strong>`r num(100 * s4$validation_gap, 1)` points</strong> in validation</div><div class="gap-sub">95% intervals: `r num(limits[1], 1)` to `r num(limits[2], 1)` (test) and `r gsub("-", "−", num(100 * s4$validation_ci[1], 1))` to `r num(100 * s4$validation_ci[2], 1)` (validation, approximate). Same model, same cutoff.</div></div>
+<div class="foot">The panels use different denominators. The test interval uses `r num(r$bootstrap_reps)` resamples with the model and cutoff fixed.</div>
 
 ???
 
@@ -233,13 +233,13 @@ class: fair-page
 
 ---
 
-<div class="eyebrow">What a university could do · validation set</div>
-<h1>How many students can advisers contact?</h1>
+<div class="eyebrow">What a university could do · validation set, per 1,000 entrants</div>
+<h1>Same staff time, more students reached</h1>
 <div class="two-col capacity-grid">
-<div><div class="action-title">Start with adviser capacity</div><div class="body-copy">Use the curve to see how many follow-ups each cutoff would generate.</div><div class="action-title">Keep another route to support</div><div class="body-copy">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts received no warning.</div><div class="action-title">Check the next intake</div><div class="body-copy">Test the rule with new students and check who misses a warning.</div></div>
-<div class="figure-wrap">`r chart("capacity", "Validation curve. At 0.50, 149 contacts per 1,000 entrants reach 26 per cent of recorded dropouts; at 0.40, 264 reach 44 per cent; at 0.31, 472 reach 70 per cent. A dashed line shows contacting students at random.", 385)`</div>
+<div><div class="stat">`r pct(s4$capacity$Sensitivity[2], 0)` <span class="versus">vs `r pct(s4$capacity$WarningRate[2], 0)` at random</span></div><div class="stat-label">of recorded dropouts reached with `r num(1000 * s4$capacity$WarningRate[2])` contacts</div><div class="action-title">Start with adviser capacity</div><div class="body-copy">More staff: `r num(1000 * s4$capacity$WarningRate[3])` contacts at `r chosen` reach `r pct(s4$capacity$Sensitivity[3], 0)`.</div><div class="action-title">Keep another route to support</div><div class="body-copy">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts got no warning.</div><div class="action-title">Check the next intake</div><div class="body-copy">See who misses a warning before relying on it.</div></div>
+<div class="figure-wrap">`r chart("capacity", "Validation curve of recorded dropouts reached against students contacted per 1,000 entrants. At cutoff 0.40, 264 contacts reach 44 per cent, against 26 per cent expected at random. Cutoff 0.50: 149 contacts reach 26 per cent. Cutoff 0.31: 472 contacts reach 70 per cent.", 400)`</div>
 </div>
-<div class="foot">On the test set the same cutoffs (0.50, 0.40, 0.31) reached `r pct(s4$test_reach[1], 0)`, `r pct(s4$test_reach[2], 0)` and `r pct(s4$test_reach[3], 0)`. Whether contact helps students stay needs its own study.</div>
+<div class="foot">On the test set, cutoff 0.40 contacted `r pct(s4$test_contact[2], 0)` of students and reached `r pct(s4$test_reach[2], 0)`; `r chosen` reached `r pct(s4$test_reach[3], 0)`. Whether contact helps needs its own study.</div>
 
 ???
 

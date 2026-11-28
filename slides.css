@@ -92,5 +92,9 @@
 .ref-block p { margin-top: 9px; line-height: 1.36; font-size: 20px; }
 .disclosure { max-width: 1040px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 14px; font-size: 18px; color: var(--muted); }
 .capacity-grid { grid-template-columns: 330px minmax(0, 1fr); gap: 32px; }
-.capacity-grid .action-title { margin-top: 20px; }
+.capacity-grid .action-title { margin-top: 13px; font-size: 22px; }
+.capacity-grid .body-copy { font-size: 20px; }
+.capacity-grid .stat { font-size: 54px; color: var(--purple); }
+.capacity-grid .versus { font-size: 22px; font-weight: 400; color: var(--muted); }
+.capacity-grid .stat-label { margin: 2px 0 0; font-size: 20px; }
 @media print { .remark-slide-scaler { box-shadow: none; } }
