@@ -105,7 +105,7 @@ class: cover
 <h1>Dropouts tended to be older, but the groups overlap</h1>
 <div class="figure-wrap">`r chart("profiles", "Training boxplots by recorded outcome. The median ages for Graduate, Enrolled and Dropout are 19, 20 and 22 years. Grades overlap across groups.", 400)`</div>
 <div class="takeaway">Median age <strong>`r num(age_median["Dropout"])`</strong> for dropouts and <strong>`r num(age_median["Graduate"])`</strong> for graduates. Admission grades overlapped too.</div>
-<div class="foot">Line: median. Box: middle 50%. Dots are unusual but plausible (ages `r age_range[1]`–`r age_range[2]`, grades `r num(grade_range[1])`–`r num(grade_range[2])`), so we kept every record. No cells were empty. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
+<div class="foot">Line: median. Box: middle 50%. <strong>Data checks:</strong> no cells were empty. Dots are unusual but plausible (ages `r age_range[1]`–`r age_range[2]`, grades `r num(grade_range[1])`–`r num(grade_range[2])`), so we kept every record. <a href="https://www.data-to-viz.com/caveat/boxplot.html">Data to Viz</a></div>
 
 ???
 
@@ -243,7 +243,7 @@ class: fair-page
 <div class="eyebrow">What a university could do · validation set, per 1,000 entrants</div>
 <h1>Same staff time, more students reached</h1>
 <div class="two-col capacity-grid">
-<div class="capacity-text"><div class="stat big">`r pct(s4$capacity$Sensitivity[2], 0)` <span class="versus">vs `r pct(s4$capacity$WarningRate[2], 0)` at random</span></div><div class="stat-label">of recorded dropouts reached with `r num(1000 * s4$capacity$WarningRate[2])` contacts</div><div class="action-title">Start with adviser capacity</div><div class="note">More staff: `r num(1000 * s4$capacity$WarningRate[3])` contacts at `r chosen` reach `r pct(s4$capacity$Sensitivity[3], 0)`.</div><div class="action-title">Keep another route to support</div><div class="note">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts got no warning.</div><div class="action-title">Check the next intake</div><div class="note">See who misses a warning before relying on it.</div></div>
+<div class="capacity-text"><div class="stat big">`r pct(s4$capacity$Sensitivity[2], 0)` <span class="versus">vs `r pct(s4$capacity$WarningRate[2], 0)` at random</span></div><div class="stat-label">of recorded dropouts reached with `r num(1000 * s4$capacity$WarningRate[2])` contacts</div><div class="action-title">1 · Start with adviser capacity</div><div class="note">More staff: `r num(1000 * s4$capacity$WarningRate[3])` contacts at `r chosen` reach `r pct(s4$capacity$Sensitivity[3], 0)`.</div><div class="action-title">2 · Keep another route to support</div><div class="note">At `r chosen`, `r m$FN` of `r num(actual)` test dropouts got no warning.</div><div class="action-title">3 · Recheck every new intake</div><div class="note">Compare missed rates by group before relying on the rule.</div></div>
 <div class="figure-wrap">`r chart("capacity", "Validation curve of recorded dropouts reached against students contacted per 1,000 entrants. At cutoff 0.40, 264 contacts reach 44 per cent, against 26 per cent expected at random. Cutoff 0.50: 149 contacts reach 26 per cent. Cutoff 0.31: 472 contacts reach 70 per cent.", 440)`</div>
 </div>
 <div class="foot">On the test set, cutoff 0.40 contacted `r pct(s4$test_contact[2], 0)` of students and reached `r pct(s4$test_reach[2], 0)`; `r chosen` reached `r pct(s4$test_reach[3], 0)`. Whether contact helps needs its own study.</div>
