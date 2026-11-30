@@ -20,14 +20,14 @@ talk <- talk_notes()
 
 ## Four voices, one question
 
-Our talk is planned for **7 minutes**, including handovers, pointing and pauses. Slides 1–12 carry the talk. Slide 13 stays on screen for questions. Allow roughly two minutes for questions within the group's ten-minute slot. These are rehearsal targets. Time a full run together.
+The hard limit is **7 minutes** for the whole group, with a reminder at 6 minutes, then 2 minutes of questions. We plan for **6:30** so there is room for clicks and nerves. We may not read a script, but we may read words on the slides. Slides 1–12 carry the talk. Slide 13 stays on screen for questions. Time a full run together. If a run goes over 6:30, Speakers 1–3 cut first, and Speaker 4 keeps the three steps on slide 12.
 
-| Speaker | Slides | Clock when handing over | What the audience should understand |
-| --- | --- | --- | --- |
-| 1 | 1–3 | 1:40 | Who is in the data, what was recorded, and how age and grade overlap. |
-| 2 | 4–6 | 3:25 | How the logistic model works, how well it predicts, and why we kept it. |
-| 3 | 7–9 | 5:05 | How many the rule catches and what the warnings cost in staff time. |
-| 4 | 10–12 | 7:00 | Why a smaller gap can still leave both groups worse off on missed warnings. |
+| Speaker | Slides | Target | Clock when handing over | What the audience should understand |
+| --- | --- | --- | --- | --- |
+| 1 | 1–3 | 1:15 | 1:15 | Who is in the data, what was recorded, how age and grade overlap, and that no records were dropped. |
+| 2 | 4–6 | 1:25 | 2:40 | How the logistic model works, how well it predicts, and why we kept it. |
+| 3 | 7–9 | 1:20 | 4:00 | How the cutoff was chosen, how many it catches and what it costs. |
+| 4 | 10–12 | 2:10 | 6:10 | Who the rule misses, why a smaller gap is not the goal, and three concrete steps for a university. |
 
 ## Slide 1: Student dropout warnings
 
@@ -36,7 +36,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-32 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
+25 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
 :::
 
 ## Slide 2: About one in three records ended in a recorded dropout
@@ -46,7 +46,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-35 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
+25 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
 :::
 
 ## Slide 3: Dropouts tended to be older, but the groups overlap
@@ -56,7 +56,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-33 seconds, including the handover. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
+25 seconds, including the handover. Say “no cells were empty” and “we kept every record” clearly: the check-in asked about missing values and outliers. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
 :::
 
 ## Slide 4: We fit, choose and measure on separate students
@@ -66,7 +66,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-19 seconds. Point across the three blocks. The test results are presented separately from the choices made on validation.
+15 seconds. Point across the three blocks. The test results are presented separately from the choices made on validation.
 :::
 
 ## Slide 5: Ten years older: about twice the odds of dropout
@@ -76,7 +76,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-47 seconds. Point to the two odds numbers, then the worked prediction, then the equation. The age coefficient is per ten years and the grade coefficient per ten points.
+38 seconds. Point to the two odds numbers, then the worked prediction, then the equation. The age coefficient is per ten years and the grade coefficient per ten points.
 :::
 
 ## Slide 6: The model ranks students better than a constant score
@@ -86,7 +86,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-39 seconds, including the handover. Point to the highlighted original model first. Explain why the small AUC difference is uncertain and why a fresh test set is needed before adopting the extension.
+32 seconds, including the handover. Point to the highlighted original model first. Explain why the small AUC difference is uncertain and why a fresh test set is needed before adopting the extension.
 :::
 
 ## Slide 7: We drew the line at 0.31 to reach 70% of dropouts
@@ -96,7 +96,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-36 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
+28 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
 :::
 
 ## Slide 8: The rule caught about two in three recorded dropouts
@@ -106,7 +106,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-25 seconds. Point to 187 of 285. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
+20 seconds. Point to 187 of 285, then the 98 open circles. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
 :::
 
 ## Slide 9: 107 more dropouts caught, 177 more false warnings
@@ -116,7 +116,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-39 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show precision, and how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
+32 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show precision, and how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
 :::
 
 ## Slide 10: Women were missed more, men falsely warned more
@@ -126,7 +126,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-48 seconds. Connect the 98 missed warnings to 64 plus 34. Then point to the false-warning panel. Slow down for the validation gap. The first panel counts recorded dropouts and the second counts everyone else.
+50 seconds. Connect the 98 missed warnings to 64 plus 34. Then point to the false-warning panel. Slow down for the validation gap. The first panel counts recorded dropouts and the second counts everyone else.
 :::
 
 ## Slide 11: A smaller gap can mean more missed students
@@ -136,7 +136,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-27 seconds. Pause after “right?”. Trace both markers to the right and point to the total rising from 98 to 205.
+25 seconds. Pause after “Fairer?”. Trace both markers to the right and point to the total rising from 98 to 205.
 :::
 
 ## Slide 12: Same staff time, more students reached
@@ -146,7 +146,7 @@ Our talk is planned for **7 minutes**, including handovers, pointing and pauses.
 :::
 
 ::: {.cue}
-40 seconds. Follow the purple arrow from the dashed line up to the curve. Slow down for the last two sentences. They close the whole talk. Turn to slide 13 for questions.
+55 seconds. Count “one, two, three” on the slide’s numbered steps. Follow the purple arrow from the dashed line up to the curve. Slow down for the last two sentences. They close the whole talk. Turn to slide 13 for questions.
 :::
 
 ## Slide 13: A warning can tell a university who to call first
