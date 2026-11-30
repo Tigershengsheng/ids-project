@@ -168,18 +168,16 @@ The outcome is yes or no, so we use logistic regression. It turns age, admission
 &lt;div class=&quot;eyebrow&quot;&gt;Model comparison · same 889 test records&lt;/div&gt;
 &lt;h1&gt;The model ranks students better than a constant score&lt;/h1&gt;
 &lt;div class=&quot;two-col compare-grid roomy&quot;&gt;
-&lt;div&gt;&lt;div class=&quot;stat big&quot;&gt;0.718&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;test AUC. A random dropout outscores a random other student about 72% of the time.&lt;/div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;div class=&quot;stat big&quot;&gt;0.718&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;test AUC. A student with a recorded dropout ranks higher about 72% of the time when paired with a student without one, counting ties as half.&lt;/div&gt;&lt;/div&gt;
 &lt;div&gt;&lt;table class=&quot;compare-table performance-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Model&lt;/th&gt;&lt;th&gt;AUC ↑&lt;/th&gt;&lt;th&gt;Brier ↓&lt;/th&gt;&lt;th&gt;Pseudo-R²&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Same risk for everyone&lt;/td&gt;&lt;td&gt;0.500&lt;/td&gt;&lt;td&gt;0.218&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr class=&quot;chosen&quot;&gt;&lt;td&gt;Original · used for warnings&lt;/td&gt;&lt;td&gt;0.718&lt;/td&gt;&lt;td&gt;0.188&lt;/td&gt;&lt;td&gt;0.098&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Exploratory · prior qualification&lt;/td&gt;&lt;td&gt;0.723&lt;/td&gt;&lt;td&gt;0.187&lt;/td&gt;&lt;td&gt;0.100&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;div class=&quot;note&quot;&gt;&lt;strong&gt;Why we kept the original.&lt;/strong&gt; The 95% interval for the AUC change (−0.002 to 0.011) includes zero.&lt;/div&gt;&lt;/div&gt;
+&lt;tr class=&quot;chosen&quot;&gt;&lt;td&gt;Original · used for warnings&lt;/td&gt;&lt;td&gt;0.718&lt;/td&gt;&lt;td&gt;0.188&lt;/td&gt;&lt;td&gt;0.098&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;foot&quot;&gt;&lt;strong&gt;Brier&lt;/strong&gt;: mean squared probability error. &lt;strong&gt;Pseudo-R²&lt;/strong&gt;: McFadden, training data.&lt;/div&gt;
 
 ???
 
-Does it rank students well? Test AUC is 0.718. Pick one dropout and one other student, and the model scores the dropout higher about seven times in ten. A constant score gets 0.5. Adding prior qualification gave 0.723, but the interval for that change includes zero, so we keep the original model. When should it warn?
+Our baseline gives everyone the same risk, so it cannot rank students. Its AUC is 0.500. The original model scores 0.718. It also has a lower Brier score, so its average squared error is smaller. We use its scores for warnings. What score should trigger one?
 
 ---
 

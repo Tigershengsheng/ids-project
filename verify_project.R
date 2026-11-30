@@ -149,11 +149,20 @@ check(grepl(validation_fraction, html, fixed = TRUE),
       "The validation figure caption shows the pooled numerator and denominator recomputed from scores")
 check(grepl("187",html,fixed=TRUE) && grepl("44.4%",html,fixed=TRUE) && grepl("0.31",html,fixed=TRUE),"Rendered slide content includes the verified primary results")
 report_html <- paste(readLines("report.html", encoding="UTF-8", warn=FALSE), collapse="\n")
+performance_table <- regmatches(html, regexpr(
+  "(?s)&lt;table class=&quot;compare-table performance-table&quot;&gt;.*?&lt;/table&gt;", html, perl=TRUE))
 check(grepl("Our logistic regression model", html, fixed=TRUE) &&
-      grepl("Response variable", html, fixed=TRUE) && grepl("Explanatory variables", html, fixed=TRUE) &&
+      grepl("Response:", html, fixed=TRUE) && grepl("Explanatory:", html, fixed=TRUE) &&
+      length(performance_table)==1 &&
+      lengths(regmatches(performance_table, gregexpr("&lt;tr", performance_table, fixed=TRUE)))==3 &&
+      grepl("Same risk for everyone", performance_table, fixed=TRUE) &&
+      grepl("Original · used for warnings", performance_table, fixed=TRUE) &&
+      all(vapply(sprintf("%.3f", t_comparison$test_auc[1:2]), function(value) {
+        grepl(value, performance_table, fixed=TRUE)
+      }, logical(1))) &&
       all(vapply(sprintf("%.3f", t_comparison$test_auc[2:3]), function(value) {
-        grepl(value, html, fixed=TRUE) && grepl(value, report_html, fixed=TRUE)
-      }, logical(1))), "Rendered slides and report show the model and verified test AUCs")
+        grepl(value, report_html, fixed=TRUE)
+      }, logical(1))), "The slide compares the original model with the constant score and the report retains the exploratory result")
 source_text <- paste(readLines("presentation.Rmd", warn=FALSE), collapse="\n")
 check(grepl("warning\\s*=\\s*FALSE",source_text) && grepl("echo\\s*=\\s*FALSE",source_text),
       "Presentation source hides analysis code and routine plotting warnings")

@@ -1,7 +1,6 @@
 # Spoken English for both the main deck and the four-person rehearsal script.
 # Source R/setup.R before calling this function from the project root.
 talk_notes <- function() {
-  model_comparison <- load_results()$model_extension$test
   read_result <- function(file) read.csv(file.path("results", file))
   metrics <- read_result("test-metrics.csv")
   comparison <- subset(metrics, Rule == "Enrolment model: threshold 0.50")
@@ -34,10 +33,9 @@ talk_notes <- function() {
     "The outcome is yes or no, so we use logistic regression. It turns age, admission grade and course, all known on enrolment day, into a probability of dropout. We read the coefficients as odds. Same grade and course, ten years older: about twice the odds. Ten more grade points: about 16 percent lower odds. So a 20-year-old with a grade of 130 in the reference course gets about a 40 percent probability.",
 
     paste0(
-      "Does it rank students well? Test AUC is ", num(model_comparison$test_auc[2],3),
-      ". Pick one dropout and one other student, and the model scores the dropout higher about seven times in ten. A constant score gets 0.5. ",
-      "Adding prior qualification gave ", num(model_comparison$test_auc[3],3),
-      ", but the interval for that change includes zero, so we keep the original model. When should it warn?"
+      "Our baseline gives everyone the same risk, so it cannot rank students. Its AUC is ", num(baseline$AUC,3),
+      ". The original model scores ", num(selected$AUC,3),
+      ". It also has a lower Brier score, so its average squared error is smaller. We use its scores for warnings. What score should trigger one?"
     ),
 
     paste0(

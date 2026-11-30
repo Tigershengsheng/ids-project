@@ -43,7 +43,7 @@ FOR gap direction and percentile interval agree with exports
 Cached analysis fingerprints match current data, R source and plan
 The validation figure caption shows the pooled numerator and denominator recomputed from scores
 Rendered slide content includes the verified primary results
-Rendered slides and report show the model and verified test AUCs
+The slide compares the original model with the constant score and the report retains the exploratory result
 Presentation source hides analysis code and routine plotting warnings
 Training outlier counts and ranges match the report
 Validation missed-dropout counts by recorded gender match the report and slide 10

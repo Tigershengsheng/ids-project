@@ -50,9 +50,7 @@ reference_course <- primary_fit$xlevels$course[1]
 example_student <- data.frame(age10=20/10, admission10=130/10, course=reference_course)
 example_log_odds <- predict(primary_fit, newdata=example_student, type="link")
 example_probability <- predict(primary_fit, newdata=example_student, type="response")
-ext <- r$model_extension
-model_test <- ext$test
-model_fit <- ext$validation$train_pseudo_r2[c(1, which(ext$validation$selected))]
+original_pseudo_r2 <- 1 - primary_fit$deviance / primary_fit$null.deviance
 
 # The saved gap table is male minus female. Reverse both limits in reverse
 # order to give the spoken female-minus-male comparison.
@@ -144,12 +142,10 @@ class: cover
 <div class="eyebrow">Model comparison · same `r num(r$configuration$test_n)` test records</div>
 <h1>The model ranks students better than a constant score</h1>
 <div class="two-col compare-grid roomy">
-<div><div class="stat big">`r num(model_test$test_auc[2], 3)`</div><div class="stat-label">test AUC. A random dropout outscores a random other student about `r pct(model_test$test_auc[2], 0)` of the time.</div></div>
+<div><div class="stat big">`r num(m$AUC, 3)`</div><div class="stat-label">test AUC. A student with a recorded dropout ranks higher about `r pct(m$AUC, 0)` of the time when paired with a student without one, counting ties as half.</div></div>
 <div><table class="compare-table performance-table"><thead><tr><th>Model</th><th>AUC ↑</th><th>Brier ↓</th><th>Pseudo-R²</th></tr></thead>
-<tbody><tr><td>Same risk for everyone</td><td>`r num(model_test$test_auc[1], 3)`</td><td>`r num(model_test$test_brier[1], 3)`</td><td>—</td></tr>
-<tr class="chosen"><td>Original · used for warnings</td><td>`r num(model_test$test_auc[2], 3)`</td><td>`r num(model_test$test_brier[2], 3)`</td><td>`r num(model_fit[1], 3)`</td></tr>
-<tr><td>Exploratory · prior qualification</td><td>`r num(model_test$test_auc[3], 3)`</td><td>`r num(model_test$test_brier[3], 3)`</td><td>`r num(model_fit[2], 3)`</td></tr></tbody></table>
-<div class="note"><strong>Why we kept the original.</strong> The 95% interval for the AUC change (`r gsub("-", "−", num(ext$auc_delta_ci[1], 3))` to `r num(ext$auc_delta_ci[2], 3)`) includes zero.</div></div>
+<tbody><tr><td>Same risk for everyone</td><td>`r num(baseline$AUC, 3)`</td><td>`r num(baseline$Brier, 3)`</td><td>—</td></tr>
+<tr class="chosen"><td>Original · used for warnings</td><td>`r num(m$AUC, 3)`</td><td>`r num(m$Brier, 3)`</td><td>`r num(original_pseudo_r2, 3)`</td></tr></tbody></table></div>
 </div>
 <div class="foot"><strong>Brier</strong>: mean squared probability error. <strong>Pseudo-R²</strong>: McFadden, training data.</div>
 
