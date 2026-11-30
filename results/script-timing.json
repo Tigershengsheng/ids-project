@@ -4,76 +4,76 @@
     {
       "slide": 1,
       "speaker": "Speaker 1",
-      "words": 70,
-      "target_seconds": 32
+      "words": 50,
+      "target_seconds": 25
     },
     {
       "slide": 2,
       "speaker": "Speaker 1",
-      "words": 74,
-      "target_seconds": 35
+      "words": 53,
+      "target_seconds": 25
     },
     {
       "slide": 3,
       "speaker": "Speaker 1",
-      "words": 64,
-      "target_seconds": 33
+      "words": 53,
+      "target_seconds": 25
     },
     {
       "slide": 4,
       "speaker": "Speaker 2",
-      "words": 33,
-      "target_seconds": 19
+      "words": 26,
+      "target_seconds": 15
     },
     {
       "slide": 5,
       "speaker": "Speaker 2",
-      "words": 84,
-      "target_seconds": 47
+      "words": 72,
+      "target_seconds": 38
     },
     {
       "slide": 6,
       "speaker": "Speaker 2",
-      "words": 73,
-      "target_seconds": 39
+      "words": 56,
+      "target_seconds": 32
     },
     {
       "slide": 7,
       "speaker": "Speaker 3",
-      "words": 70,
-      "target_seconds": 36
+      "words": 54,
+      "target_seconds": 28
     },
     {
       "slide": 8,
       "speaker": "Speaker 3",
-      "words": 46,
-      "target_seconds": 25
+      "words": 34,
+      "target_seconds": 20
     },
     {
       "slide": 9,
       "speaker": "Speaker 3",
-      "words": 71,
-      "target_seconds": 39
+      "words": 51,
+      "target_seconds": 32
     },
     {
       "slide": 10,
       "speaker": "Speaker 4",
-      "words": 97,
-      "target_seconds": 48
+      "words": 77,
+      "target_seconds": 50
     },
     {
       "slide": 11,
       "speaker": "Speaker 4",
-      "words": 66,
-      "target_seconds": 27
+      "words": 41,
+      "target_seconds": 25
     },
     {
       "slide": 12,
       "speaker": "Speaker 4",
-      "words": 96,
-      "target_seconds": 40
+      "words": 89,
+      "target_seconds": 55
     }
   ],
-  "total_words": 844,
-  "target_seconds": 420
+  "total_words": 656,
+  "target_seconds": 370
 }
