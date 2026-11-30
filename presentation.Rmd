@@ -266,5 +266,5 @@ class: closing
 <p>IDS modelling, uncertainty and cross-validation lectures; <a href="https://uoeids.github.io/labs/lab-08/lab-08.html">Lab 08</a> on ROC curves.</p>
 <p>Quiz 7 prompted our review of <a href="https://www.data-to-viz.com/caveat/boxplot.html">boxplots</a> and <a href="https://www.data-to-viz.com/caveat/error_bar.html">interval labels</a> in Data to Viz.</p></div>
 </div>
-<div class="disclosure">The team used ChatGPT, Codex and Claude as assistants to explain statistics and R code, suggest code changes, and help draft and edit some code, figures and text. Earlier drafts used AI-generated illustrations. The team made the decisions, checked the content and is responsible for the final work. The report has the full statement.</div>
+<div class="disclosure">Generative AI use (ChatGPT, Codex and Claude) is described in the report’s GenAI statement.</div>
 <div class="foot"><a href="https://github.com/Tigershengsheng/ids-project">Project repository</a> · R source, data, analysis and full references</div>
