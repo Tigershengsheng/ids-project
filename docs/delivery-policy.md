@@ -4,4 +4,4 @@ The two assessed documents are `presentation.html` and `report.html` at the repo
 
 The slide PDF and English rehearsal script are in `output/reading-pdfs/`. The team's local sharing ZIP also includes a separate Chinese rehearsal guide, the bilingual question bank, their sources and a bilingual change summary. Slide 11 uses one horizontal scale for both cutoffs.
 
-From the complete team project, `python tools/package_delivery.py <output-folder> --include-rehearsal` packages the verified sources, data and exports together. From the public repository, omit the final option to package the English materials. The packager checks each archive entry against its source. Keep the data and analysis plan with the code when sharing the reproducible project.
+All analysis is in R. Keep the data and analysis plan with the code when sharing the reproducible project.
