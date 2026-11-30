@@ -23,11 +23,11 @@ talk_notes <- function() {
   s4 <- speaker4_numbers()
   reach <- s4$capacity
   c(
-    "Imagine it's enrolment week. Advisers can offer students a check-in, but there are no marks yet. Could the enrolment form tell them who to contact first? Each dot is one student record from a Portuguese institution. We ask two things. How well can we flag later recorded dropout, and who does the warning miss?",
+    "Imagine it's enrolment week. Advisers can offer students a check-in, but there are no marks yet. Could the enrolment form tell them who to contact first? Each dot is one student record from a Portuguese institution. How well can we flag later recorded dropout, and who does the warning miss?",
 
     "We have 4,424 records at the normal end of the course, usually three years, or four for Nursing. 1,421 were recorded as dropouts, including some who changed course or institution. 794 were still enrolled. We count them as no recorded dropout at that point. So what does a university know on enrolment day?",
 
-    "In the training records, the median age was 22 for dropouts and 19 for graduates. But age and grade overlap a lot. On data quality, no cells were empty, and the outlying dots are unusual but plausible, so we kept every record. Neither variable is enough alone, so we combine them in a model.",
+    "In training data, the median age was 22 for dropouts and 19 for graduates. But age and grade overlap a lot. On data quality, no cells were empty, and the outlying dots are unusual but plausible, so we kept every record. Neither variable is enough alone, so we combine them in a model.",
 
     "We split students into three groups: training to fit the model, validation to make choices, and test to check it on students it has never seen.",
 
@@ -41,15 +41,15 @@ talk_notes <- function() {
     ),
 
     paste0(
-      "On validation, we wanted to warn at least seven in ten recorded dropouts with the fewest false warnings. That gives a cutoff of 0.31, which warned ",
+      "Now every student has a score, and we warn at or above a cutoff. On validation, we wanted to warn at least seven in ten recorded dropouts with the fewest false warnings. That gives a cutoff of 0.31, which warned ",
       num(round(validation_dropouts * validation$Sensitivity)), " of ", num(validation_dropouts),
       ". Seventy percent is our example. A university would set its own."
     ),
 
     paste0(
-      "On the separate test set, ", num(selected$TP + selected$FN), " of ", num(selected$n),
+      "We kept 0.31 fixed and moved to the separate test set. There, ", num(selected$TP + selected$FN), " of ", num(selected$n),
       " students had a recorded dropout. We warned ", num(selected$TP), ", or ", pct(selected$Sensitivity),
-      ", and missed ", num(selected$FN), "."
+      ", and missed ", num(selected$FN), ". That's about two in three caught."
     ),
 
     paste0(
@@ -58,7 +58,7 @@ talk_notes <- function() {
       num(selected$TP - comparison$TP), " more dropouts but adds ",
       num(selected$FP - comparison$FP), " false warnings. That's ",
       num((selected$TP + selected$FP) - (comparison$TP + comparison$FP)),
-      " extra check-ins. So who were the ", num(selected$FN), " we missed?"
+      " extra check-ins, and fewer than half of our warnings matched a recorded dropout. So who were the ", num(selected$FN), " we missed?"
     ),
 
     paste0(

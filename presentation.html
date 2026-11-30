@@ -212,7 +212,7 @@ class: cover
 
 ???
 
-Imagine it&#39;s enrolment week. Advisers can offer students a check-in, but there are no marks yet. Could the enrolment form tell them who to contact first? Each dot is one student record from a Portuguese institution. We ask two things. How well can we flag later recorded dropout, and who does the warning miss?
+Imagine it&#39;s enrolment week. Advisers can offer students a check-in, but there are no marks yet. Could the enrolment form tell them who to contact first? Each dot is one student record from a Portuguese institution. How well can we flag later recorded dropout, and who does the warning miss?
 
 ---
 
@@ -238,7 +238,7 @@ We have 4,424 records at the normal end of the course, usually three years, or f
 
 ???
 
-In the training records, the median age was 22 for dropouts and 19 for graduates. But age and grade overlap a lot. On data quality, no cells were empty, and the outlying dots are unusual but plausible, so we kept every record. Neither variable is enough alone, so we combine them in a model.
+In training data, the median age was 22 for dropouts and 19 for graduates. But age and grade overlap a lot. On data quality, no cells were empty, and the outlying dots are unusual but plausible, so we kept every record. Neither variable is enough alone, so we combine them in a model.
 
 ---
 
@@ -298,7 +298,7 @@ Does it rank students well? Test AUC is 0.718. Pick one dropout and one other st
 
 ???
 
-On validation, we wanted to warn at least seven in ten recorded dropouts with the fewest false warnings. That gives a cutoff of 0.31, which warned 200 of 284. Seventy percent is our example. A university would set its own.
+Now every student has a score, and we warn at or above a cutoff. On validation, we wanted to warn at least seven in ten recorded dropouts with the fewest false warnings. That gives a cutoff of 0.31, which warned 200 of 284. Seventy percent is our example. A university would set its own.
 
 ---
 
@@ -312,7 +312,7 @@ On validation, we wanted to warn at least seven in ten recorded dropouts with th
 
 ???
 
-On the separate test set, 285 of 889 students had a recorded dropout. We warned 187, or 65.6%, and missed 98.
+We kept 0.31 fixed and moved to the separate test set. There, 285 of 889 students had a recorded dropout. We warned 187, or 65.6%, and missed 98. That&#39;s about two in three caught.
 
 ---
 
@@ -332,7 +332,7 @@ On the separate test set, 285 of 889 students had a recorded dropout. We warned 
 
 ???
 
-Is that good? Never warning is 67.9% accurate but catches nobody, so accuracy alone misleads. Compared with 0.50, our cutoff catches 107 more dropouts but adds 177 false warnings. That&#39;s 284 extra check-ins. So who were the 98 we missed?
+Is that good? Never warning is 67.9% accurate but catches nobody, so accuracy alone misleads. Compared with 0.50, our cutoff catches 107 more dropouts but adds 177 false warnings. That&#39;s 284 extra check-ins, and fewer than half of our warnings matched a recorded dropout. So who were the 98 we missed?
 
 ---
 

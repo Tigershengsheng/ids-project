@@ -24,10 +24,10 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 
 | Speaker | Slides | Target | Clock when handing over | What the audience should understand |
 | --- | --- | --- | --- | --- |
-| 1 | 1–3 | 1:20 | 1:20 | Who is in the data, what was recorded, how age and grade overlap, and that no records were dropped. |
-| 2 | 4–6 | 1:25 | 2:50 | How the logistic model works, how well it predicts, and why we kept it. |
-| 3 | 7–9 | 1:05 | 4:00 | How the cutoff was chosen, how many it catches and what it costs. |
-| 4 | 10–12 | 2:10 | 6:15 | Who the rule misses, why a smaller gap is not the goal, and three concrete steps for a university. |
+| 1 | 1–3 | 1:15 | 1:15 | Who is in the data, what was recorded, how age and grade overlap, and that no records were dropped. |
+| 2 | 4–6 | 1:25 | 2:40 | How the logistic model works, how well it predicts, and why we kept it. |
+| 3 | 7–9 | 1:20 | 4:00 | How the cutoff was chosen, how many it catches and what it costs. |
+| 4 | 10–12 | 2:10 | 6:10 | Who the rule misses, why a smaller gap is not the goal, and three concrete steps for a university. |
 
 ## Slide 1: Student dropout warnings
 
@@ -36,7 +36,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-27 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
+25 seconds. Give the room a moment to look at the dots. Say “recorded dropout” clearly.
 :::
 
 ## Slide 2: About one in three records ended in a recorded dropout
@@ -46,7 +46,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-27 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
+25 seconds. Point to Dropout, then Enrolled. Use the last question to move to the age and grade distributions.
 :::
 
 ## Slide 3: Dropouts tended to be older, but the groups overlap
@@ -56,7 +56,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-26 seconds, including the handover. Say “no cells were empty” and “we kept every record” clearly: the check-in asked about missing values and outliers. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
+25 seconds, including the handover. Say “no cells were empty” and “we kept every record” clearly: the check-in asked about missing values and outliers. Indicate the age median and the overlap on the grade plot. Both panels use training records only. Hand over to Speaker 2.
 :::
 
 ## Slide 4: We fit, choose and measure on separate students
@@ -96,7 +96,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-22 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
+28 seconds. Pick up Speaker 2’s question about when to warn. Point to 0.31 and the 200 of 284 recorded dropouts warned on validation. If asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.
 :::
 
 ## Slide 8: The rule caught about two in three recorded dropouts
@@ -106,7 +106,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-15 seconds. Point to 187 of 285, then the 98 open circles. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
+20 seconds. Point to 187 of 285, then the 98 open circles. The 284 on slide 7 were recorded dropouts in validation. The 285 here are recorded dropouts in the separate test set.
 :::
 
 ## Slide 9: 107 more dropouts caught, 177 more false warnings
@@ -116,7 +116,7 @@ The hard limit is **7 minutes** for the whole group, with a reminder at 6 minute
 :::
 
 ::: {.cue}
-28 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show precision, and how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
+32 seconds, including the handover. Point from 67.9% accuracy to zero recorded dropouts warned. Then show precision, and how 107 additional dropouts warned and 177 additional false warnings add up to 284 extra check-ins. Hand over to Speaker 4 to explain who was missed.
 :::
 
 ## Slide 10: Women were missed more, men falsely warned more
