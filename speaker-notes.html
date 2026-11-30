@@ -402,22 +402,26 @@ staff time, more students reached</a></li>
 
 <div id="four-voices-one-question" class="section level2">
 <h2>Four voices, one question</h2>
-<p>Our talk is planned for <strong>7 minutes</strong>, including
-handovers, pointing and pauses. Slides 1–12 carry the talk. Slide 13
-stays on screen for questions. Allow roughly two minutes for questions
-within the group’s ten-minute slot. These are rehearsal targets. Time a
-full run together.</p>
+<p>The hard limit is <strong>7 minutes</strong> for the whole group,
+with a reminder at 6 minutes, then 2 minutes of questions. We plan for
+<strong>6:30</strong> so there is room for clicks and nerves. We may not
+read a script, but we may read words on the slides. Slides 1–12 carry
+the talk. Slide 13 stays on screen for questions. Time a full run
+together. If a run goes over 6:30, Speakers 1–3 cut first, and Speaker 4
+keeps the three steps on slide 12.</p>
 <table>
 <colgroup>
-<col width="25%" />
-<col width="25%" />
-<col width="25%" />
-<col width="25%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>Speaker</th>
 <th>Slides</th>
+<th>Target</th>
 <th>Clock when handing over</th>
 <th>What the audience should understand</th>
 </tr>
@@ -426,30 +430,34 @@ full run together.</p>
 <tr class="odd">
 <td>1</td>
 <td>1–3</td>
-<td>1:40</td>
-<td>Who is in the data, what was recorded, and how age and grade
-overlap.</td>
+<td>1:15</td>
+<td>1:15</td>
+<td>Who is in the data, what was recorded, how age and grade overlap,
+and that no records were dropped.</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td>4–6</td>
-<td>3:25</td>
+<td>1:25</td>
+<td>2:40</td>
 <td>How the logistic model works, how well it predicts, and why we kept
 it.</td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td>7–9</td>
-<td>5:05</td>
-<td>How many the rule catches and what the warnings cost in staff
-time.</td>
+<td>1:20</td>
+<td>4:00</td>
+<td>How the cutoff was chosen, how many it catches and what it
+costs.</td>
 </tr>
 <tr class="even">
 <td>4</td>
 <td>10–12</td>
-<td>7:00</td>
-<td>Why a smaller gap can still leave both groups worse off on missed
-warnings.</td>
+<td>2:10</td>
+<td>6:10</td>
+<td>Who the rule misses, why a smaller gap is not the goal, and three
+concrete steps for a university.</td>
 </tr>
 </tbody>
 </table>
@@ -457,75 +465,71 @@ warnings.</td>
 <div id="slide-1-student-dropout-warnings" class="section level2">
 <h2>Slide 1: Student dropout warnings</h2>
 <div class="spoken" data-slide="1" data-speaker="Speaker 1">
-<p>Imagine it’s enrolment week. A university has advisers who can offer
-students a check-in, but nobody has any marks for the new semester yet.
-Could the information on an enrolment form help those advisers decide
-whom to contact first? Each dot here stands for one student record from
-a Portuguese institution. Our question has two parts. How well could we
-flag later recorded dropout, and who would that warning miss?</p>
+<p>Imagine it’s enrolment week. Advisers can offer students a check-in,
+but there are no marks yet. Could the enrolment form tell them who to
+contact first? Each dot is one student record from a Portuguese
+institution. How well can we flag later recorded dropout, and who does
+the warning miss?</p>
 </div>
 <div class="cue">
-<p>32 seconds. Give the room a moment to look at the dots. Say “recorded
+<p>25 seconds. Give the room a moment to look at the dots. Say “recorded
 dropout” clearly.</p>
 </div>
 </div>
 <div id="slide-2-about-one-in-three-records-ended-in-a-recorded-dropout" class="section level2">
 <h2>Slide 2: About one in three records ended in a recorded dropout</h2>
 <div class="spoken" data-slide="2" data-speaker="Speaker 1">
-<p>We looked at 4,424 records at the normal end of the programme,
-usually three years after entry, or four for Nursing. The institution
-recorded 1,421 dropouts. That includes some students who changed course
-or institution. Another 794 were still enrolled. We kept them, alongside
-graduates, as students with no recorded dropout at that point. They may
-have graduated later. So what could we actually have known about any of
-these students on enrolment day?</p>
+<p>We have 4,424 records at the normal end of the course, usually three
+years, or four for Nursing. 1,421 were recorded as dropouts, including
+some who changed course or institution. 794 were still enrolled. We
+count them as no recorded dropout at that point. So what does a
+university know on enrolment day?</p>
 </div>
 <div class="cue">
-<p>35 seconds. Point to Dropout, then Enrolled. Use the last question to
+<p>25 seconds. Point to Dropout, then Enrolled. Use the last question to
 move to the age and grade distributions.</p>
 </div>
 </div>
 <div id="slide-3-dropouts-tended-to-be-older-but-the-groups-overlap" class="section level2">
 <h2>Slide 3: Dropouts tended to be older, but the groups overlap</h2>
 <div class="spoken" data-slide="3" data-speaker="Speaker 1">
-<p>In the training records, the median age was 22 for recorded dropouts
-and 19 for graduates. The line marks the median and the box covers the
-middle half. Age and grade both overlap across outcomes. The dots are
-unusual but plausible, so we kept them, and no cells were empty. I’ll
-hand over to our second speaker to explain how we combine those
-inputs.</p>
+<p>In training data, the median age was 22 for dropouts and 19 for
+graduates. But age and grade overlap a lot. On data quality, no cells
+were empty, and the outlying dots are unusual but plausible, so we kept
+every record. Neither variable is enough alone, so we combine them in a
+model.</p>
 </div>
 <div class="cue">
-<p>33 seconds, including the handover. Indicate the age median and the
-overlap on the grade plot. Both panels use training records only. Hand
-over to Speaker 2.</p>
+<p>25 seconds, including the handover. Say “no cells were empty” and “we
+kept every record” clearly: the check-in asked about missing values and
+outliers. Indicate the age median and the overlap on the grade plot.
+Both panels use training records only. Hand over to Speaker 2.</p>
 </div>
 </div>
 <div id="slide-4-we-fit-choose-and-measure-on-separate-students" class="section level2">
 <h2>Slide 4: We fit, choose and measure on separate students</h2>
 <div class="spoken" data-slide="4" data-speaker="Speaker 2">
-<p>We split the records into three groups. We fit the model on training
-data, make our choices on validation data, and measure performance on
-separate test records. So what exactly are we fitting?</p>
+<p>We split students into three groups: training to fit the model,
+validation to make choices, and test to check it on students it has
+never seen.</p>
 </div>
 <div class="cue">
-<p>19 seconds. Point across the three blocks. The test results are
+<p>15 seconds. Point across the three blocks. The test results are
 presented separately from the choices made on validation.</p>
 </div>
 </div>
 <div id="slide-5-ten-years-older-about-twice-the-odds-of-dropout" class="section level2">
 <h2>Slide 5: Ten years older: about twice the odds of dropout</h2>
 <div class="spoken" data-slide="5" data-speaker="Speaker 2">
-<p>The outcome is yes or no, so we used logistic regression, with only
-what a university knows on enrolment day. Each coefficient has a
-meaning. With the same grade and course, a student ten years older has
-about twice the odds of recorded dropout. Ten more grade points means
-about 16 percent lower odds. For a 20-year-old in the reference course
-with a grade of 130, the model gives about a 40 percent probability. How
-well do scores like this rank the test students?</p>
+<p>The outcome is yes or no, so we use logistic regression. It turns
+age, admission grade and course, all known on enrolment day, into a
+probability of dropout. We read the coefficients as odds. Same grade and
+course, ten years older: about twice the odds. Ten more grade points:
+about 16 percent lower odds. So a 20-year-old with a grade of 130 in the
+reference course gets about a 40 percent probability.</p>
 </div>
 <div class="cue">
-<p>47 seconds. Point to the two odds numbers, then the worked
+<p>38 seconds. Point to the two odds numbers, then the worked
 prediction, then the equation. The age coefficient is per ten years and
 the grade coefficient per ten points.</p>
 </div>
@@ -533,16 +537,14 @@ the grade coefficient per ten points.</p>
 <div id="slide-6-the-model-ranks-students-better-than-a-constant-score" class="section level2">
 <h2>Slide 6: The model ranks students better than a constant score</h2>
 <div class="spoken" data-slide="6" data-speaker="Speaker 2">
-<p>AUC measures how well the scores rank recorded dropouts above other
-students. Our original model scored 0.718, compared with 0.5 when
-everyone got the same score. Adding prior qualification scored 0.723.
-The interval for that change includes zero, and we had already seen
-results on these test records. So we treat it as exploratory. We use the
-highlighted original model for the rest of the talk. How did we choose
-when to warn?</p>
+<p>Does it rank students well? Test AUC is 0.718. Pick one dropout and
+one other student, and the model scores the dropout higher about seven
+times in ten. A constant score gets 0.5. Adding prior qualification gave
+0.723, but the interval for that change includes zero, so we keep the
+original model. When should it warn?</p>
 </div>
 <div class="cue">
-<p>39 seconds, including the handover. Point to the highlighted original
+<p>32 seconds, including the handover. Point to the highlighted original
 model first. Explain why the small AUC difference is uncertain and why a
 fresh test set is needed before adopting the extension.</p>
 </div>
@@ -550,15 +552,14 @@ fresh test set is needed before adopting the extension.</p>
 <div id="slide-7-we-drew-the-line-at-0.31-to-reach-70-of-dropouts" class="section level2">
 <h2>Slide 7: We drew the line at 0.31 to reach 70% of dropouts</h2>
 <div class="spoken" data-slide="7" data-speaker="Speaker 3">
-<p>The original model gives us a risk score. To decide when to warn, we
-used the validation set. We required the rule to warn at least seven in
-ten recorded dropouts, then chose the cutoff with the fewest false
-warnings. Seventy percent is our example, and a university would set its
-own. At 0.31, we warned 200 of 284 recorded dropouts. How did that same
-cutoff do on another group?</p>
+<p>Now every student has a score, and we warn at or above a cutoff. On
+validation, we wanted to warn at least seven in ten recorded dropouts
+with the fewest false warnings. That gives a cutoff of 0.31, which
+warned 200 of 284. Seventy percent is our example. A university would
+set its own.</p>
 </div>
 <div class="cue">
-<p>36 seconds. Pick up Speaker 2’s question about when to warn. Point to
+<p>28 seconds. Pick up Speaker 2’s question about when to warn. Point to
 0.31 and the 200 of 284 recorded dropouts warned on validation. If
 asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.</p>
 </div>
@@ -566,30 +567,27 @@ asked, we checked cutoffs from 0.05 to 0.80 in steps of 0.01.</p>
 <div id="slide-8-the-rule-caught-about-two-in-three-recorded-dropouts" class="section level2">
 <h2>Slide 8: The rule caught about two in three recorded dropouts</h2>
 <div class="spoken" data-slide="8" data-speaker="Speaker 3">
-<p>We kept 0.31 and switched from validation to test. This was a
-separate group. Of the 889 test students, 285 had a recorded dropout. We
-warned 187 of them, or 65.6%, and missed 98. We can now compare
-different warning rules on these same test students.</p>
+<p>We kept 0.31 fixed and moved to the separate test set. There, 285 of
+889 students had a recorded dropout. We warned 187, or 65.6%, and missed
+98. That’s about two in three caught.</p>
 </div>
 <div class="cue">
-<p>25 seconds. Point to 187 of 285. The 284 on slide 7 were recorded
-dropouts in validation. The 285 here are recorded dropouts in the
-separate test set.</p>
+<p>20 seconds. Point to 187 of 285, then the 98 open circles. The 284 on
+slide 7 were recorded dropouts in validation. The 285 here are recorded
+dropouts in the separate test set.</p>
 </div>
 </div>
 <div id="slide-9-107-more-dropouts-caught-177-more-false-warnings" class="section level2">
 <h2>Slide 9: 107 more dropouts caught, 177 more false warnings</h2>
 <div class="spoken" data-slide="9" data-speaker="Speaker 3">
-<p>Never warning looks reasonable if we only read the accuracy column.
-It gets 67.9% right because most students had no recorded dropout. It
-catches zero dropouts. Lowering the cutoff from 0.50 to 0.31 warns 107
-more students with a dropout record, with 177 extra false warnings.
-That’s 284 extra check-ins if we follow up every warning, and fewer than
-half of our warnings matched a recorded dropout. Who was still
-missed?</p>
+<p>Is that good? Never warning is 67.9% accurate but catches nobody, so
+accuracy alone misleads. Compared with 0.50, our cutoff catches 107 more
+dropouts but adds 177 false warnings. That’s 284 extra check-ins, and
+fewer than half of our warnings matched a recorded dropout. So who were
+the 98 we missed?</p>
 </div>
 <div class="cue">
-<p>39 seconds, including the handover. Point from 67.9% accuracy to zero
+<p>32 seconds, including the handover. Point from 67.9% accuracy to zero
 recorded dropouts warned. Then show precision, and how 107 additional
 dropouts warned and 177 additional false warnings add up to 284 extra
 check-ins. Hand over to Speaker 4 to explain who was missed.</p>
@@ -598,17 +596,15 @@ check-ins. Hand over to Speaker 4 to explain who was missed.</p>
 <div id="slide-10-women-were-missed-more-men-falsely-warned-more" class="section level2">
 <h2>Slide 10: Women were missed more, men falsely warned more</h2>
 <div class="spoken" data-slide="10" data-speaker="Speaker 4">
-<p>Ninety-eight students. Here’s who they were. Among women with a
-dropout record, we missed 64 of 144, about 44%. Among men, 34 of 141,
-about 24%. That’s a 20-point gap. But there’s another side. Among
-students with no dropout record, we falsely warned about half the men,
-49%, and a third of the women, 32%. And here’s where I’d be careful.
-Same model, same cutoff, but on validation the missed gap was only about
-3 points. So 20 isn’t a number I’d build a policy on. But could we just
-close the gap by raising the cutoff?</p>
+<p>Among women with a dropout record, we missed 64 of 144, about 44%.
+Among men, 34 of 141, about 24%. That’s a 20-point gap. But the other
+error goes the other way. Without a dropout record, we falsely warned
+about half the men, 49%, and a third of the women, 32%. And on
+validation, the same rule’s gap was only about 3 points, so I wouldn’t
+build policy on 20. Could a higher cutoff close the gap?</p>
 </div>
 <div class="cue">
-<p>48 seconds. Connect the 98 missed warnings to 64 plus 34. Then point
+<p>50 seconds. Connect the 98 missed warnings to 64 plus 34. Then point
 to the false-warning panel. Slow down for the validation gap. The first
 panel counts recorded dropouts and the second counts everyone else.</p>
 </div>
@@ -616,33 +612,33 @@ panel counts recorded dropouts and the second counts everyone else.</p>
 <div id="slide-11-a-smaller-gap-can-mean-more-missed-students" class="section level2">
 <h2>Slide 11: A smaller gap can mean more missed students</h2>
 <div class="spoken" data-slide="11" data-speaker="Speaker 4">
-<p>Well, let’s try it. At 0.50 the gap does shrink, from 20 points to
-13. Sounds fairer, right? But look where both markers went. Total misses
-more than double, from 98 to 205. That’s 58 more men and 49 more women
-with no warning. The gap got smaller, but we missed more people in both
-groups. So if a smaller gap isn’t the goal, what is?</p>
+<p>At 0.50, the gap shrinks from 20 points to 13. Fairer? But total
+misses jump from 98 to 205: 58 more men and 49 more women with no
+warning. The gap shrank only because both groups got worse, men even
+more.</p>
 </div>
 <div class="cue">
-<p>27 seconds. Pause after “right?”. Trace both markers to the right and
-point to the total rising from 98 to 205.</p>
+<p>25 seconds. Pause after “Fairer?”. Trace both markers to the right
+and point to the total rising from 98 to 205.</p>
 </div>
 </div>
 <div id="slide-12-same-staff-time-more-students-reached" class="section level2">
 <h2>Slide 12: Same staff time, more students reached</h2>
 <div class="spoken" data-slide="12" data-speaker="Speaker 4">
-<p>So what would a university actually do with this? Start with staff
-time. Say your advisers can contact 264 of every 1,000 new students. At
-random, you’d expect to reach about one in four recorded dropouts, 26%.
-Use our scores, and on validation you reach 44%. Same staff, many more
-of those students. Test looks similar: 47%. We’ll still miss people, so
-keep another route to support open and check the next intake. A warning
-can tell a university who to call first. Whether the call helps is the
-next thing to find out. Thank you.</p>
+<p>So what can a university do? Three steps. One, start from staff time.
+If advisers can contact 264 of every 1,000 new students, picking at
+random reaches about 26% of recorded dropouts. Our scores reach 44% on
+validation and 47% on test. Same staff, many more students. Two, keep
+another route to support for the students we miss. Three, recheck the
+gap in every new intake. A warning can tell a university who to call
+first. Whether the call helps is the next thing to find out. Thank
+you.</p>
 </div>
 <div class="cue">
-<p>40 seconds. Follow the purple arrow from the dashed line up to the
-curve. Slow down for the last two sentences. They close the whole talk.
-Turn to slide 13 for questions.</p>
+<p>55 seconds. Count “one, two, three” on the slide’s numbered steps.
+Follow the purple arrow from the dashed line up to the curve. Slow down
+for the last two sentences. They close the whole talk. Turn to slide 13
+for questions.</p>
 </div>
 </div>
 <div id="slide-13-a-warning-can-tell-a-university-who-to-call-first" class="section level2">
