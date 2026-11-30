@@ -1,10 +1,6 @@
 # Open student-dropout-final.Rproj in RStudio, then run source('render_project.R').
 source("R/setup.R")
-if(!rmarkdown::pandoc_available()) {
-  candidate <- "D:/rstudio/resources/app/bin/quarto/bin/tools"
-  if(file.exists(file.path(candidate,"pandoc.exe"))) Sys.setenv(RSTUDIO_PANDOC=candidate)
-}
-if(!rmarkdown::pandoc_available()) stop("Pandoc is needed. Run from RStudio or set RSTUDIO_PANDOC.")
+if(!rmarkdown::pandoc_available()) stop("Pandoc is needed. Run this script from RStudio, which includes Pandoc.")
 invisible(load_results())
 rmarkdown::render("presentation.Rmd",envir=new.env(parent=globalenv()),encoding="UTF-8",quiet=TRUE)
 for(file in c("investigation.Rmd","report.Rmd","study-guide.Rmd","speaker-notes.Rmd")) {
