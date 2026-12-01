@@ -2,6 +2,13 @@
 
 Using 4,424 records from one Portuguese institution, we tested what age, admission grade and course could tell student-support staff at enrolment. The selected warning rule caught 187 of 285 recorded dropouts in the test set. Among recorded dropouts, it missed 64 of 144 female students and 34 of 141 male students.
 
+## Team members
+
+- Qiyuan Zhang (s2801288), Tigershengsheng
+- Xinao Peng (s2972747), HarryPeng725
+- Yongqi Xie (s2975845), ReiyumEe
+- Yingche Liu (s2939665), yingcheliu0723
+
 | Item | Files |
 | --- | --- |
 | Formal presentation | [HTML](presentation.html) · [Xaringan source](presentation.Rmd) |
