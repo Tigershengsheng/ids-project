@@ -1,6 +1,6 @@
 ---
 title: "Who gets missed by an enrolment-time dropout warning?"
-author: "by Strong Tiger (group number unknown): Qiyuan Zhang, Xinao Peng, Yongqi Xie, Yingche Liu"
+author: "Strong Tiger (Qiyuan Zhang, Xinao Peng, Yongqi Xie and Yingche Liu)"
 output:
   html_document:
     self_contained: true

@@ -28,6 +28,8 @@ source("verify_project.R")   # independently check results against the underlyin
 
 ## Check-in and team work
 
+At the 6 November check-in, the tutor asked for an update on the team's progress. We received no specific feedback on the project content at that meeting.
+
 Feedback from the 27 November check-in, as recorded by the team, and what we changed:
 
 | Feedback | Response |
