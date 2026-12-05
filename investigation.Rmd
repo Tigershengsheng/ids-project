@@ -222,4 +222,4 @@ source("render_project.R")
 
 The independent verification script checks raw-row identities, partition separation, validation-only threshold selection, saved predictions, metric denominators and all three group criteria. See `results/verification.txt`. The model identifies predictive patterns in historical administrative records; it has not been shown to reduce dropout or to support operational decisions safely.
 
-Our learning and assistance are described in [docs/learning-process.md](docs/learning-process.md). At the initial analysis stage, the group used ChatGPT explanations and documentation for unfamiliar methods and reported rewriting and running the main analysis. The later course review links logistic regression, ROC, AUC and cutoff trade-offs to the supplied lessons. See the learning notes for the project’s assistance record.
+See [learning notes](docs/learning-process.md) and the report's [Generative AI disclosure](report.html#generative-ai-disclosure).

@@ -17,7 +17,7 @@ The page-level course evidence is in [course-map.md](course-map.md).
 
 ## Initial learning and subsequent course review
 
-Logistic regression, separate validation/test evaluation, threshold selection, AUC and Brier score were less familiar to us. We asked ChatGPT to explain what they measure, checked the documentation, then rewrote and ran the main analysis in R. We checked the outputs against the raw records and saved predictions. The subsequent review identified direct teaching on logistic regression, hold-out prediction, ROC/AUC and cutoff trade-offs in the later course materials. The precise validation rule, split and Brier score remain project choices or extensions.
+Logistic regression, separate validation/test evaluation, threshold selection, AUC and Brier score were less familiar to us. We checked the documentation and checked the outputs against the raw records and saved predictions. The subsequent review identified direct teaching on logistic regression, hold-out prediction, ROC/AUC and cutoff trade-offs in the later course materials. The precise validation rule, split and Brier score remain project choices or extensions.
 
 | Method | Why we used it | What we need to explain |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ We compare missed-dropout rates within actual dropouts, because the groups have 
 
 ## Assistance and responsibility
 
-ChatGPT provided explanations and helped with initial code and text drafts, source checks and slide formatting. We rewrote and ran the main R analysis and checked its outputs. We are responsible for the choices, interpretation and final work.
+See the report's [Generative AI disclosure](../report.html#generative-ai-disclosure).
 
 Supplementary references: official R [stats::glm documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html) and [Fairness and Machine Learning: classification](https://fairmlbook.org/classification.html). Bootstrap and fairness principles came from the course; some implementation details needed additional learning.
 

@@ -403,19 +403,19 @@ Data and exploration</a></li>
 <li><a href="#discussion-and-limitations" id="toc-discussion-and-limitations">5. Discussion and
 limitations</a></li>
 <li><a href="#reproducibility" id="toc-reproducibility">Reproducibility</a></li>
-<li><a href="#generative-ai-disclosure" id="toc-generative-ai-disclosure">Generative AI disclosure</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#generative-ai-disclosure" id="toc-generative-ai-disclosure">Generative AI disclosure</a></li>
 </ul>
 </div>
 
 <div id="research-question" class="section level2">
 <h2>1. Research question</h2>
 <p>An enrolment-time warning could help support staff decide whom to
-contact while there is still time to help. A low cutoff catches more
-departures but creates more follow-up. First, how accurately do age,
-admission grade and course predict recorded dropout by the normal end of
-a programme? Second, who does the warning rule miss, and how do the
-errors change at two cutoffs?</p>
+contact while there is still time to help <span class="citation">(<a href="#ref-realinho2022">Realinho et al. 2022</a>)</span>. A low cutoff
+catches more departures but creates more follow-up. First, how
+accurately do age, admission grade and course predict recorded dropout
+by the normal end of a programme? Second, who does the warning rule
+miss, and how do the errors change at two cutoffs?</p>
 </div>
 <div id="data-and-exploration" class="section level2">
 <h2>2. Data and exploration</h2>
@@ -547,7 +547,7 @@ records.</caption>
 <td align="right">0</td>
 <td align="left">0.0%</td>
 <td align="left">100.0%</td>
-<td align="left">Undefined</td>
+<td align="left">—</td>
 <td align="left">67.9%</td>
 </tr>
 <tr class="even">
@@ -795,7 +795,7 @@ additional entry factor.</caption>
 <td align="left">Constant dropout rate</td>
 <td align="right">0.500</td>
 <td align="right">0.218</td>
-<td align="right">NA</td>
+<td align="right">—</td>
 </tr>
 <tr class="even">
 <td align="left">Original</td>
@@ -858,25 +858,24 @@ evaluate separately whether outreach helps students stay.</p>
 <h2>Reproducibility</h2>
 <p>Data, R scripts and the full history are in the <a href="https://github.com/Tigershengsheng/ids-project">group
 repository</a>. Run <code>source(&quot;R/analysis.R&quot;)</code> from the project
-root, then knit this report. Course sources: <em>Cross Validation</em>
-(slides 29–33, 38–40) and <em>Algorithmic Bias</em>.</p>
+root, then knit this report. Course sources <span class="citation">(<a href="#ref-ids-cross-validation">Introduction to Data Science 2026a</a>,
+slides 29–33, 38–40; <a href="#ref-ids-algorithmic-bias">Introduction to
+Data Science 2026b</a>)</span>.</p>
 </div>
-<div id="generative-ai-disclosure" class="section level2">
-<h2>Generative AI disclosure</h2>
-<p>The team used ChatGPT, Codex and Claude as assistants. They explained
-statistical ideas and how R code works, suggested code changes, and
-helped draft and edit some of the code, figures and text. Earlier slides
-used AI-generated illustrations. The team made the research, analysis
-and interpretation decisions, reviewed and checked AI-assisted content,
-and is responsible for the final work. All numerical results are
-generated in R.</p>
-</div>
-<div id="references" class="section level2 unnumbered">
-<h2 class="unnumbered">References</h2>
+<div id="references" class="section level2">
+<h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-barocas2023" class="csl-entry">
 Barocas, Solon, Moritz Hardt, and Arvind Narayanan. 2023. <em>Fairness
 and Machine Learning: Limitations and Opportunities</em>. MIT Press. <a href="https://fairmlbook.org">https://fairmlbook.org</a>.
+</div>
+<div id="ref-ids-cross-validation" class="csl-entry">
+Introduction to Data Science. 2026a. <em>Cross Validation</em>. Course
+lecture slides, University of Edinburgh.
+</div>
+<div id="ref-ids-algorithmic-bias" class="csl-entry">
+Introduction to Data Science. 2026b. <em>Ethics in Data Science:
+Algorithmic Bias</em>. Course lecture slides, University of Edinburgh.
 </div>
 <div id="ref-realinho2022" class="csl-entry">
 Realinho, Valentim, Jorge Machado, Luís Baptista, and Mónica V. Martins.
@@ -889,6 +888,16 @@ Baptista. 2021. <em>Predict Students’ Dropout and Academic Success</em>.
 UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5MC89">https://doi.org/10.24432/C5MC89</a>.
 </div>
 </div>
+</div>
+<div id="generative-ai-disclosure" class="section level2">
+<h2>Generative AI disclosure</h2>
+<p>The team used ChatGPT, Codex and Claude as assistants. They explained
+statistical ideas and how R code works, suggested code changes, and
+helped draft and edit some of the code, figures and text. Earlier slides
+used AI-generated illustrations. The team made the research, analysis
+and interpretation decisions, reviewed and checked AI-assisted content,
+and is responsible for the final work. All numerical results are
+generated in R.</p>
 </div>
 
 

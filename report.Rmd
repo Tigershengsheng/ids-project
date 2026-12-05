@@ -55,7 +55,7 @@ coefficients <- coef(fit)[c("age10", "admission10")]
 odds_ratio <- exp(coefficients)
 
 fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
-percent <- function(x) ifelse(is.na(x), "Undefined", paste0(fmt(100 * x, 1), "%"))
+percent <- function(x) ifelse(is.na(x), "—", paste0(fmt(100 * x, 1), "%"))
 fraction <- function(x, n) paste0(x, "/", n, " (", percent(x/n), ")")
 pp <- function(x) fmt(100 * x, 1)
 observed <- function(data, group, cutoff) {
@@ -147,7 +147,7 @@ mid <- median_age
 
 ## 1. Research question
 
-An enrolment-time warning could help support staff decide whom to contact while there is still time to help. A low cutoff catches more departures but creates more follow-up. First, how accurately do age, admission grade and course predict recorded dropout by the normal end of a programme? Second, who does the warning rule miss, and how do the errors change at two cutoffs?
+An enrolment-time warning could help support staff decide whom to contact while there is still time to help [@realinho2022]. A low cutoff catches more departures but creates more follow-up. First, how accurately do age, admission grade and course predict recorded dropout by the normal end of a programme? Second, who does the warning rule miss, and how do the errors change at two cutoffs?
 
 ## 2. Data and exploration
 
@@ -304,9 +304,10 @@ We added prior qualification (secondary education versus other), prior grade and
 ```{r enrolment-model-comparison}
 comparison_table <- extension$test
 comparison_table$train_pseudo_r2 <- c(NA, extension$validation$train_pseudo_r2[c(1, which(extension$validation$selected))])
-knitr::kable(comparison_table, digits = 3, row.names = FALSE,
-             col.names = c("Model", "Test AUC", "Test Brier", "Training McFadden pseudo-R²"),
-             caption = "Table 7. Comparison against a constant risk score and one additional entry factor.")
+withr::with_options(list(knitr.kable.NA = "—"),
+  knitr::kable(comparison_table, digits = 3, row.names = FALSE,
+               col.names = c("Model", "Test AUC", "Test Brier", "Training McFadden pseudo-R²"),
+               caption = "Table 7. Comparison against a constant risk score and one additional entry factor."))
 ```
 
 McFadden’s pseudo-R² compares training fit with an intercept-only model. The paired 95% interval for the test AUC change (`r delta`) includes zero, and we had already inspected this test set. We therefore keep the original model.
@@ -331,10 +332,12 @@ Before use, we would validate the frozen rule on a later cohort, ask staff wheth
 
 ## Reproducibility
 
-Data, R scripts and the full history are in the [group repository](https://github.com/Tigershengsheng/ids-project). Run `source("R/analysis.R")` from the project root, then knit this report. Course sources: *Cross Validation* (slides 29–33, 38–40) and *Algorithmic Bias*.
+Data, R scripts and the full history are in the [group repository](https://github.com/Tigershengsheng/ids-project). Run `source("R/analysis.R")` from the project root, then knit this report. Course sources [@ids-cross-validation, slides 29–33, 38–40; @ids-algorithmic-bias].
+
+## References
+
+<div id="refs"></div>
 
 ## Generative AI disclosure
 
 The team used ChatGPT, Codex and Claude as assistants. They explained statistical ideas and how R code works, suggested code changes, and helped draft and edit some of the code, figures and text. Earlier slides used AI-generated illustrations. The team made the research, analysis and interpretation decisions, reviewed and checked AI-assisted content, and is responsible for the final work. All numerical results are generated in R.
-
-## References

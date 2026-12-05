@@ -52,6 +52,6 @@ The error-bar article includes an informal probability description of confidence
 
 ## Assistance and outstanding review
 
-ChatGPT helped retrieve/check sources, write R code, draft the slides and prepare explanations. R generated all statistical results and analytical charts. The group must review the analysis, replace wording it cannot defend, confirm speakers and understand the code. No actual group discussion, tutor approval, rehearsal, peer evaluation or submission is invented.
+See the report's [Generative AI disclosure](../report.html#generative-ai-disclosure).
 
 The later classification lectures cover logistic regression and threshold-based evaluation. Model building also covers ROC and AUC. See [course-map.md](course-map.md) for page numbers. The UCI codebook distinguishes qualification code 34 (Unknown), occupation code 90 (Other Situation), and occupation code 99 ((blank)). The audit counts them separately by field.

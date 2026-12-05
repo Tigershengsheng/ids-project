@@ -1,1 +1,1 @@
-Add any supplement images for your presentation or report to this folder
+See [figures/](../figures/) for the statistical graphics used in the report and presentation.
