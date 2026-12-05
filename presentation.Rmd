@@ -1,7 +1,7 @@
 ---
 title: "Student dropout warnings"
 subtitle: "How accurate are they, and who gets missed?"
-author: "Strong Tiger — Tiger, Harry, Reiyume and yingcheLiu"
+author: "Strong Tiger (group number 50): Qiyuan Zhang, Xinao Peng, Yongqi Xie, Yingche Liu"
 institute: "University of Edinburgh"
 date: "4 December 2026"
 output:
@@ -77,7 +77,7 @@ class: cover
 <div class="title-pair"><div class="eyebrow">University of Edinburgh · Introduction to Data Science</div><h1>Student dropout<br>warnings</h1><div class="subtitle">How accurate are they,<br>and who gets missed?</div><div class="cover-question">Before first-term grades arrive, who might a university reach out to?</div></div>
 <div class="cover-art">`r chart("cohort", paste(num(r$audit$rows), "dots, one for each student record in the dataset"), 470)`<div class="caption">`r num(r$audit$rows)` records · one dot per record</div></div>
 </div>
-<div class="cover-credits"><div><strong>Strong Tiger</strong> · Tiger · Harry · Reiyume · yingcheLiu</div><div>UCI Machine Learning Repository, dataset 697</div></div>
+<div class="cover-credits"><div><strong>Strong Tiger</strong> · Group 50 · Qiyuan Zhang · Xinao Peng · Yongqi Xie · Yingche Liu</div><div>UCI Machine Learning Repository, dataset 697</div></div>
 
 ???
 
